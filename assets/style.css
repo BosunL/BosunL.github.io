@@ -689,3 +689,7 @@ button.opp-toggle { background: none; border: 0; padding: 0; font: inherit; font
 .status.opp-bubble .more { border-radius: 0 0 19px 19px; transition: clip-path .3s cubic-bezier(.2, .8, .2, 1) .06s, opacity .2s ease .06s; }
 .status.opp-bubble:not(.open) .more { transition: clip-path .22s cubic-bezier(.4, 0, .6, 1), opacity .18s ease; }
 @media (prefers-reduced-motion: reduce) { .status.opp-bubble, .status.opp-bubble.open, .status.opp-bubble .more { transition: none; } }
+/* 404: center everything */
+.notfound { align-items: center; text-align: center; }
+.notfound p { margin-left: auto; margin-right: auto; }
+.notfound .btns { justify-content: center; }
