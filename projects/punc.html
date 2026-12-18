@@ -172,7 +172,7 @@
           <p>Each block was written at the register-transfer level, so the Verilog describes what moves between registers on each clock edge. That makes it synthesizable onto an FPGA as well as easy to simulate.</p>
         </div>
         <p>Before writing any Verilog, we drew the whole datapath by hand: every register, every multiplexer, and every wire the controller drives.</p>
-        <figure class="media narrow"><img src="../assets/img/punc/datapath.jpg" alt="Hand-drawn PUnC datapath: the controller, PC, IR, 128 by 16 memory, 8 by 16 register file, ALU, N, Z, and P flags, indirect register, and ten multiplexers" data-zoom><figcaption>Our hand-drawn datapath plan · click to enlarge</figcaption></figure>
+        <figure class="media narrow"><img loading="lazy" decoding="async" src="../assets/img/punc/datapath.jpg" alt="Hand-drawn PUnC datapath: the controller, PC, IR, 128 by 16 memory, 8 by 16 register file, ALU, N, Z, and P flags, indirect register, and ten multiplexers" data-zoom><figcaption>Our hand-drawn datapath plan · click to enlarge</figcaption></figure>
       </section>
 
       <section class="chapter" id="fsm">
@@ -183,7 +183,7 @@
           <span class="st on">FETCH</span><span class="ar">→</span><span class="st">DECODE</span><span class="ar">→</span><span class="st">EXECUTE</span><span class="ar">→</span><span class="st">EXTRA MEMORY STEP</span><span class="ar">↺</span><span class="st">HALT</span>
         </div>
         <p>In the finished Verilog, the controller is a 23-state machine with 5-bit state codes. Simple instructions like ADD finish in one execute state. JSR, JSRR, LDI, and STI each take two. Before writing it, we filled in a table of all 19 control signals for every state. That table turned into the controller's code almost line for line.</p>
-        <figure class="media"><img src="../assets/img/punc/control-table.jpg" alt="Table of 19 control signals, such as ir_en, pc_en, RF_w_en, and alu_fx, for each of the controller's 23 states" data-zoom><figcaption>Every control signal in every state · click to enlarge</figcaption></figure>
+        <figure class="media"><img loading="lazy" decoding="async" src="../assets/img/punc/control-table.jpg" alt="Table of 19 control signals, such as ir_en, pc_en, RF_w_en, and alu_fx, for each of the controller's 23 states" data-zoom><figcaption>Every control signal in every state · click to enlarge</figcaption></figure>
         <div class="vlinks"><a class="btn" href="../media/punc-controller.pdf" target="_blank" rel="noopener">read the controller Verilog ↗</a><a class="btn" href="../media/punc-datapath.pdf" target="_blank" rel="noopener">read the datapath Verilog ↗</a></div>
       </section>
 
