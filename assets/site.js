@@ -30,18 +30,31 @@
         [...text].forEach(c => {
           const s = document.createElement('span');
           s.className = 'ch'; s.textContent = c;
-          s.style.animationDelay = (500 + i * 45) + 'ms'; // half-second pause first
+          s.style.animationDelay = (600 + i * 65) + 'ms'; // short pause first
           // first name in cream, last name in the accent color
           s.style.color = w === 0 ? 'var(--text)' : 'var(--accent)';
           word.appendChild(s); i++;
         });
       });
-      // last letter lands at ~1.8 s; hold the full name briefly, then reveal the page
-      const done = 500 + (i - 1) * 45 + 600 + 450;
-      setTimeout(() => splash.classList.add('done'), done);
-      setTimeout(() => splash.remove(), done + 900);
+      // Chrome can load the page while the address is still being typed, so the letters stay paused
+      // until the page is actually on screen (and the name's font is in, or 1.5 s has passed).
+      const start = () => {
+        if (document.prerendering || document.hidden) return;
+        document.removeEventListener('prerenderingchange', start);
+        document.removeEventListener('visibilitychange', start);
+        try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+        Promise.race([document.fonts.load('900 1em Archivo').catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]).then(() => {
+          splash.classList.add('go');
+          // last letter lands at ~2.4 s; hold the full name briefly, then reveal the page
+          const done = 600 + (i - 1) * 65 + 800 + 500;
+          setTimeout(() => splash.classList.add('done'), done);
+          setTimeout(() => splash.remove(), done + 900);
+        });
+      };
+      document.addEventListener('prerenderingchange', start);
+      document.addEventListener('visibilitychange', start);
       splash.addEventListener('click', () => splash.classList.add('done'));
-      try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+      start();
     }
   }
 

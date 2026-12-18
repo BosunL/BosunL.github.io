@@ -129,8 +129,9 @@ footer.site { padding: 48px 0 40px; text-align: center; font-family: var(--mono)
   transition: transform .8s cubic-bezier(.7, 0, .2, 1), opacity .8s;
 }
 .splash.done { transform: translateY(-100%); }
-.splash .word { display: block; font-weight: 900; font-size: clamp(2.6rem, 9vw, 6.5rem); line-height: .95; letter-spacing: -0.03em; }
-.splash .ch { display: inline-block; opacity: 0; transform: translateY(40%); animation: rise .6s cubic-bezier(.2, .8, .2, 1) forwards; }
+.splash .word { display: block; font-weight: 900; font-size: clamp(2.6rem, 9vw, 6.5rem); line-height: .95; letter-spacing: -0.03em; color: transparent; }
+.splash .ch { display: inline-block; opacity: 0; transform: translateY(40%); animation: rise .8s cubic-bezier(.2, .8, .2, 1) forwards paused; }
+.splash.go .ch { animation-play-state: running; }   /* added by site.js once the page is on screen */
 @keyframes rise { to { opacity: 1; transform: none; } }
 
 /* ---------- Home: hero ---------- */
