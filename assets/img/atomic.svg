@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Cartoon of a microscope view of beads with one bead's random path traced">
+  <defs>
+    <pattern id="dots5" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#F3EBDD" opacity=".08"/></pattern>
+    <clipPath id="lens"><circle cx="190" cy="150" r="112"/></clipPath>
+  </defs>
+  <rect width="480" height="300" fill="#0c0c0c"/>
+  <rect width="480" height="300" fill="url(#dots5)"/>
+  <circle cx="190" cy="150" r="118" fill="none" stroke="#F3EBDD" stroke-opacity=".3" stroke-width="2"/>
+  <circle cx="190" cy="150" r="112" fill="#141414"/>
+  <g clip-path="url(#lens)">
+    <g stroke="#F3EBDD" stroke-opacity=".07"><path d="M78 110 H302 M78 150 H302 M78 190 H302 M150 38 V262 M190 38 V262 M230 38 V262"/></g>
+    <g fill="#F3EBDD" opacity=".85">
+      <circle cx="120" cy="96" r="7"/><circle cx="250" cy="88" r="6"/><circle cx="268" cy="196" r="7"/><circle cx="118" cy="210" r="6"/><circle cx="214" cy="232" r="5"/><circle cx="160" cy="60" r="5"/>
+    </g>
+    <path d="M150 168 l14 -10 l-6 -14 l18 -4 l4 -16 l14 8 l10 -12 l6 16 l16 2 l-8 14 l12 10" fill="none" stroke="#FF8A1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#FF8A1F"><circle cx="150" cy="168" r="4"/><circle cx="230" cy="150" r="8"/></g>
+    <circle cx="230" cy="150" r="15" fill="none" stroke="#4FD1C5" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">
+    <rect x="330" y="96" width="122" height="28" rx="14" fill="none" stroke="#F3EBDD" stroke-opacity=".35"/>
+    <text x="344" y="115" fill="#F3EBDD">Δr² per frame</text>
+    <rect x="330" y="134" width="122" height="28" rx="14" fill="#FF8A1F"/>
+    <text x="350" y="153" fill="#0b0b0b">N_A ≈ 6 × 10²³</text>
+    <rect x="330" y="172" width="122" height="28" rx="14" fill="none" stroke="#4FD1C5"/>
+    <text x="345" y="191" fill="#4FD1C5">tracking…</text>
+  </g>
+</svg>

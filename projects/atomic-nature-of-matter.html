@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>Atomic Nature of Matter | Olatunbosun Lapite</title>
+  <meta name="description" content="Estimating Avogadro's number from microscope video of Brownian motion, in Java, for Princeton's COS 126.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>.eq { font-family: var(--mono); font-size: 1.05rem; color: var(--accent-text); margin: 4px 0; }</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="status" href="../projects.html">← all projects</a>
+      <nav class="navpills" aria-label="Main">
+        <a href="../index.html">home</a>
+        <a class="active" href="../projects.html">projects</a>
+        <a href="../personal.html">personal</a>
+        <a href="../resume.html">resume</a>
+        <a href="../contact.html">contact</a>
+      </nav>
+      <div class="tb-right">
+        <button class="themebtn" type="button" aria-label="Switch to light mode" title="Light / dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+        </button>
+        <a class="homebtn" href="../index.html" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
+      </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap case">
+    <nav class="toc" aria-label="On this page">
+      <span class="label">on this page</span>
+      <a href="#why">01<span>Needs (why)</span></a>
+      <a href="#data">02<span>The data</span></a>
+      <a href="#find">03<span>Finding beads</span></a>
+      <a href="#track">04<span>Tracking</span></a>
+      <a href="#physics">05<span>The physics</span></a>
+      <a href="#outcome">06<span>Outcome</span></a>
+    </nav>
+
+    <article>
+      <header class="case-head">
+        <div>
+          <div class="label accent">07 · Atomic Nature of Matter · 2025</div>
+          <h1>Atomic Nature of Matter</h1>
+          <p class="lede">Re-running a Nobel Prize experiment in Java: finding beads in microscope video, tracking how they jiggle, and turning that motion into an estimate of Avogadro's number.</p>
+          <div class="btns">
+            <a class="btn primary" href="#find">how it works ↓</a>
+            <a class="btn" href="#physics">the physics ↓</a>
+          </div>
+        </div>
+        <div class="art"><img src="../assets/img/atomic.svg" alt="Cartoon of a microscope view of beads with one bead's random path traced"></div>
+      </header>
+
+      <div class="facts">
+        <div><div class="label">Role</div><div class="v">Built the full analysis pipeline</div></div>
+        <div><div class="label">Timeline</div><div class="v">Spring 2025 · COS 126</div></div>
+        <div><div class="label">Team</div><div class="v">Solo</div></div>
+        <div><div class="label">Status</div><div class="v">● Complete</div></div>
+        <div><div class="label">Stack</div><div class="pills"><span class="pill">Java</span><span class="pill">Depth-first search</span><span class="pill">Image processing</span><span class="pill">Statistics</span></div></div>
+      </div>
+
+      <div class="trio">
+        <div class="panel"><div class="n">1</div><h3>The problem</h3><p>Tiny beads in water jiggle because water molecules keep bumping into them. Einstein showed that this motion can be used to count molecules.</p></div>
+        <div class="panel"><div class="n">2</div><h3>What I built</h3><p>Four Java programs that find every bead in each frame, track how far each one moves, and turn those distances into physical constants.</p></div>
+        <div class="panel"><div class="n">3</div><h3>The result</h3><p>Fitting the motion to Einstein's model gives Boltzmann's constant and Avogadro's number from nothing but video.</p></div>
+      </div>
+
+      <div class="stats">
+        <div class="panel stat"><div class="big"><em>10</em></div><div class="label">video runs</div></div>
+        <div class="panel stat"><div class="big"><em>200</em></div><div class="label">frames per run</div></div>
+        <div class="panel stat"><div class="big"><em>0.5 s</em></div><div class="label">between frames</div></div>
+        <div class="panel stat"><div class="big"><em>6.022 × 10²³</em></div><div class="label">the number we're after</div></div>
+      </div>
+
+      <section class="chapter" id="why">
+        <div class="label">01 · Needs (why)</div>
+        <h2>Seeing atoms without seeing atoms</h2>
+        <p>Before 1908, not every scientist believed atoms were real. In 1827, the botanist Robert Brown saw tiny particles in water moving in random, jittery paths. In 1905, Einstein explained why: the particles are being hit by countless, much smaller water molecules. His theory meant you could estimate molecular quantities with an ordinary microscope.</p>
+        <p>In 1908, Jean-Baptiste Perrin confirmed it experimentally, producing one of the first estimates of Avogadro's number and winning the 1926 Nobel Prize in Physics. This project reproduces a modern version of his experiment in code.</p>
+      </section>
+
+      <section class="chapter" id="data">
+        <div class="label">02 · The data</div>
+        <h2>Ten videos of beads in water</h2>
+        <p>The input is video microscopy of polystyrene beads suspended in water, recorded with fluorescent imaging: ten runs, each a sequence of 200 color frames at 640 × 480 pixels, taken half a second apart.</p>
+        <p>The microscope only sees a thin slice of the slide. Beads drift in and out of focus, so some show up with halos and others vanish between frames. The program has to handle all of that.</p>
+      </section>
+
+      <section class="chapter" id="find">
+        <div class="label">03 · Finding beads</div>
+        <h2>From pixels to beads</h2>
+        <ul class="goals">
+          <li><strong>Luminance:</strong> convert each color pixel to a brightness from 0 (black) to 255 (white). Beads are bright; water is dark.</li>
+          <li><strong>Thresholding:</strong> pixels at or above a cutoff (τ = 180) are foreground. Everything else is background.</li>
+          <li><strong>Depth-first search:</strong> starting from each unvisited foreground pixel, recursively visit its up, down, left, and right neighbors to collect one connected blob.</li>
+          <li><strong>Keep the beads:</strong> a blob with at least 25 pixels counts as a bead. Its center of mass is the bead's position.</li>
+        </ul>
+        <div class="callout">
+          <div class="label">Designing for speed</div>
+          <p>The <code>Blob</code> type never stores its pixels. It keeps just three numbers (the pixel count and the sums of the x and y coordinates), so adding a pixel, finding the center, and measuring the distance between two blobs all run in constant time.</p>
+        </div>
+        <pre class="code"><span class="c"># min pixels, threshold, image</span>
+<span class="k">java</span> BeadFinder 25 180.0 run_1/frame00001.jpg</pre>
+      </section>
+
+      <section class="chapter" id="track">
+        <div class="label">04 · Tracking</div>
+        <h2>Following each bead frame to frame</h2>
+        <p>For each bead in a frame, <code>BeadTracker</code> finds the closest bead in the previous frame and treats the pair as the same bead. It records how far that bead moved.</p>
+        <p>Beads move only a little in half a second, so any match farther than 25 pixels is thrown out: it means a bead just drifted into or out of focus, not that it moved that far. Doing this across all 200 frames builds up a large set of displacements.</p>
+        <pre class="code"><span class="c"># min pixels, threshold, max move (pixels), frames</span>
+<span class="k">java</span> BeadTracker 25 180.0 25.0 run_1/*.jpg | <span class="k">java</span> Avogadro</pre>
+      </section>
+
+      <section class="chapter" id="physics">
+        <div class="label">05 · The physics</div>
+        <h2>From displacement to Avogadro's number</h2>
+        <div class="callout">
+          <div class="label">1 · Diffusion</div>
+          <p class="eq">σ² = (r₁² + … + rₙ²) / 2n = 2 D Δt</p>
+          <p>Average the squared displacements (converted from pixels to meters at 0.175 µm per pixel) to estimate the diffusion constant D. With Δt = 0.5 s, D works out to σ².</p>
+        </div>
+        <div class="callout">
+          <div class="label">2 · Stokes–Einstein</div>
+          <p class="eq">D = k T / (6 π η ρ)</p>
+          <p>Solve for Boltzmann's constant k, using the water's temperature (T = 297 K), its viscosity (η = 9.135 × 10⁻⁴ N·s/m²), and the bead radius (ρ = 0.5 µm).</p>
+        </div>
+        <div class="callout">
+          <div class="label">3 · Avogadro</div>
+          <p class="eq">N<sub>A</sub> = R / k</p>
+          <p>Divide the universal gas constant R (8.31446 J/mol·K) by k to get Avogadro's number.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="outcome">
+        <div class="label">06 · Outcome</div>
+        <h2>Atomic theory, checked in code</h2>
+        <p>The pipeline turns raw video into an estimate of Avogadro's number, with the goal of landing within about 10% of the true value, 6.022 × 10²³. Beads aren't perfectly uniform in size, which limits how close any estimate can get.</p>
+        <ul class="goals">
+          <li>Four programs: <code>Blob</code>, <code>BeadFinder</code>, <code>BeadTracker</code>, and <code>Avogadro</code></li>
+          <li>Handles images of any size, not just 640 × 480</li>
+          <li>Made for COS 126, Princeton's Computer Science: An Interdisciplinary Approach</li>
+        </ul>
+      </section>
+      <a class="panel next" href="ecotera-dashboard.html">
+        <div><div class="label">next → 01 / 07</div><div class="t">ecotera Environmental Health Dashboard</div></div>
+        <span class="go">→</span>
+      </a>
+    </article>
+  </div>
+
+  <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

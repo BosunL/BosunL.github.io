@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Cartoon of a photo next to a multiple-choice question bubble with one answer highlighted">
+  <defs>
+    <pattern id="dots2" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.2" fill="#F3EBDD" opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="300" fill="#0c0c0c"/>
+  <rect width="480" height="300" fill="url(#dots2)"/>
+  <!-- photo card -->
+  <g transform="rotate(-5 150 150)">
+    <rect x="58" y="62" width="180" height="170" rx="10" fill="#F3EBDD"/>
+    <rect x="70" y="74" width="156" height="118" rx="6" fill="#1d2b3a"/>
+    <circle cx="196" cy="98" r="12" fill="#FFC44D"/>
+    <path d="M70 192 L118 130 L150 168 L176 140 L226 192 Z" fill="#2f6b4f"/>
+    <path d="M70 192 L104 158 L130 192 Z" fill="#3f8a63"/>
+    <rect x="70" y="206" width="90" height="8" rx="4" fill="#0b0b0b" opacity=".25"/>
+  </g>
+  <!-- question bubble -->
+  <rect x="262" y="52" width="186" height="196" rx="14" fill="none" stroke="#F3EBDD" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M262 120 L246 132 L262 140" fill="#0c0c0c" stroke="#F3EBDD" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="280" y="70" width="120" height="8" rx="4" fill="#F3EBDD" opacity=".8"/>
+  <rect x="280" y="86" width="80" height="8" rx="4" fill="#F3EBDD" opacity=".4"/>
+  <g font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">
+    <rect x="280" y="108" width="150" height="24" rx="12" fill="#FF8A1F"/><text x="292" y="124" fill="#0b0b0b">A</text><rect x="310" y="117" width="90" height="6" rx="3" fill="#0b0b0b" opacity=".55"/>
+    <rect x="280" y="138" width="150" height="24" rx="12" fill="none" stroke="#F3EBDD" stroke-opacity=".3"/><text x="292" y="154" fill="#F3EBDD">B</text><rect x="310" y="147" width="70" height="6" rx="3" fill="#F3EBDD" opacity=".3"/>
+    <rect x="280" y="168" width="150" height="24" rx="12" fill="none" stroke="#F3EBDD" stroke-opacity=".3"/><text x="292" y="184" fill="#F3EBDD">C</text><rect x="310" y="177" width="80" height="6" rx="3" fill="#F3EBDD" opacity=".3"/>
+    <rect x="280" y="198" width="150" height="24" rx="12" fill="none" stroke="#F3EBDD" stroke-opacity=".3"/><text x="292" y="214" fill="#F3EBDD">D</text><rect x="310" y="207" width="60" height="6" rx="3" fill="#F3EBDD" opacity=".3"/>
+  </g>
+  <!-- language chips -->
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#F3EBDD">
+    <rect x="70" y="252" width="40" height="20" rx="10" fill="none" stroke="#4FD1C5"/><text x="81" y="266" fill="#4FD1C5">SW</text>
+    <rect x="116" y="252" width="40" height="20" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".4"/><text x="128" y="266">EN</text>
+    <rect x="162" y="252" width="40" height="20" rx="10" fill="none" stroke="#FFC44D"/><text x="173" y="266" fill="#FFC44D">TE</text>
+  </g>
+</svg>

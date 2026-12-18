@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>ecotera Environmental Health Dashboard | Olatunbosun Lapite</title>
+  <meta name="description" content="An environmental health dashboard linking NOAA and USGS data to micro- and nanoplastic field samples.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="status" href="../projects.html">← all projects</a>
+      <nav class="navpills" aria-label="Main">
+        <a href="../index.html">home</a>
+        <a class="active" href="../projects.html">projects</a>
+        <a href="../personal.html">personal</a>
+        <a href="../resume.html">resume</a>
+        <a href="../contact.html">contact</a>
+      </nav>
+      <div class="tb-right">
+        <button class="themebtn" type="button" aria-label="Switch to light mode" title="Light / dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+        </button>
+        <a class="homebtn" href="../index.html" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
+      </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap case">
+    <nav class="toc" aria-label="On this page">
+      <span class="label">on this page</span>
+      <a href="#why">01<span>Needs (why)</span></a>
+      <a href="#data">02<span>The data</span></a>
+      <a href="#dashboard">03<span>The dashboard</span></a>
+      <a href="#status">04<span>Status</span></a>
+    </nav>
+
+    <article>
+      <header class="case-head">
+        <div>
+          <div class="label accent">01 · ecotera · 2026</div>
+          <h1>ecotera Environmental Health Dashboard</h1>
+          <p class="lede">Linking public weather, river, and climate data to micro- and nanoplastic field samples, then mapping it all in one interactive dashboard.</p>
+          <div class="btns">
+            <a class="btn primary" href="#data">the data ↓</a>
+            <a class="btn" href="#status">status ↓</a>
+          </div>
+        </div>
+        <div class="art"><img src="../assets/img/ecotera.svg" alt="Cartoon of a dashboard with a river map, sample points, and a line chart"></div>
+      </header>
+
+      <div class="facts">
+        <div><div class="label">Role</div><div class="v">Environmental Health &amp; Data Analyst Intern</div></div>
+        <div><div class="label">Timeline</div><div class="v">Winter 2026 · Dec 2026 – Jan 2027</div></div>
+        <div><div class="label">Team</div><div class="v">ecotera home · Remote</div></div>
+        <div><div class="label">Status</div><div class="v">● In progress</div></div>
+        <div><div class="label">Stack</div><div class="pills"><span class="pill">NOAA APIs</span><span class="pill">USGS data</span><span class="pill">Geospatial mapping</span><span class="pill">Dashboards</span></div></div>
+      </div>
+
+      <div class="trio">
+        <div class="panel"><div class="n">1</div><h3>The problem</h3><p>A microplastic sample shows what's in the water, but not why. The weather, river levels, and climate around each sample live in separate public datasets.</p></div>
+        <div class="panel"><div class="n">2</div><h3>What I'm building</h3><p>A pipeline that brings NOAA and USGS data into the EcoExposure platform and lines it up with every field sampling location.</p></div>
+        <div class="panel"><div class="n">3</div><h3>The goal</h3><p>An interactive dashboard that maps field observations next to the local climate around them, over time.</p></div>
+      </div>
+
+      <section class="chapter" id="why">
+        <div class="label">01 · Needs (why)</div>
+        <h2>Putting microplastic samples in context</h2>
+        <p>Micro- and nanoplastics (MP/NP) show up in rivers, soil, and air, and field teams collect samples to measure them. A single reading is hard to interpret on its own. Was there heavy rain the day before? Was the river running high? Connecting each sample to the conditions around it is what turns raw readings into patterns.</p>
+      </section>
+
+      <section class="chapter" id="data">
+        <div class="label">02 · The data</div>
+        <h2>Public environmental data, matched to every sample</h2>
+        <div class="trip">
+          <div class="panel"><span class="pill teal">NOAA</span><h4>Weather and climate</h4><p>Historical weather and climate metrics around each sampling site.</p></div>
+          <div class="panel"><span class="pill accent">USGS</span><h4>Hydrology</h4><p>River levels and hydrological records for nearby waterways.</p></div>
+          <div class="panel"><span class="pill">FIELD</span><h4>MP/NP samples</h4><p>Micro- and nanoplastic observations tied to sampling coordinates.</p></div>
+        </div>
+        <p>I'm integrating these public APIs and datasets into the EcoExposure platform and correlating them with the sampling coordinates, so every observation carries its environmental context.</p>
+      </section>
+
+      <section class="chapter" id="dashboard">
+        <div class="label">03 · The dashboard</div>
+        <h2>A map and a timeline in one view</h2>
+        <p>The dashboard pairs geospatial mapping of real-time MP/NP field observations with the localized climate variables around them, so you can see where samples were taken and what the conditions looked like over time.</p>
+      </section>
+
+      <section class="chapter" id="status">
+        <div class="label">04 · Status</div>
+        <h2>In progress</h2>
+        <div class="callout">
+          <div class="label">Coming soon</div>
+          <p>Screenshots of the dashboard and early findings are coming in January.</p>
+        </div>
+      </section>
+
+      <a class="panel next" href="camouflage-detection.html">
+        <div><div class="label">next → 02 / 07</div><div class="t">Finding Camouflaged People</div></div>
+        <span class="go">→</span>
+      </a>
+    </article>
+  </div>
+
+  <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>SAURS: Ultrasonic Radar | Olatunbosun Lapite</title>
+  <meta name="description" content="SAURS: a servo-actuated ultrasonic radar system built on an Arduino Uno.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .demo { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: center; max-width: 860px; margin: 18px 0; }
+    .parts { display: grid; gap: 10px; }
+    .parts .panel { padding: 14px 16px; }
+    .parts .panel strong { display: block; margin-bottom: 2px; }
+    .parts .panel span { color: var(--muted); font-size: 0.9rem; }
+    .formula { font-family: var(--mono); font-size: 1.3rem; color: var(--accent-text); margin: 6px 0; }
+    @media (max-width: 760px) { .demo { grid-template-columns: 1fr; } .yt.vertical { max-width: 340px; } }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="status" href="../projects.html">← all projects</a>
+      <nav class="navpills" aria-label="Main">
+        <a href="../index.html">home</a>
+        <a class="active" href="../projects.html">projects</a>
+        <a href="../personal.html">personal</a>
+        <a href="../resume.html">resume</a>
+        <a href="../contact.html">contact</a>
+      </nav>
+      <div class="tb-right">
+        <button class="themebtn" type="button" aria-label="Switch to light mode" title="Light / dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+        </button>
+        <a class="homebtn" href="../index.html" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
+      </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap case">
+    <nav class="toc" aria-label="On this page">
+      <span class="label">on this page</span>
+      <a href="#why">01<span>Needs (why)</span></a>
+      <a href="#how">02<span>How it works</span></a>
+      <a href="#demo">03<span>Demo</span></a>
+      <a href="#challenges">04<span>Challenges</span></a>
+      <a href="#outcome">05<span>Outcome</span></a>
+    </nav>
+
+    <article>
+      <header class="case-head">
+        <div>
+          <div class="label accent">04 · SAURS · 2026</div>
+          <h1>SAURS: Ultrasonic Radar</h1>
+          <p class="lede">A servo-actuated ultrasonic radar system that sweeps 180°, finds the closest object at each angle, and maps it live on two screens.</p>
+          <div class="btns">
+            <a class="btn primary" href="#demo">watch the demo ↓</a>
+            <a class="btn" href="#how">how it works ↓</a>
+          </div>
+        </div>
+        <div class="art"><img src="../assets/img/saurs.svg" alt="Cartoon of a radar screen with a sweep line and detected dots"></div>
+      </header>
+
+      <div class="facts">
+        <div><div class="label">Role</div><div class="v">Co-designer, hardware and code</div></div>
+        <div><div class="label">Timeline</div><div class="v">Spring 2026 · ECE 203</div></div>
+        <div><div class="label">Team</div><div class="v">2 people · Ehsan Ibrahim and me</div></div>
+        <div><div class="label">Status</div><div class="v">● Complete with working demo</div></div>
+        <div><div class="label">Stack</div><div class="pills"><span class="pill">Arduino Uno</span><span class="pill">C++</span><span class="pill">HC-SR04</span><span class="pill">PWM</span><span class="pill">SPI</span><span class="pill">I2C</span></div></div>
+      </div>
+
+      <div class="trio">
+        <div class="panel"><div class="n">1</div><h3>The problem</h3><p>Radar keeps armies safe and lets meteorologists track storms. We wanted to build a scaled-down version to see how these systems really work.</p></div>
+        <div class="panel"><div class="n">2</div><h3>What we built</h3><p>An Arduino turns a servo through 180° while an ultrasonic sensor measures distance at each angle, then draws the results on a radar map and a readout.</p></div>
+        <div class="panel"><div class="n">3</div><h3>The result</h3><p>A working radar with accurate, clear readings: dots on the map move in and out as it sweeps past objects at different distances.</p></div>
+      </div>
+
+      <section class="chapter" id="why">
+        <div class="label">01 · Needs (why)</div>
+        <h2>A desk-sized version of real-world radar</h2>
+        <p>This was the final project for ECE 203. The goal was to build a scaled-down version of a system used in real engineering practice. We chose radar: militaries use it to detect threats from miles away, and meteorologists use it to track precipitation and storms in real time.</p>
+        <p>Building a small version by hand is a hands-on way to learn how sensing, actuation, and display fit together in a real system.</p>
+      </section>
+
+      <section class="chapter" id="how">
+        <div class="label">02 · How it works</div>
+        <h2>Sound out, echo back, plot the point</h2>
+        <p>The ultrasonic module is the system's eyes. The Arduino sends a 10 µs pulse to its trigger pin, the sensor fires an ultrasonic burst, and the echo pin stays high until the sound bounces back. Distance comes from time of flight:</p>
+        <div class="callout">
+          <div class="formula">d = (v · t) / 2</div>
+          <p>With v ≈ 340 m/s, the speed of sound. Dividing by 2 accounts for the trip out to the object and back.</p>
+        </div>
+        <div class="panel diagram">
+          <svg viewBox="0 0 700 260" role="img" aria-label="Block diagram: Arduino Uno to V5 expansion board, which drives the servo and LCD; the servo carries the ultrasonic module, and readings go to the TFT display">
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#F3EBDD"/></marker></defs>
+            <g font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#F3EBDD" text-anchor="middle">
+              <rect x="20" y="150" width="120" height="60" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="80" y="185">Arduino Uno</text>
+              <rect x="200" y="150" width="130" height="60" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="265" y="176">V5 Expansion</text><text x="265" y="195">Board</text>
+              <rect x="200" y="30" width="130" height="60" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="265" y="65">Servo</text>
+              <rect x="390" y="30" width="140" height="60" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="460" y="56">Ultrasonic</text><text x="460" y="75">Module</text>
+              <rect x="390" y="150" width="140" height="60" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="460" y="176">LCD Screen</text><text x="460" y="195" font-size="12" font-weight="500" fill="#A39C90">I2C · text</text>
+              <rect x="580" y="90" width="110" height="60" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="635" y="116">TFT Module</text><text x="635" y="135" font-size="12" font-weight="500" fill="#A39C90">SPI · map</text>
+            </g>
+            <g stroke="#F3EBDD" stroke-width="1.6" fill="none">
+              <path d="M140 180 H196" marker-end="url(#ar)"/>
+              <path d="M265 150 V94" marker-end="url(#ar)"/>
+              <path d="M330 60 H386" marker-end="url(#ar)"/>
+              <path d="M334 180 H386" marker-start="url(#ar)" marker-end="url(#ar)"/>
+              <path d="M530 60 H555 V180 H534" />
+              <path d="M555 120 H576" marker-end="url(#ar)"/>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="11" fill="#A39C90">
+              <text x="272" y="126">PWM 0–180°</text>
+              <text x="336" y="52">sweeps</text>
+            </g>
+          </svg>
+        </div>
+        <div class="parts">
+          <div class="panel"><strong>Arduino Uno: the brain</strong><span>Times each echo, computes the distance, and drives everything else.</span></div>
+          <div class="panel"><strong>Servo: the actuator</strong><span>A PWM signal commands it to a specific angle from 0° to 180°.</span></div>
+          <div class="panel"><strong>TFT + LCD: the outputs</strong><span>The TFT draws the radar map over SPI; the LCD shows the angle and distance as text over I2C.</span></div>
+        </div>
+      </section>
+
+      <section class="chapter" id="demo">
+        <div class="label">03 · Demo</div>
+        <h2>Watch it sweep</h2>
+        <div class="demo">
+          <div class="yt vertical" data-youtube="https://youtube.com/shorts/aYHwLAtW1BY" data-title="SAURS radar demo">
+            <div class="ph" style="background-image:url('../assets/img/saurs-demo-poster.jpg')">
+              <div>
+                <div class="play"><svg viewBox="0 0 24 24" fill="#0B0B0B"><path d="M6 4l14 8-14 8z"/></svg></div>
+                <div class="label">play demo</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p>The TFT plots a dot for the closest object at each angle. After every full 180° sweep it clears the screen and starts fresh. Below it, the LCD constantly shows the current angle and distance.</p>
+            <p>For testing, we set objects at different distances around the radar. As it sweeps past each one, the plotted and printed distances rise and fall to match.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="challenges">
+        <div class="label">04 · Challenges</div>
+        <h2>Twenty wires, one cardboard bracket, and a hidden knob</h2>
+        <div class="trip">
+          <div class="panel"><span class="pill">HARDWARE</span><h4>Wire management</h4><p>More than 20 wires met within a few inches. Zip ties and routing them under the display frame kept it working.</p></div>
+          <div class="panel"><span class="pill">MECHANICAL</span><h4>Mounting the LCD</h4><p>The frame had no spot for the second screen. A cardboard bracket and hot glue put it at the right height with room for wires.</p></div>
+          <div class="panel"><span class="pill accent">SOFTWARE</span><h4>The blank LCD</h4><p>The code was fine and the serial output was right, but the screen stayed blank. Its contrast knob was set to minimum.</p></div>
+        </div>
+        <p>Most of our hurdles were in software. For a while the radar map drew in a messy, inconsistent way, but the dots themselves always landed in the right places. That told us the sensor readings were accurate, so we could focus on the display code until it looked the way we wanted.</p>
+      </section>
+
+      <section class="chapter" id="outcome">
+        <div class="label">05 · Outcome</div>
+        <h2>Accurate readings, room for a better screen</h2>
+        <p>The finished system works well and gives accurate, clear readings. The biggest improvement would be readability: the small, low-resolution TFT lets dots crowd together, and the LCD is hard to read from some angles. A larger, higher-resolution display would fix both.</p>
+        <p>Team: Ehsan Ibrahim and me.</p>
+      </section>
+
+      <a class="panel next" href="punc.html">
+        <div><div class="label">next → 05 / 07</div><div class="t">PUnC: 16-Bit Microprocessor</div></div>
+        <span class="go">→</span>
+      </a>
+    </article>
+  </div>
+
+  <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
