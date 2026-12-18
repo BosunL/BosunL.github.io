@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>Finding Camouflaged People | Olatunbosun Lapite</title>
+  <meta name="description" content="Improving person detection under visual camouflage with image processing, multi-view fusion, and shape constraints.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="status" href="../projects.html">← all projects</a>
+      <nav class="navpills" aria-label="Main">
+        <a href="../index.html">home</a>
+        <a class="active" href="../projects.html">projects</a>
+        <a href="../personal.html">personal</a>
+        <a href="../resume.html">resume</a>
+        <a href="../contact.html">contact</a>
+      </nav>
+      <div class="tb-right">
+        <button class="themebtn" type="button" aria-label="Switch to light mode" title="Light / dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+        </button>
+        <a class="homebtn" href="../index.html" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
+      </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap case">
+    <nav class="toc" aria-label="On this page">
+      <span class="label">on this page</span>
+      <a href="#why">01<span>Needs (why)</span></a>
+      <a href="#data">02<span>Dataset</span></a>
+      <a href="#baselines">03<span>Baselines</span></a>
+      <a href="#diagnose">04<span>What fools it</span></a>
+      <a href="#fusion">05<span>Multi-view fusion</span></a>
+      <a href="#masks">06<span>Silhouettes</span></a>
+      <a href="#outcome">07<span>Outcome</span></a>
+    </nav>
+
+    <article>
+      <header class="case-head">
+        <div>
+          <div class="label accent">02 · Camouflage · 2026</div>
+          <h1>Finding Camouflaged People</h1>
+          <p class="lede">Improving person detection when subjects blend into their backgrounds, using image processing, multi-view fusion, and a body-shape check.</p>
+          <div class="btns">
+            <a class="btn primary" href="#poster" data-zoom="../assets/img/camouflage-poster.jpg" data-alt="Research poster: Improving Person Detection Under Visual Camouflage">view poster</a>
+            <a class="btn" href="https://github.com/gquar/camouflaged-person-detection" target="_blank" rel="noopener">code on GitHub ↗</a>
+            <a class="btn" href="#outcome">results ↓</a>
+          </div>
+        </div>
+        <div class="art"><img src="../assets/img/camouflage.svg" alt="Cartoon of a camouflaged person outlined by a detection box"></div>
+      </header>
+
+      <div class="facts">
+        <div><div class="label">Role</div><div class="v">Photo selection, difficulty ranking, and detection pipeline</div></div>
+        <div><div class="label">Timeline</div><div class="v">Fall 2026 · ECE 488</div></div>
+        <div><div class="label">Team</div><div class="v">3 people · Sidak Singh, Gabe Quarranttey, and me</div></div>
+        <div><div class="label">Status</div><div class="v">● Final poster, ECE 488</div></div>
+        <div><div class="label">Stack</div><div class="pills"><span class="pill">Python</span><span class="pill">OpenCV</span><span class="pill">PyTorch</span><span class="pill">YOLOX (ONNX)</span><span class="pill">GrabCut</span><span class="pill">Photoshop</span></div></div>
+      </div>
+
+      <div class="trio">
+        <div class="panel"><div class="n">1</div><h3>The problem</h3><p>Detectors find people by their heads, shoes, and outlines. Liu Bolin's body-painted performers hide all three. Could image processing bring those cues back?</p></div>
+        <div class="panel"><div class="n">2</div><h3>What we built</h3><p>We benchmarked 11 detectors, then fed the best one several filtered views of each photo and fused its boxes, with a body-shape filter on top.</p></div>
+        <div class="panel"><div class="n">3</div><h3>The result</h3><p>F1 rose from .500 to .609 without losing a single original hit, and pose transfer lifted silhouette accuracy from .511 to .863.</p></div>
+      </div>
+
+      <div class="stats">
+        <div class="panel stat"><div class="big">.500 → <em>.609</em></div><div class="label">box detection F1</div></div>
+        <div class="panel stat"><div class="big">44% → <em>56%</em></div><div class="label">recall</div></div>
+        <div class="panel stat"><div class="big">58% → <em>67%</em></div><div class="label">precision</div></div>
+        <div class="panel stat"><div class="big">.511 → <em>.863</em></div><div class="label">mean mask IoU</div></div>
+      </div>
+
+      <section class="chapter" id="why">
+        <div class="label">01 · Needs (why)</div>
+        <h2>What happens when people are painted into the wall?</h2>
+        <p>This was our final project for ECE 488: Fundamental Image Processing. Our research question was simple: how can image processing improve person detection when subjects blend into complex backgrounds?</p>
+        <p>To test it, we used photos of Liu Bolin's body-painted performers, who are painted to match the shelves, walls, and murals behind them. They are a hard, honest test: everything a detector normally relies on is deliberately hidden.</p>
+        <ul class="goals">
+          <li>Measure how well classical and modern detectors handle camouflage</li>
+          <li>Find out which visual cues help or hurt detection</li>
+          <li>Improve detection with image processing instead of retraining a model</li>
+          <li>Go past boxes and recover each performer's silhouette</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="data">
+        <div class="label">02 · Dataset</div>
+        <h2>30 photos, 25 hidden performers</h2>
+        <p>We split 30 photos into 8 for development and 22 for testing, keeping related scenes in the same split. We rated each performer by how many body cues were still visible and drew a reference box around each one: 11 easy, 10 medium, and 4 hard targets across the test set.</p>
+        <div class="callout">
+          <div class="label">How we scored it</div>
+          <p>A detection counts as a hit when it overlaps a reference box with IoU ≥ .50 (overlap area ÷ union area). Every other box is a false positive. Precision = hits ÷ boxes kept, recall = hits ÷ 25, and F1 balances the two.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="baselines">
+        <div class="label">03 · Baselines</div>
+        <h2>Classical detectors barely see them. Neural ones see about half.</h2>
+        <p>Classical detectors barely registered the performers. Default HOG/SVM found 0 of 25 with 90 false boxes, a Haar full-body cascade found 0 with 35, and the Daimler HOG detector found 4, but buried them under 1,929 false boxes. We then evaluated eight pretrained neural detectors on the same targets, all with the same 0.30 person-score cutoff.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Detector</th><th class="num">Hits</th><th class="num">False</th><th class="num">F1</th><th class="num">Easy</th><th class="num">Med.</th><th class="num">Hard</th></tr></thead>
+            <tbody>
+              <tr class="win"><td>YOLOX-M</td><td class="num">11</td><td class="num">8</td><td class="num">.500</td><td class="num">9/11</td><td class="num">2/10</td><td class="num">0/4</td></tr>
+              <tr><td>YOLO11m</td><td class="num">11</td><td class="num">9</td><td class="num">.489</td><td class="num">9/11</td><td class="num">2/10</td><td class="num">0/4</td></tr>
+              <tr><td>RetinaNet v2</td><td class="num">12</td><td class="num">16</td><td class="num">.453</td><td class="num">8/11</td><td class="num">4/10</td><td class="num">0/4</td></tr>
+              <tr><td>RT-DETR-L</td><td class="num">9</td><td class="num">13</td><td class="num">.383</td><td class="num">6/11</td><td class="num">3/10</td><td class="num">0/4</td></tr>
+              <tr><td>FCOS</td><td class="num">12</td><td class="num">39</td><td class="num">.316</td><td class="num">7/11</td><td class="num">5/10</td><td class="num">0/4</td></tr>
+              <tr><td>Faster R-CNN v2</td><td class="num">14</td><td class="num">52</td><td class="num">.308</td><td class="num">7/11</td><td class="num">7/10</td><td class="num">0/4</td></tr>
+              <tr><td>NanoDet-Plus</td><td class="num">5</td><td class="num">14</td><td class="num">.227</td><td class="num">4/11</td><td class="num">1/10</td><td class="num">0/4</td></tr>
+              <tr><td>SSDLite320</td><td class="num">3</td><td class="num">5</td><td class="num">.182</td><td class="num">2/11</td><td class="num">1/10</td><td class="num">0/4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>YOLOX-M had the best balance (F1 .500, 58% precision, 44% recall), so we used it for everything that followed. Faster R-CNN found the most performers but drew 52 false boxes. All eight models missed all four hard targets.</p>
+      </section>
+
+      <section class="chapter" id="diagnose">
+        <div class="label">04 · What fools it</div>
+        <h2>Structure helps. Repeated textures and look-alikes hurt.</h2>
+        <div class="trip">
+          <div class="panel"><span class="pill teal">EASY</span><h4>Recognizable structure</h4><p>When heads, shoes, and upright outlines stay visible, both YOLO models found every striped performer.</p></div>
+          <div class="panel"><span class="pill accent">MEDIUM</span><h4>Repeated textures</h4><p>Both YOLO models missed all 11 performers painted into repeating patterns.</p></div>
+          <div class="panel"><span class="pill red">HARD</span><h4>Small figures, look-alikes</h4><p>YOLOX-M confidently boxed a portrait on the wall instead of the small performer in front of it.</p></div>
+        </div>
+        <p>These patterns pointed to four fixes: strengthen faint features, reduce background clutter, enlarge small figures, and reject portrait look-alikes.</p>
+        <div class="pair">
+          <figure><img src="../assets/img/camo/shape-before.jpg" alt="Photo 16 before shape filtering: the detector boxes a portrait on the wall" data-zoom><figcaption>Before: YOLOX-M boxes the <b>portrait on the wall</b> as a person.</figcaption></figure>
+          <figure><img src="../assets/img/camo/shape-after.jpg" alt="Photo 16 after the wide portrait box is removed" data-zoom><figcaption>After the shape check: the wide portrait box is gone. The small performer is still missed.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="fusion">
+        <div class="label">05 · Multi-view fusion</div>
+        <h2>Show the detector several versions of the same photo</h2>
+        <p>We kept YOLOX-M fixed and ran it on filtered versions of each photo: CLAHE for local contrast, Gaussian blur to calm busy textures, and gamma brightening for faint midtones. Filters can erase useful detail on their own, so instead of picking one, we fused the boxes from every view, adapting weighted boxes fusion. Then a body-shape check removed boxes too wide to be a standing person.</p>
+        <div class="pair">
+          <figure><img src="../assets/img/camo/detection-photo3-original.jpg" alt="Photo 3, original, with reference and proposal boxes" data-zoom><figcaption>Photo 3, original: the child's box scores <b>0.166</b>.</figcaption></figure>
+          <figure><img src="../assets/img/camo/detection-photo3-clahe.jpg" alt="Photo 3 after CLAHE contrast enhancement" data-zoom><figcaption>After CLAHE: the same box scores <b>0.613</b>.</figcaption></figure>
+          <figure><img src="../assets/img/camo/detection-original.jpg" alt="Photo 20, original produce display" data-zoom><figcaption>Photo 20, original: the performer scores <b>0.104</b>.</figcaption></figure>
+          <figure><img src="../assets/img/camo/detection-gaussian.jpg" alt="Photo 20 after Gaussian smoothing" data-zoom><figcaption>After Gaussian smoothing: <b>0.476</b>.</figcaption></figure>
+        </div>
+        <p class="figcap">Green marks the reference box; orange marks the model's proposal.</p>
+        <p>Neither filter is a reliable detector on its own: each one also lost some original detections. That's why the final pipeline fuses boxes from the original, Gaussian, and gamma views. Overlapping boxes (IoU ≥ 0.55) are merged by confidence, and fused boxes scoring 0.30 or more are kept. The shape check then rejects any box wider than 0.934 times its height, a limit chosen from the development photos.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Configuration</th><th class="num">Hits</th><th class="num">False</th><th class="num">F1</th><th class="num">Lost</th></tr></thead>
+            <tbody>
+              <tr><td>Original</td><td class="num">11</td><td class="num">8</td><td class="num">.500</td><td class="num">0</td></tr>
+              <tr><td>CLAHE alone</td><td class="num">12</td><td class="num">8</td><td class="num">.533</td><td class="num">1</td></tr>
+              <tr><td>Original + Gaussian</td><td class="num">13</td><td class="num">8</td><td class="num">.565</td><td class="num">0</td></tr>
+              <tr><td>Original + Gaussian + gamma</td><td class="num">14</td><td class="num">9</td><td class="num">.583</td><td class="num">0</td></tr>
+              <tr><td>Overlapping strips</td><td class="num">13</td><td class="num">16</td><td class="num">.481</td><td class="num">0</td></tr>
+              <tr class="win"><td>Original + Gaussian + gamma + shape check</td><td class="num">14</td><td class="num">7</td><td class="num">.609</td><td class="num">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="wide-fig"><img src="../assets/img/camo/detection-results.jpg" alt="Chart of hits and false boxes for each pipeline configuration" data-zoom><figcaption class="figcap">Hits and false boxes as each step is added.</figcaption></figure>
+        <p>Gaussian fusion added two hits, gamma added one, and the shape check removed two false boxes, all while keeping every one of the 11 original hits. Not every idea worked: sharpening, zooming, strips, and mirrored views either sharpened the clutter too or added false boxes.</p>
+      </section>
+
+      <section class="chapter" id="masks">
+        <div class="label">06 · Silhouettes</div>
+        <h2>From boxes to the performer's actual shape</h2>
+        <p>As an extra, we asked whether recurring poses could improve pixel-level segmentation. We hand-traced four performers and compared masks from GrabCut, preprocessed GrabCut, pose transfer (aligning an arms-down outline from another photo), and Photoshop's selection tools.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th class="num">Mean mask IoU</th></tr></thead>
+            <tbody>
+              <tr><td>Raw GrabCut</td><td class="num">.511</td></tr>
+              <tr><td>Preprocessing (best)</td><td class="num">.610</td></tr>
+              <tr><td>Photoshop, box prompt</td><td class="num">.644</td></tr>
+              <tr><td>Photoshop, no box then clipped</td><td class="num">.694</td></tr>
+              <tr class="win"><td>Pose transfer (best)</td><td class="num">.863</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="wide-fig"><img src="../assets/img/camo/photo-8-segmentation.jpg" alt="Photo 8: manual trace, pose transfer, and Photoshop masks overlaid on the photo" data-zoom><figcaption class="figcap">Photo 8 (<i>Panda</i>): pose transfer from Photo 7 reached <b>0.930 IoU</b>, versus 0.393 for raw GrabCut.</figcaption></figure>
+        <figure class="wide-fig"><img src="../assets/img/camo/photo-24-segmentation.jpg" alt="Photo 24: raised-arms pose, with pose transfer and Photoshop masks" data-zoom><figcaption class="figcap">Photo 24: an upright template reached only <b>0.707</b> and missed the raised arms. Photoshop, clipped to the box, reached 0.983.</figcaption></figure>
+        <p class="figcap">Left to right: the hand-traced reference, then each method's mask. The yellow rectangle is the box every method was given.</p>
+        <p>Pose transfer beat Photoshop on two of four photos, but one template can't fit every body position: an arms-down outline can't match a performer with raised arms. Segmentation also depends on a good box. Widening every box to 125% dropped mean GrabCut IoU from 0.511 to 0.414 across 216 method-and-box tests.</p>
+      </section>
+
+      <section class="chapter" id="outcome">
+        <div class="label">07 · Outcome</div>
+        <h2>Better boxes, much better silhouettes, and honest limits</h2>
+        <p>Fusing filtered views lifted recall to 56% and precision to 67%, with no original hits lost. We still missed all four hard targets. We also reused test images while choosing some settings, so the next step is to lock the pipeline and test it on new photos.</p>
+        <ul class="goals">
+          <li>Adapt box margins to each subject and build a larger library of poses</li>
+          <li>Run the full box-to-mask pipeline on unseen photos</li>
+          <li>Try the method on wildlife photos and on video</li>
+        </ul>
+        <p>Team: Sidak Singh led bounding-box detection and detector analysis. Gabe Quarranttey led segmentation, the Photoshop comparisons, and all four hand-traced masks. I selected the photos, ranked their difficulty, and worked on the detection pipeline.</p>
+        <figure class="media" id="poster">
+          <img src="../assets/img/camouflage-poster.jpg" alt="Research poster: Improving Person Detection Under Visual Camouflage" data-zoom>
+          <figcaption>Final poster, ECE 488 · click to enlarge · <a href="../media/camouflage-poster.pdf" download style="color: var(--accent-text)">download PDF ↓</a> · <a href="https://github.com/gquar/camouflaged-person-detection" target="_blank" rel="noopener" style="color: var(--accent-text)">code ↗</a></figcaption>
+        </figure>
+      </section>
+
+      <p class="credit">Photographs and camouflage work © Liu Bolin, shown here for research and education. Figures from the project repository.</p>
+      <a class="panel next" href="sea-vqa.html">
+        <div><div class="label">next → 03 / 07</div><div class="t">SEA-VQA: Testing AI on Kenyan Culture</div></div>
+        <span class="go">→</span>
+      </a>
+    </article>
+  </div>
+
+  <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

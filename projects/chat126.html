@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>Chat126: A Tiny Language Model | Olatunbosun Lapite</title>
+  <meta name="description" content="An order-k Markov language model in Java that generates text one character at a time, built for Princeton COS 126.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .markov { padding: 18px; margin: 18px 0; }
+    .markov textarea { width: 100%; height: 110px; resize: vertical; font-family: var(--mono); font-size: .75rem; line-height: 1.5; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .markov .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 14px 0; }
+    .markov .controls label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+    .markov select { min-width: 0; }
+    .markov .controls input[type=range] { accent-color: var(--accent); width: 120px; }
+    .markov select { font: inherit; font-family: var(--mono); font-size: .72rem; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 12px; max-width: 100%; }
+    .markov .controls b { color: var(--accent-text); font-family: var(--mono); min-width: 3ch; }
+    .markov .out { font-family: var(--mono); font-size: .9rem; line-height: 1.7; border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; min-height: 3em; white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="status" href="../projects.html">← all projects</a>
+      <nav class="navpills" aria-label="Main">
+        <a href="../index.html">home</a>
+        <a class="active" href="../projects.html">projects</a>
+        <a href="../personal.html">personal</a>
+        <a href="../resume.html">resume</a>
+        <a href="../contact.html">contact</a>
+      </nav>
+      <div class="tb-right">
+        <button class="themebtn" type="button" aria-label="Switch to light mode" title="Light / dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+        </button>
+        <a class="homebtn" href="../index.html" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
+      </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap case">
+    <nav class="toc" aria-label="On this page">
+      <span class="label">on this page</span>
+      <a href="#why">01<span>Needs (why)</span></a>
+      <a href="#model">02<span>The model</span></a>
+      <a href="#build">03<span>How I built it</span></a>
+      <a href="#demo">04<span>Try it</span></a>
+      <a href="#outcome">05<span>Outcome</span></a>
+    </nav>
+
+    <article>
+      <header class="case-head">
+        <div>
+          <div class="label accent">06 · Chat126 · 2025</div>
+          <h1>Chat126: A Tiny Language Model</h1>
+          <p class="lede">A pocket-sized cousin of ChatGPT: a Markov model that learns which letters tend to follow which, then writes new text one character at a time.</p>
+          <div class="btns">
+            <a class="btn primary" href="#demo">try it live ↓</a>
+            <a class="btn" href="#model">how it works ↓</a>
+          </div>
+        </div>
+        <div class="art"><img src="../assets/img/chat126.svg" alt="Cartoon of a chat bubble generating text one letter at a time from k-gram probabilities"></div>
+      </header>
+
+      <div class="facts">
+        <div><div class="label">Role</div><div class="v">Built MarkovLM and the Chat126 client</div></div>
+        <div><div class="label">Timeline</div><div class="v">Spring 2025 · COS 126</div></div>
+        <div><div class="label">Team</div><div class="v">2 people · Roberto Sampaio and me</div></div>
+        <div><div class="label">Status</div><div class="v">● Complete</div></div>
+        <div><div class="label">Stack</div><div class="pills"><span class="pill">Java</span><span class="pill">Symbol tables</span><span class="pill">Markov chains</span><span class="pill">Probability</span></div></div>
+      </div>
+
+      <div class="trio">
+        <div class="panel"><div class="n">1</div><h3>The problem</h3><p>Generate text that sounds like a given author, quickly, without searching the whole source text for every new letter.</p></div>
+        <div class="panel"><div class="n">2</div><h3>What I built</h3><p>An order-k Markov language model backed by symbol tables, plus a client that samples from it to write new text.</p></div>
+        <div class="panel"><div class="n">3</div><h3>The result</h3><p>Text that picks up the style of its source, with every prediction in logarithmic time.</p></div>
+      </div>
+
+      <section class="chapter" id="why">
+        <div class="label">01 · Needs (why)</div>
+        <h2>The idea behind chatbots, at its smallest</h2>
+        <p>Generative AI tools like ChatGPT write by predicting what comes next. In 1948, Claude Shannon proposed a much simpler version of the same idea in <em>A Mathematical Theory of Communication</em>: model English as a Markov chain, where the next letter depends only on the few letters before it. Chat126 automates his method.</p>
+      </section>
+
+      <section class="chapter" id="model">
+        <div class="label">02 · The model</div>
+        <h2>Letters that follow letters</h2>
+        <p>An <strong>order-k</strong> model looks at the last k characters, called a <strong>k-gram</strong>. From the training text, it counts which characters come right after each k-gram. If "th" is followed by "e" 60 times, "i" 25 times, "a" 10 times, and "o" 5 times, then after "th" the model writes "e" with probability 3/5.</p>
+        <p>To generate, it starts with the first k characters of the text, samples the next character, drops the oldest one from the k-gram, and repeats. Small k gives gibberish; larger k gives text that sounds more and more like the source.</p>
+        <div class="callout">
+          <div class="label">No dead ends</div>
+          <p>The text is treated as circular: the first characters follow the last ones. That way every k-gram has at least one character after it, so the chain never gets stuck.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="build">
+        <div class="label">03 · How I built it</div>
+        <h2>Counting fast with symbol tables</h2>
+        <p>Re-scanning the whole text for every new letter is far too slow on a large book. Instead, <code>MarkovLM</code> preprocesses the text once into two symbol tables keyed by k-gram:</p>
+        <ul class="goals">
+          <li>One maps each k-gram to how many times it appears</li>
+          <li>One maps each k-gram to an array of 128 counts, one for every ASCII character that could follow it</li>
+          <li><code>predictNext()</code> samples a character with probability proportional to its count</li>
+          <li>Invalid k-grams throw an <code>IllegalArgumentException</code></li>
+          <li>Input text runs through <code>ToASCII</code> first: accents are stripped (é becomes e) and any other non-ASCII character becomes a space, so every character fits in the 128-slot array</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Operation</th><th class="num">Running time</th></tr></thead>
+            <tbody>
+              <tr><td>Build the model from n characters</td><td class="num">n log n</td></tr>
+              <tr><td>freq(kgram), freq(kgram, c)</td><td class="num">log n</td></tr>
+              <tr><td>predictNext(kgram)</td><td class="num">log n</td></tr>
+              <tr class="win"><td>Chat126: generate T characters</td><td class="num">n log n + T log n</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code"><span class="c"># order k = 5, write T = 300 characters</span>
+<span class="k">java</span> Chat126 5 300 &lt; input.txt</pre>
+      </section>
+
+      <section class="chapter" id="demo">
+        <div class="label">04 · Try it</div>
+        <h2>Run a Markov model in your browser</h2>
+        <p>This is a JavaScript version of the same algorithm. Pick one of the public-domain texts we trained on in the assignment, change the order k, and generate. You can also paste in your own text.</p>
+        <div class="panel markov" data-markov>
+          <textarea aria-label="Training text" spellcheck="false">Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this. But, in a larger sense, we can not dedicate -- we can not consecrate -- we can not hallow -- this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here. It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us -- that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion -- that we here highly resolve that these dead shall not have died in vain -- that this nation, under God, shall have a new birth of freedom -- and that government of the people, by the people, for the people, shall not perish from the earth.</textarea>
+          <div class="controls">
+            <label class="label">train on
+              <select data-corpus>
+                <option value="">Gettysburg Address</option>
+                <option value="amendments">Constitutional Amendments</option>
+                <option value="as-you-like-it">As You Like It (Act II)</option>
+                <option value="iolanthe">Iolanthe (Gilbert &amp; Sullivan)</option>
+                <option value="aesop">Aesop's Fables</option>
+                <option value="mother-goose">Mother Goose</option>
+                <option value="winnie-the-pooh">Winnie-the-Pooh</option>
+              </select>
+            </label>
+            <label class="label">order k <input type="range" min="0" max="10" value="4" data-k> <b data-kv>4</b></label>
+            <label class="label">length <input type="range" min="50" max="600" step="10" value="300" data-t> <b data-tv>300</b></label>
+            <button class="btn primary" type="button" data-gen>generate</button>
+          </div>
+          <div class="out" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="chapter" id="outcome">
+        <div class="label">05 · Outcome</div>
+        <h2>Small model, big idea</h2>
+        <p>I built Chat126 with my partner, Roberto Sampaio. It shows the core loop behind modern language models (count, predict, sample, repeat) in plain Java. It also made the trade-off clear: a larger context window k produces more convincing text, but it needs more data and starts copying the source word for word.</p>
+      </section>
+      <a class="panel next" href="atomic-nature-of-matter.html">
+        <div><div class="label">next → 07 / 07</div><div class="t">Atomic Nature of Matter</div></div>
+        <span class="go">→</span>
+      </a>
+    </article>
+  </div>
+
+  <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

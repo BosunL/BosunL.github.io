@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Cartoon of a processor chip next to a fetch, decode, execute state machine">
+  <defs><pattern id="dotsP" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#F3EBDD" opacity=".08"/></pattern></defs>
+  <rect width="480" height="300" fill="#0c0c0c"/><rect width="480" height="300" fill="url(#dotsP)"/>
+  <g stroke="#F3EBDD" stroke-opacity=".55" stroke-width="3" stroke-linecap="round">
+    <path d="M86 92v-22M108 92v-22M130 92v-22M152 92v-22M174 92v-22M196 92v-22"/>
+    <path d="M86 230v22M108 230v22M130 230v22M152 230v22M174 230v22M196 230v22"/>
+    <path d="M70 108h-22M70 130h-22M70 152h-22M70 174h-22M70 196h-22M70 218h-22"/>
+    <path d="M212 108h22M212 130h22M212 152h22M212 174h22M212 196h22M212 218h22"/>
+  </g>
+  <rect x="70" y="92" width="142" height="138" rx="14" fill="#161616" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="92" y="114" width="98" height="94" rx="8" fill="none" stroke="#FF8A1F" stroke-width="2" stroke-dasharray="5 4"/>
+  <g font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">
+    <text x="141" y="156" font-size="22" fill="#FF8A1F">PUnC</text>
+    <text x="141" y="180" font-size="11" fill="#F3EBDD" opacity=".7">16-bit · LC-3</text>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">
+    <circle cx="330" cy="82" r="30" fill="#FF8A1F"/><text x="330" y="86" fill="#0b0b0b">FETCH</text>
+    <circle cx="412" cy="176" r="30" fill="none" stroke="#F3EBDD" stroke-width="2"/><text x="412" y="180" fill="#F3EBDD">DECODE</text>
+    <circle cx="300" cy="226" r="30" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="300" y="230" fill="#4FD1C5">EXEC</text>
+  </g>
+  <g fill="none" stroke="#F3EBDD" stroke-opacity=".6" stroke-width="2" stroke-linecap="round">
+    <path d="M356 98 Q395 115 404 146"/><path d="M398 202 Q370 228 332 228"/><path d="M286 199 Q282 140 304 104"/>
+  </g>
+  <g fill="#F3EBDD" fill-opacity=".8"><path d="M404 146l-7-6 9-2z"/><path d="M332 228l8-5 0 9z"/><path d="M304 104l-1 9 8-5z"/></g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Cartoon of a radar screen with a sweep line and detected dots above an ultrasonic sensor">
+  <defs>
+    <pattern id="dots3" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.2" fill="#F3EBDD" opacity=".08"/>
+    </pattern>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4FD1C5" stop-opacity="0"/>
+      <stop offset="1" stop-color="#4FD1C5" stop-opacity=".45"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="#0c0c0c"/>
+  <rect width="480" height="300" fill="url(#dots3)"/>
+  <g fill="none" stroke="#F3EBDD" stroke-opacity=".22" stroke-width="1.5">
+    <path d="M80 220 A160 160 0 0 1 400 220"/>
+    <path d="M120 220 A120 120 0 0 1 360 220"/>
+    <path d="M160 220 A80 80 0 0 1 320 220"/>
+    <path d="M200 220 A40 40 0 0 1 280 220"/>
+    <path d="M240 220 L240 60"/><path d="M240 220 L127 107"/><path d="M240 220 L353 107"/>
+    <path d="M72 220 H408"/>
+  </g>
+  <!-- sweep wedge -->
+  <path d="M240 220 L353 107 A160 160 0 0 1 382 147 Z" fill="url(#sweep)"/>
+  <path d="M240 220 L382 147" stroke="#4FD1C5" stroke-width="2.5"/>
+  <!-- detections -->
+  <g fill="#FF5A5A">
+    <circle cx="196" cy="150" r="4"/><circle cx="206" cy="142" r="4"/><circle cx="218" cy="138" r="4"/>
+    <circle cx="300" cy="156" r="4"/><circle cx="312" cy="164" r="4"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#F3EBDD" opacity=".6">
+    <text x="243" y="176">25cm</text><text x="243" y="136">50cm</text><text x="243" y="96">75cm</text>
+  </g>
+  <!-- sensor -->
+  <rect x="200" y="232" width="80" height="34" rx="6" fill="#1d4ed8"/>
+  <circle cx="222" cy="249" r="11" fill="#d4d4d4"/><circle cx="222" cy="249" r="6" fill="#525252"/>
+  <circle cx="258" cy="249" r="11" fill="#d4d4d4"/><circle cx="258" cy="249" r="6" fill="#525252"/>
+  <!-- readout -->
+  <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+    <rect x="320" y="240" width="120" height="40" rx="6" fill="#FF8A1F"/>
+    <text x="330" y="256" fill="#0b0b0b">ANGLE 63°</text>
+    <text x="330" y="272" fill="#0b0b0b">DIST  36cm</text>
+  </g>
+</svg>

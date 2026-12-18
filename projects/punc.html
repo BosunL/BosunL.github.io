@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>PUnC: 16-Bit Microprocessor | Olatunbosun Lapite</title>
+  <meta name="description" content="A 16-bit stored-program computer in Verilog that runs part of the LC-3 instruction set.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .fsm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0; }
+    .fsm .st { font-family: var(--mono); font-size: .75rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); }
+    .fsm .st.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .fsm .ar { color: var(--muted); font-family: var(--mono); }
+    .decoder { padding: 20px; margin: 18px 0; }
+    .decoder .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .decoder input { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; width: 9ch; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: transparent; color: var(--accent-text); text-transform: uppercase; }
+    .decoder input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .decoder .ex { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
+    .decoder .ex button { font-family: var(--mono); font-size: .72rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer; }
+    .decoder .ex button:hover { border-color: var(--accent); color: var(--accent-text); }
+    .decoder .bits { display: flex; flex-wrap: wrap; gap: 6px; }
+    .decoder .field { border: 1px solid var(--line-strong); border-radius: 10px; padding: 6px 8px; text-align: center; min-width: 0; }
+    .decoder .field b { display: block; font-family: var(--mono); font-size: .95rem; letter-spacing: .12em; }
+    .decoder .field span { font-family: var(--mono); font-size: .62rem; color: var(--muted); text-transform: uppercase; }
+    .decoder .field.op { border-color: var(--accent); } .decoder .field.op b { color: var(--accent-text); }
+    .decoder .asm { font-family: var(--mono); font-size: 1.2rem; font-weight: 700; margin: 16px 0 4px; color: var(--accent-text); }
+    .decoder .what { color: var(--muted); }
+    .sim { padding: 20px; margin: 18px 0; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 20px; }
+    .sim .prog { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: .76rem; max-height: 470px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .sim .prog li { display: grid; grid-template-columns: 2.2em 5.4em 10.5em minmax(0, 1fr); align-items: center; gap: 8px; padding: 5px 10px; border-bottom: 1px dashed var(--line); transition: background .15s; }
+    .sim .prog li:last-child { border-bottom: 0; }
+    .sim .prog li.dat { opacity: .75; }
+    .sim .prog li.cur { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+    .sim .prog li.cur .as { color: var(--accent-text); }
+    .sim .prog li.hit .hx { border-color: var(--accent); color: var(--accent-text); }
+    .sim .ln { color: var(--muted); text-align: right; }
+    .sim .hx { font: inherit; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer; }
+    .sim .hx:hover { border-color: var(--accent); color: var(--accent-text); }
+    .sim .as { font-weight: 700; white-space: nowrap; }
+    .sim .cm { color: var(--muted); font-family: var(--sans, inherit); }
+    .sim .regs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-family: var(--mono); font-size: .8rem; }
+    .sim .regs div { border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 8px; display: flex; justify-content: space-between; }
+    .sim .regs div span { color: var(--muted); }
+    .sim .regs div.chg { border-color: var(--accent); }
+    .sim .regs div.chg b { color: var(--accent-text); }
+    .sim .cc { display: flex; gap: 6px; margin: 10px 0; }
+    .sim .cc span { flex: 1; text-align: center; font-family: var(--mono); font-weight: 700; font-size: .8rem; padding: 6px; border-radius: 8px; border: 1px solid var(--line-strong); color: var(--muted); }
+    .sim .cc span.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .sim .ctl { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .sim .ctl button { font-family: var(--mono); font-size: .75rem; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer; }
+    .sim .ctl button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .sim .ctl button:disabled { opacity: .4; cursor: default; }
+    .sim .msg { font-size: .85rem; color: var(--muted); margin-top: 12px; min-height: 3em; }
+    .sim .msg b { color: var(--accent-text); }
+    .vlinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    @media (max-width: 760px) {
+      .sim { grid-template-columns: 1fr; }
+      .sim .prog { max-height: 340px; }
+      .sim .prog li { grid-template-columns: 2.2em 5.4em minmax(0, 1fr); }
+      .sim .cm { grid-column: 3; font-size: .7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="status" href="../projects.html">← all projects</a>
+      <nav class="navpills" aria-label="Main">
+        <a href="../index.html">home</a>
+        <a class="active" href="../projects.html">projects</a>
+        <a href="../personal.html">personal</a>
+        <a href="../resume.html">resume</a>
+        <a href="../contact.html">contact</a>
+      </nav>
+      <div class="tb-right">
+        <button class="themebtn" type="button" aria-label="Switch to light mode" title="Light / dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+        </button>
+        <a class="homebtn" href="../index.html" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
+      </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap case">
+    <nav class="toc" aria-label="On this page">
+      <span class="label">on this page</span>
+      <a href="#why">01<span>Needs (why)</span></a>
+      <a href="#design">02<span>The design</span></a>
+      <a href="#fsm">03<span>The controller</span></a>
+      <a href="#decode">04<span>Try the decoder</span></a>
+      <a href="#program">05<span>Run a program</span></a>
+      <a href="#challenges">06<span>Challenges</span></a>
+      <a href="#verify">07<span>Verification</span></a>
+      <a href="#outcome">08<span>Outcome</span></a>
+    </nav>
+
+    <article>
+      <header class="case-head">
+        <div>
+          <div class="label accent">05 · PUnC · 2025</div>
+          <h1>PUnC: 16-Bit Microprocessor</h1>
+          <p class="lede">A 16-bit stored-program computer, designed in Verilog from the register file up, that runs part of the LC-3 instruction set.</p>
+          <div class="btns">
+            <a class="btn primary" href="#decode">try the decoder ↓</a>
+            <a class="btn" href="#design">the design ↓</a>
+          </div>
+        </div>
+        <div class="art"><img src="../assets/img/punc.svg" alt="Cartoon of a processor chip next to a fetch, decode, execute state machine"></div>
+      </header>
+
+      <div class="facts">
+        <div><div class="label">Role</div><div class="v">Datapath, controller, and verification</div></div>
+        <div><div class="label">Timeline</div><div class="v">Fall 2025 · Contemporary Logic Design</div></div>
+        <div><div class="label">Team</div><div class="v">2 people · Musse Woldu and me</div></div>
+        <div><div class="label">Status</div><div class="v">● Complete, verified in simulation</div></div>
+        <div><div class="label">Stack</div><div class="pills"><span class="pill">Verilog</span><span class="pill">Vivado</span><span class="pill">FPGA</span><span class="pill">LC-3 ISA</span><span class="pill">FSMs</span></div></div>
+      </div>
+
+      <div class="trio">
+        <div class="panel"><div class="n">1</div><h3>The problem</h3><p>Build a working computer out of logic: one that loads its program from memory and runs it, instruction by instruction.</p></div>
+        <div class="panel"><div class="n">2</div><h3>What I built</h3><p>The datapath, controller, memory, register file, and ALU, written as RTL in Verilog and tied together by a finite state machine.</p></div>
+        <div class="panel"><div class="n">3</div><h3>The result</h3><p>A 16-bit machine that runs real LC-3 programs, checked with custom testbenches and waveform analysis in Vivado.</p></div>
+      </div>
+
+      <div class="stats">
+        <div class="panel stat"><div class="big"><em>16</em>-bit</div><div class="label">words and addresses</div></div>
+        <div class="panel stat"><div class="big"><em>8</em></div><div class="label">general-purpose registers</div></div>
+        <div class="panel stat"><div class="big"><em>N Z P</em></div><div class="label">condition codes</div></div>
+        <div class="panel stat"><div class="big"><em>23</em></div><div class="label">controller states</div></div>
+      </div>
+
+      <section class="chapter" id="why">
+        <div class="label">01 · Needs (why)</div>
+        <h2>Understanding a computer by building one</h2>
+        <p>PUnC was the final project for Contemporary Logic Design, built with my partner Musse Woldu. The goal: take everything from gates and flip-flops up to state machines, and combine it into a stored-program computer. Instructions and data live in the same memory, and the hardware fetches, decodes, and executes them one at a time.</p>
+        <p>It runs a subset of the LC-3 instruction set, a small 16-bit architecture used for teaching. LC-3 is small enough to build by hand, but real enough to run loops, subroutines, and pointer arithmetic.</p>
+      </section>
+
+      <section class="chapter" id="design">
+        <div class="label">02 · The design</div>
+        <h2>Five parts, one machine</h2>
+        <ul class="goals">
+          <li><strong>Register file:</strong> eight 16-bit registers, R0 through R7</li>
+          <li><strong>ALU:</strong> add, bitwise AND, and NOT, with operands from registers or a sign-extended immediate</li>
+          <li><strong>Memory:</strong> 128 words of 16 bits, holding both the program and its data</li>
+          <li><strong>Datapath:</strong> the program counter, instruction register, condition codes, an extra register for indirect loads and stores, and ten multiplexers that route values between parts</li>
+          <li><strong>Controller:</strong> a finite state machine that sets every control signal, every cycle</li>
+        </ul>
+        <div class="callout">
+          <div class="label">RTL design</div>
+          <p>Each block was written at the register-transfer level, so the Verilog describes what moves between registers on each clock edge. That makes it synthesizable onto an FPGA as well as easy to simulate.</p>
+        </div>
+        <p>Before writing any Verilog, we drew the whole datapath by hand: every register, every multiplexer, and every wire the controller drives.</p>
+        <figure class="media narrow"><img src="../assets/img/punc/datapath.jpg" alt="Hand-drawn PUnC datapath: the controller, PC, IR, 128 by 16 memory, 8 by 16 register file, ALU, N, Z, and P flags, indirect register, and ten multiplexers" data-zoom><figcaption>Our hand-drawn datapath plan · click to enlarge</figcaption></figure>
+      </section>
+
+      <section class="chapter" id="fsm">
+        <div class="label">03 · The controller</div>
+        <h2>Fetch, decode, execute, repeat</h2>
+        <p>The controller walks every instruction through the same loop. <strong>Fetch</strong> reads the instruction at the program counter into the instruction register and moves the PC forward. <strong>Decode</strong> reads the 4-bit opcode. <strong>Execute</strong> does the work: an ALU operation, a memory read or write, or a jump. Some instructions, like the indirect load LDI, need extra states to make a second trip to memory. HALT parks the machine for good.</p>
+        <div class="fsm">
+          <span class="st on">FETCH</span><span class="ar">→</span><span class="st">DECODE</span><span class="ar">→</span><span class="st">EXECUTE</span><span class="ar">→</span><span class="st">EXTRA MEMORY STEP</span><span class="ar">↺</span><span class="st">HALT</span>
+        </div>
+        <p>In the finished Verilog, the controller is a 23-state machine with 5-bit state codes. Simple instructions like ADD finish in one execute state. JSR, JSRR, LDI, and STI each take two. Before writing it, we filled in a table of all 19 control signals for every state. That table turned into the controller's code almost line for line.</p>
+        <figure class="media"><img src="../assets/img/punc/control-table.jpg" alt="Table of 19 control signals, such as ir_en, pc_en, RF_w_en, and alu_fx, for each of the controller's 23 states" data-zoom><figcaption>Every control signal in every state · click to enlarge</figcaption></figure>
+        <div class="vlinks"><a class="btn" href="../media/punc-controller.pdf" target="_blank" rel="noopener">read the controller Verilog ↗</a><a class="btn" href="../media/punc-datapath.pdf" target="_blank" rel="noopener">read the datapath Verilog ↗</a></div>
+      </section>
+
+      <section class="chapter" id="decode">
+        <div class="label">04 · Try the decoder</div>
+        <h2>What the controller sees</h2>
+        <p>Every LC-3 instruction is a single 16-bit word. The top four bits pick the operation, and the rest are split into register numbers, immediate values, and offsets. Type an instruction in hex, or pick an example, to see how it splits up:</p>
+        <div class="panel decoder" data-decoder>
+          <div class="row">
+            <label class="label" for="hexin">instruction (hex)</label>
+            <input id="hexin" value="1261" maxlength="6" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="ex">
+            <button data-hex="1261">ADD</button><button data-hex="5020">AND</button><button data-hex="0402">BRz</button><button data-hex="6442">LDR</button><button data-hex="A005">LDI</button><button data-hex="4810">JSR</button><button data-hex="C1C0">RET</button><button data-hex="F025">HALT</button>
+          </div>
+          <div class="bits" aria-live="polite"></div>
+          <div class="asm"></div>
+          <div class="what"></div>
+        </div>
+      </section>
+
+      <section class="chapter" id="program">
+        <div class="label">05 · Run a program</div>
+        <h2>Finding the largest number</h2>
+        <p>Our test program walks through an array of six numbers and stores the largest one in memory. LC-3 has no subtract instruction, so to compare two numbers it flips the bits of the current max and adds 1 to get its negative, then adds that to the current element. The sign of the result decides whether the max changes.</p>
+        <p>Step through it below, the same way PUnC does: one instruction per press. Click any hex word to see it in the decoder above.</p>
+        <div class="panel sim" data-sim>
+          <ol class="prog">
+            <li data-line="0"><span class="ln">0</span><button type="button" class="hx" data-hex="E212" title="Decode this instruction">xE212</button><span class="as">LEA R1, #18</span><span class="cm">R1 points at the first array element (line 19)</span></li>
+            <li data-line="1"><span class="ln">1</span><button type="button" class="hx" data-hex="EA05" title="Decode this instruction">xEA05</button><span class="as">LEA R5, #5</span><span class="cm">R5 holds the address where the loop starts (line 7)</span></li>
+            <li data-line="2"><span class="ln">2</span><button type="button" class="hx" data-hex="2416" title="Decode this instruction">x2416</button><span class="as">LD R2, #22</span><span class="cm">R2 = array length, read from line 25</span></li>
+            <li data-line="3"><span class="ln">3</span><button type="button" class="hx" data-hex="5920" title="Decode this instruction">x5920</button><span class="as">AND R4, R4, #0</span><span class="cm">Clear R4</span></li>
+            <li data-line="4"><span class="ln">4</span><button type="button" class="hx" data-hex="6040" title="Decode this instruction">x6040</button><span class="as">LDR R0, R1, #0</span><span class="cm">R0 = first element, the max so far</span></li>
+            <li data-line="5"><span class="ln">5</span><button type="button" class="hx" data-hex="1261" title="Decode this instruction">x1261</button><span class="as">ADD R1, R1, #1</span><span class="cm">Move the index to the next element</span></li>
+            <li data-line="6"><span class="ln">6</span><button type="button" class="hx" data-hex="14BF" title="Decode this instruction">x14BF</button><span class="as">ADD R2, R2, #-1</span><span class="cm">One fewer element to check</span></li>
+            <li data-line="7"><span class="ln">7</span><button type="button" class="hx" data-hex="0409" title="Decode this instruction">x0409</button><span class="as">BRz #9</span><span class="cm">Counter hit 0? Jump to the end (line 17)</span></li>
+            <li data-line="8"><span class="ln">8</span><button type="button" class="hx" data-hex="6640" title="Decode this instruction">x6640</button><span class="as">LDR R3, R1, #0</span><span class="cm">R3 = current element</span></li>
+            <li data-line="9"><span class="ln">9</span><button type="button" class="hx" data-hex="983F" title="Decode this instruction">x983F</button><span class="as">NOT R4, R0</span><span class="cm">Flip every bit of the max…</span></li>
+            <li data-line="10"><span class="ln">10</span><button type="button" class="hx" data-hex="1921" title="Decode this instruction">x1921</button><span class="as">ADD R4, R4, #1</span><span class="cm">…and add 1, so R4 = −max</span></li>
+            <li data-line="11"><span class="ln">11</span><button type="button" class="hx" data-hex="18C4" title="Decode this instruction">x18C4</button><span class="as">ADD R4, R3, R4</span><span class="cm">R4 = current − max</span></li>
+            <li data-line="12"><span class="ln">12</span><button type="button" class="hx" data-hex="0C01" title="Decode this instruction">x0C01</button><span class="as">BRnz #1</span><span class="cm">Not bigger? Skip the update</span></li>
+            <li data-line="13"><span class="ln">13</span><button type="button" class="hx" data-hex="10E0" title="Decode this instruction">x10E0</button><span class="as">ADD R0, R3, #0</span><span class="cm">New max: R0 = current element</span></li>
+            <li data-line="14"><span class="ln">14</span><button type="button" class="hx" data-hex="1261" title="Decode this instruction">x1261</button><span class="as">ADD R1, R1, #1</span><span class="cm">Next index</span></li>
+            <li data-line="15"><span class="ln">15</span><button type="button" class="hx" data-hex="14BF" title="Decode this instruction">x14BF</button><span class="as">ADD R2, R2, #-1</span><span class="cm">Decrement the counter</span></li>
+            <li data-line="16"><span class="ln">16</span><button type="button" class="hx" data-hex="C140" title="Decode this instruction">xC140</button><span class="as">JMP R5</span><span class="cm">Back to the top of the loop</span></li>
+            <li data-line="17"><span class="ln">17</span><button type="button" class="hx" data-hex="3008" title="Decode this instruction">x3008</button><span class="as">ST R0, #8</span><span class="cm">Store the max at line 26</span></li>
+            <li data-line="18"><span class="ln">18</span><button type="button" class="hx" data-hex="F025" title="Decode this instruction">xF025</button><span class="as">HALT</span><span class="cm">Stop</span></li>
+            <li data-line="19" class="dat"><span class="ln">19</span><button type="button" class="hx" data-hex="0005" title="Decode this instruction">x0005</button><span class="as">.FILL x0005</span><span class="cm">array</span></li>
+            <li data-line="20" class="dat"><span class="ln">20</span><button type="button" class="hx" data-hex="000C" title="Decode this instruction">x000C</button><span class="as">.FILL x000C</span><span class="cm">array</span></li>
+            <li data-line="21" class="dat"><span class="ln">21</span><button type="button" class="hx" data-hex="0003" title="Decode this instruction">x0003</button><span class="as">.FILL x0003</span><span class="cm">array</span></li>
+            <li data-line="22" class="dat"><span class="ln">22</span><button type="button" class="hx" data-hex="0013" title="Decode this instruction">x0013</button><span class="as">.FILL x0013</span><span class="cm">array</span></li>
+            <li data-line="23" class="dat"><span class="ln">23</span><button type="button" class="hx" data-hex="0007" title="Decode this instruction">x0007</button><span class="as">.FILL x0007</span><span class="cm">array</span></li>
+            <li data-line="24" class="dat"><span class="ln">24</span><button type="button" class="hx" data-hex="0008" title="Decode this instruction">x0008</button><span class="as">.FILL x0008</span><span class="cm">array</span></li>
+            <li data-line="25" class="dat"><span class="ln">25</span><button type="button" class="hx" data-hex="0006" title="Decode this instruction">x0006</button><span class="as">.FILL x0006</span><span class="cm">array length</span></li>
+            <li data-line="26" class="dat"><span class="ln">26</span><button type="button" class="hx" data-hex="0000" title="Decode this instruction">x0000</button><span class="as">.FILL x0000</span><span class="cm">result goes here</span></li>
+          </ol>
+          <div>
+            <div class="label" style="margin-bottom:8px">registers</div>
+            <div class="regs"></div>
+            <div class="cc"><span data-cc="n">N</span><span data-cc="z">Z</span><span data-cc="p">P</span></div>
+            <div class="regs pcrow"></div>
+            <div class="ctl"><button type="button" class="primary" data-act="step">step</button><button type="button" data-act="run">run</button><button type="button" data-act="reset">reset</button></div>
+            <div class="msg" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="challenges">
+        <div class="label">06 · Challenges</div>
+        <h2>What made it hard</h2>
+        <p>PUnC took us weeks. These were the hardest parts:</p>
+        <ul class="goals">
+          <li><strong>Datapath bugs:</strong> the hardest problem by far. A single wrong multiplexer select or a missed enable doesn't crash anything. The machine keeps running and quietly computes the wrong value, so the bugs took weeks to find.</li>
+          <li><strong>Nineteen signals, every cycle:</strong> the controller has to set every control signal correctly in each of its 23 states. One wrong entry in the control table shows up only when that exact instruction runs.</li>
+          <li><strong>Two trips to memory:</strong> LDI and STI read an address from memory and then use it, which a single state can't do. We added an indirect register to hold the address between two states, and JSR and JSRR got a second state too, so they could save the return address before jumping.</li>
+          <li><strong>No subtract instruction:</strong> LC-3 can only add, AND, and NOT. To compare two numbers, our test program makes a negative with NOT and +1, then reads the sign of the sum from the condition codes.</li>
+        </ul>
+        <p>The lab also went deeper into processor design than anything I had done before, and the course's resources made that depth manageable.</p>
+      </section>
+
+      <section class="chapter" id="verify">
+        <div class="label">07 · Verification</div>
+        <h2>Proving it in the waveforms</h2>
+        <p>I verified PUnC in Vivado simulation. Custom testbenches loaded programs into memory, ran them, and checked the registers and memory afterward. When an instruction misbehaved, I traced the waveforms cycle by cycle to find the control signal at fault.</p>
+      </section>
+
+      <section class="chapter" id="outcome">
+        <div class="label">08 · Outcome</div>
+        <h2>From gates to programs</h2>
+        <p>The finished computer runs LC-3 programs from start to HALT. Building it made the line between hardware and software concrete: each instruction is just a path through the datapath, chosen by the controller one clock cycle at a time.</p>
+      </section>
+      <a class="panel next" href="chat126.html">
+        <div><div class="label">next → 06 / 07</div><div class="t">Chat126: A Tiny Language Model</div></div>
+        <span class="go">→</span>
+      </a>
+    </article>
+  </div>
+
+  <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

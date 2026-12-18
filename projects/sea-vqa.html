@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>SEA-VQA: Testing AI on Kenyan Culture | Olatunbosun Lapite</title>
+  <meta name="description" content="SEA-VQA: auditing vision-language models on Kenyan cultural images in Swahili, English, and Ateso.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .quiz { max-width: 720px; padding: 20px; margin: 18px 0; }
+    .quiz .q { font-weight: 700; margin: 8px 0 12px; }
+    .quiz .opts { display: grid; gap: 8px; }
+    .quiz button {
+      text-align: left; font: inherit; color: var(--text); background: transparent; cursor: pointer;
+      border: 1px solid var(--line-strong); border-radius: 999px; padding: 9px 16px; display: flex; gap: 12px; align-items: center;
+      transition: border-color .15s, background .15s;
+    }
+    .quiz button b { font-family: var(--mono); color: var(--muted); }
+    .quiz button:hover { border-color: var(--accent); }
+    .quiz button.right { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .quiz button.right b { color: var(--accent-ink); }
+    .quiz button.wrong { border-color: #FF5A5A; color: #FF8C8C; }
+    .quiz .note { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-top: 12px; min-height: 1.2em; }
+    .models { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .models .pill { font-size: 0.8rem; padding: 6px 12px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="status" href="../projects.html">← all projects</a>
+      <nav class="navpills" aria-label="Main">
+        <a href="../index.html">home</a>
+        <a class="active" href="../projects.html">projects</a>
+        <a href="../personal.html">personal</a>
+        <a href="../resume.html">resume</a>
+        <a href="../contact.html">contact</a>
+      </nav>
+      <div class="tb-right">
+        <button class="themebtn" type="button" aria-label="Switch to light mode" title="Light / dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+        </button>
+        <a class="homebtn" href="../index.html" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
+      </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap case">
+    <nav class="toc" aria-label="On this page">
+      <span class="label">on this page</span>
+      <a href="#why">01<span>Needs (why)</span></a>
+      <a href="#data">02<span>Data collection</span></a>
+      <a href="#questions">03<span>Building questions</span></a>
+      <a href="#models">04<span>Models &amp; method</span></a>
+      <a href="#results">05<span>Results</span></a>
+      <a href="#next">06<span>Next steps</span></a>
+    </nav>
+
+    <article>
+      <header class="case-head">
+        <div>
+          <div class="label accent">03 · SEA-VQA · 2026</div>
+          <h1>SEA-VQA: Testing AI on Kenyan Culture</h1>
+          <p class="lede">A visual question answering benchmark that audits vision-language models on Kenyan cultural images, in Swahili, English, and Ateso.</p>
+          <div class="btns">
+            <a class="btn primary" href="#poster" data-zoom="../assets/img/sea-vqa-poster.jpg" data-alt="Research poster: SEA-VQA">view poster</a>
+            <a class="btn" href="https://github.com/BosunL/SEA-VQA" target="_blank" rel="noopener">code on GitHub ↗</a>
+            <a class="btn" href="#questions">try a question ↓</a>
+          </div>
+        </div>
+        <div class="art"><img src="../assets/img/sea-vqa.svg" alt="Cartoon of a photo next to a multiple-choice question"></div>
+      </header>
+
+      <div class="facts">
+        <div><div class="label">Role</div><div class="v">Evaluation pipeline and question design</div></div>
+        <div><div class="label">Timeline</div><div class="v">Summer 2026 · GLS 347</div></div>
+        <div><div class="label">Team</div><div class="v">3 people · Ashley Meier (Princeton), Amakalu Vitalis (Maseno University), and me</div></div>
+        <div><div class="label">Status</div><div class="v">● Presented at Microsoft Africa Research Institute</div></div>
+        <div><div class="label">Stack</div><div class="pills"><span class="pill">Python</span><span class="pill">PyTorch</span><span class="pill">Hugging Face</span><span class="pill">Google Colab</span><span class="pill">Swahili · English · Ateso</span></div></div>
+      </div>
+
+      <div class="trio">
+        <div class="panel"><div class="n">1</div><h3>The problem</h3><p>Vision-language models do well in English, Spanish, and Chinese. Almost nobody checks how they handle culturally specific images in under-represented African languages.</p></div>
+        <div class="panel"><div class="n">2</div><h3>What we built</h3><p>A locally curated set of Kenyan images and 50 multiple-choice questions in three languages, with distractors chosen to be visually and culturally close to the right answer.</p></div>
+        <div class="panel"><div class="n">3</div><h3>The result</h3><p>Three of six models scored close to random guessing (25%). Only one model passed 50% on average, and the weakest languages were the least represented online.</p></div>
+      </div>
+
+      <div class="stats">
+        <div class="panel stat"><div class="big"><em>1,000+</em></div><div class="label">images captured across Kenya</div></div>
+        <div class="panel stat"><div class="big"><em>50</em></div><div class="label">questions × 3 languages</div></div>
+        <div class="panel stat"><div class="big"><em>6</em></div><div class="label">models evaluated</div></div>
+        <div class="panel stat"><div class="big"><em>25%</em></div><div class="label">random-guess baseline</div></div>
+      </div>
+
+      <section class="chapter" id="why">
+        <div class="label">01 · Needs (why)</div>
+        <h2>AI that sees the world mostly through Western data</h2>
+        <p>I spent the summer of 2026 as an AI Research Intern with the Princeton Institute for International and Regional Studies (PIIRS) in Nairobi, Kenya, including six weeks of fieldwork across the country.</p>
+        <p>Kenyan cultural knowledge is thin in the web-scale datasets these models learn from, and languages like Ateso barely appear in multilingual evaluations. Existing benchmarks such as Afri-MCQA and CVQA cover only a little locally grounded imagery in Swahili, English, and Ateso. We wanted to measure that gap directly.</p>
+        <ul class="goals">
+          <li>Build a dataset of Kenyan cultural images with local context</li>
+          <li>Ask the same questions in a well-resourced language and two under-resourced ones</li>
+          <li>Compare how well current models transfer across those languages</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="data">
+        <div class="label">02 · Data collection</div>
+        <h2>Over 1,000 photos, captioned with what they mean</h2>
+        <p>We captured more than 1,000 culturally relevant images across Kenya, aiming to cover the categories used by CVQA. We captioned a portion of them in multiple languages, describing each image's location, visual content, and cultural significance. Those captions became the ground truth for writing questions.</p>
+        <div class="photo-strip">
+          <img src="../assets/img/sea/1.jpg" alt="A man painting a wooden fishing boat" data-zoom>
+          <img src="../assets/img/sea/2.jpg" alt="A vendor spreading small fish to dry in the sun" data-zoom>
+          <img src="../assets/img/sea/3.jpg" alt="A row of parked boda boda motorcycles" data-zoom>
+          <img src="../assets/img/sea/4.jpg" alt="A red M-Pesa and Coca-Cola kiosk by the road" data-zoom>
+          <img src="../assets/img/sea/5.jpg" alt="Birds perched on a metal bridge over a lake" data-zoom>
+          <img src="../assets/img/sea/6.jpg" alt="Baskets of grains and beans at a market stall" data-zoom>
+        </div>
+        <p class="figcap">A few of the images we captured for the dataset. Click to enlarge.</p>
+      </section>
+
+      <section class="chapter" id="questions">
+        <div class="label">03 · Building questions</div>
+        <h2>Wrong answers that are almost right</h2>
+        <p>From 14 selected images we wrote 50 questions, each with four answer choices, and translated them into Swahili, English, and Ateso. The captions told us the correct answer. For the wrong answers, we picked objects that look similar or come from similar cultures, so a model can't pass by spotting the one obviously different option.</p>
+        <p>Here are two questions from one of our example images. Try them:</p>
+        <figure class="media narrow"><img src="../assets/img/sea-vqa-example.jpg" alt="Two people wearing fringed sisal skirts dyed pink and blue" data-zoom><figcaption>Example image from the dataset</figcaption></figure>
+
+        <div class="panel quiz" data-quiz>
+          <div class="label">Question 1</div>
+          <div class="q">What attire is being worn in this image?</div>
+          <div class="opts">
+            <button data-right><b>A</b>Owali sisal skirts</button>
+            <button><b>B</b>Hula kahiko skirts</button>
+            <button><b>C</b>Piupiu skirts</button>
+            <button><b>D</b>Liku</button>
+          </div>
+          <div class="note"></div>
+        </div>
+
+        <div class="panel quiz" data-quiz>
+          <div class="label">Question 2</div>
+          <div class="q">What community is this attire representative of?</div>
+          <div class="opts">
+            <button data-right><b>A</b>Luo</button>
+            <button><b>B</b>Maasai</button>
+            <button><b>C</b>Somali</button>
+            <button><b>D</b>Meru</button>
+          </div>
+          <div class="note"></div>
+        </div>
+      </section>
+
+      <section class="chapter" id="models">
+        <div class="label">04 · Models &amp; method</div>
+        <h2>Six models, one fair test</h2>
+        <p>We chose six open models known for multilingual ability, visual question answering, or multicultural training data.</p>
+        <p>Click a model to see what it is and what it's good at:</p>
+        <div class="models" role="tablist" aria-label="Models">
+          <button type="button" class="pill" role="tab" aria-selected="false" data-model="blip-base">BLIP-VQA-Base</button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-model="blip-large">BLIP-VQA-CapFilt-Large</button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-model="pangea">Pangea-7B</button>
+          <button type="button" class="pill accent" role="tab" aria-selected="true" data-model="gemma">Gemma-3-4B-IT</button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-model="phi">Phi-3-Vision-128k</button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-model="aya">Aya-Vision-8B</button>
+        </div>
+        <div class="panel model-detail">
+          <div class="model-card" data-model-card="blip-base">
+            <div class="mc-top"><h3>BLIP-VQA-Base</h3><span class="label">Salesforce · 2022</span></div>
+            <div class="pill accent">English VQA baseline</div>
+            <p>A compact model from Salesforce's BLIP family that pairs a vision transformer with a text encoder and decoder. It was fine-tuned on the VQAv2 dataset to give short answers to questions about an image. It was trained mostly on English web data, which makes it a useful baseline for what a general model knows.</p>
+          </div>
+          <div class="model-card" data-model-card="blip-large">
+            <div class="mc-top"><h3>BLIP-VQA-CapFilt-Large</h3><span class="label">Salesforce · 2022</span></div>
+            <div class="pill accent">Bigger BLIP, cleaner data</div>
+            <p>The larger BLIP model, with a ViT-L image encoder. Its pretraining data was cleaned with CapFilt, which writes new captions for web images and filters out noisy ones. Like BLIP-Base, it was fine-tuned on VQAv2 and is mostly English, so it tests whether more scale and cleaner data help on unfamiliar culture.</p>
+          </div>
+          <div class="model-card" data-model-card="pangea">
+            <div class="mc-top"><h3>Pangea-7B</h3><span class="label">Carnegie Mellon · 2024</span></div>
+            <div class="pill accent">Built for multilingual, multicultural use</div>
+            <p>An open 7-billion-parameter multimodal model from CMU, trained on a dataset of about 6 million instructions in 39 languages that was designed to be culturally diverse. It was the model most explicitly built for this kind of task, which made its near-random score one of our more surprising results.</p>
+          </div>
+          <div class="model-card on" data-model-card="gemma">
+            <div class="mc-top"><h3>Gemma-3-4B-IT</h3><span class="label">Google · 2025</span></div>
+            <div class="pill accent">Best overall in our test</div>
+            <p>Google's instruction-tuned, 4-billion-parameter open model. It reads images through a SigLIP vision encoder and was trained on text in over 140 languages. In our evaluation it had the highest overall accuracy, the strongest Swahili, and was the only model to average above 50%. We ran it separately in all three languages.</p>
+          </div>
+          <div class="model-card" data-model-card="phi">
+            <div class="mc-top"><h3>Phi-3-Vision-128k</h3><span class="label">Microsoft · 2024</span></div>
+            <div class="pill accent">Small model, long context</div>
+            <p>A 4.2-billion-parameter multimodal model from Microsoft's Phi-3 family, with a 128K-token context window. It is known for strong reasoning for its size, especially on charts, documents, and text in images. In our test it scored best in English.</p>
+          </div>
+          <div class="model-card" data-model-card="aya">
+            <div class="mc-top"><h3>Aya-Vision-8B</h3><span class="label">Cohere For AI · 2025</span></div>
+            <div class="pill accent">Multilingual by design</div>
+            <p>An open-weights vision-language model from Cohere's Aya project, built to understand images and answer in 23 languages. It was one of the three models that clearly beat random guessing, averaging between 40% and 50%.</p>
+          </div>
+        </div>
+        <p>Each model ran in its own Colab notebook through Hugging Face Transformers, with the same setup for every one:</p>
+        <ul class="goals">
+          <li>A one-shot prompt shows a sample question, then asks for a single letter: A, B, C, or D</li>
+          <li>The four choices are shuffled for every question, so the right answer's position gives nothing away</li>
+          <li>The reply is read for a letter; if there isn't one, it's matched against the answer text</li>
+          <li>A 5-question sanity check runs before every full evaluation</li>
+          <li>Gemma ran separately in all three languages to compare them directly</li>
+        </ul>
+        <pre class="code"><span class="c"># the prompt every model sees</span>
+You are answering a visual multiple choice question.
+You must respond with ONLY a single letter: A, B, C, or D.
+
+Question: <span class="k">{question}</span>
+A. <span class="k">{choice}</span>   B. <span class="k">{choice}</span>   C. <span class="k">{choice}</span>   D. <span class="k">{choice}</span>
+Answer:</pre>
+      </section>
+
+      <section class="chapter" id="results">
+        <div class="label">05 · Results</div>
+        <h2>Language mattered, and so did the model</h2>
+        <p>With four choices per question, random guessing scores 25%. Both BLIP models and Pangea landed close to that, which suggests language wasn't even the main factor for them: they simply couldn't answer.</p>
+        <p>Aya, Gemma, and Phi did noticeably better, averaging between 40% and 50%. Gemma had the highest overall accuracy and the strongest Swahili. Phi was best in English. Only Gemma-3-4B-IT passed 50% on average.</p>
+        <p>Because the BLIP models sat near 25% in every language, the bottleneck for them wasn't the language. It was the missing cultural visual knowledge underneath.</p>
+        <div class="callout">
+          <div class="label">Takeaway</div>
+          <p>Current vision-language models struggle with culturally relevant questions, especially in under-resourced African languages. Training data that is mostly Western and web-scale leaves real blind spots.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="next">
+        <div class="label">06 · Next steps</div>
+        <h2>Bigger data, more models, more trials</h2>
+        <ul class="goals">
+          <li>Evaluate closed-source and cloud-based vision-language models</li>
+          <li>Grow the dataset, run repeated trials, and add more question types</li>
+          <li>Average scores across runs to remove bias from single trials</li>
+        </ul>
+        <p>We worked within real limits: every model ran on our laptops' GPUs, and each one took upward of 30 minutes to answer the full question set. Team: Ashley Meier (Princeton), Olatunbosun Lapite (Princeton), and Amakalu Vitalis (Maseno University). The project was part of GLS 347, a joint Princeton and Maseno University research program supported by PIIRS.</p>
+        <figure class="media" id="poster" style="max-width:640px">
+          <img src="../assets/img/sea-vqa-poster.jpg" alt="Research poster: SEA-VQA, Visual Question Answering for Kenyan Cultures Across Swahili, English, and Ateso" data-zoom>
+          <figcaption>Final poster, Jul 2026 · click to enlarge · <a href="../media/sea-vqa-poster.pdf" download style="color: var(--accent-text)">download PDF ↓</a> · <a href="https://github.com/BosunL/SEA-VQA" target="_blank" rel="noopener" style="color: var(--accent-text)">code ↗</a></figcaption>
+        </figure>
+      </section>
+
+      <a class="panel next" href="saurs.html">
+        <div><div class="label">next → 04 / 07</div><div class="t">SAURS: Ultrasonic Radar</div></div>
+        <span class="go">→</span>
+      </a>
+    </article>
+  </div>
+
+  <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
+  <script src="../assets/site.js"></script>
+  <script>
+    document.querySelectorAll('[data-quiz]').forEach(q => {
+      const note = q.querySelector('.note');
+      q.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        q.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
+        const right = q.querySelector('[data-right]');
+        right.classList.add('right');
+        if (b !== right) { b.classList.add('wrong'); note.textContent = 'Not quite. The answer is highlighted.'; }
+        else { note.textContent = 'Correct!'; }
+      }));
+    });
+  </script>
+</body>
+</html>
