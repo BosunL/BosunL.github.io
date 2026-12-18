@@ -1,3 +1,4 @@
 # GitHub Pages settings: show the README on GitHub only, not as a page on the site
 exclude:
   - README.md
+  - serve.py
