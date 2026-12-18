@@ -11,7 +11,7 @@ My personal portfolio. I'm an Electrical and Computer Engineering student at Pri
 | [Home](https://bosunl.github.io) | Name card with a quick tour of my focus areas, featured projects, and contact links |
 | [Projects](https://bosunl.github.io/projects) | All seven projects, filterable by academic, research, hardware, and internship |
 | [Resume](https://bosunl.github.io/resume) | Education, experience, skills, and coursework, plus the PDF |
-| [Personal](https://bosunl.github.io/personal) | A video essay, a travel film, two papers, a shuffling photo gallery, and hobbies |
+| [Personal](https://bosunl.github.io/personal) | A video essay, a travel film, three papers, a shuffling photo gallery, and hobbies |
 | [Contact](https://bosunl.github.io/contact) | Email, LinkedIn, GitHub, and my local time |
 
 ### Project case studies

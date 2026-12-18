@@ -316,7 +316,8 @@ figure.media.narrow { max-width: 420px; }
 .yt .play svg { width: 26px; height: 26px; margin-left: 4px; }
 .yt .ph .label { color: var(--cream); }
 
-.paper { padding: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.paper { padding: 26px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; }   /* left side wide enough for the tags to share one line */
+@media (max-width: 1199px) { .paper { grid-template-columns: 1fr; } }
 .paper h3 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0; }
 .paper p { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
 .paper ol { list-style: none; counter-reset: b; }
