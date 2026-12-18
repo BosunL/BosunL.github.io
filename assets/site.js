@@ -179,12 +179,14 @@
     if (a.target === '_blank' || a.hasAttribute('download')) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin) return;           // external link
-    if (!/\.html?$|\/$/.test(url.pathname)) return;       // PDFs, videos, images
-    if (url.pathname === location.pathname && url.hash) return; // same-page jump
+    // Pages end in .html, /, or have no file extension at all (clean addresses like /projects)
+    if (!/(\.html?|\/|\/[^./]+)$/.test(url.pathname)) return;   // PDFs, videos, images
+    const norm = p => p.replace(/\.html?$/, '').replace(/\/index$/, '/');
+    if (norm(url.pathname) === norm(location.pathname) && url.hash) return; // same-page jump
     e.preventDefault();
     // If the link matches one of the tabs, slide the highlight there now. Otherwise
     // remember which tab was lit, so the next page can slide the highlight from it.
-    const navTarget = nav.links.findIndex(l => l.href.split('#')[0] === url.href.split('#')[0]);
+    const navTarget = nav.links.findIndex(l => norm(new URL(l.href).pathname) === norm(url.pathname));
     if (navTarget >= 0) nav.moveTo(navTarget, true);
     try { sessionStorage.setItem('navFrom', navTarget >= 0 ? navTarget : nav.activeIndex()); } catch (err) {}
     // Remember the top-left pill (width and label) so the next page can morph from it
