@@ -153,20 +153,52 @@
     };
     const current = api.activeIndex();
     let from = -1;
-    try { from = +(sessionStorage.getItem('navFrom') ?? -1); sessionStorage.removeItem('navFrom'); } catch (err) {}
-    if (from >= 0 && from !== current && current >= 0 && !reduceMotion && !document.hidden) {
-      place(from, false);                                   // start where the last page left off...
+    // Every page notes its own tab on arrival, so the next page (by link, back, or forward) knows where to slide from
+    api.arrive = () => {
+      let last = -1;
+      try { last = +(sessionStorage.getItem('navFrom') ?? -1); sessionStorage.setItem('navFrom', current); } catch (err) {}
+      return last;
+    };
+    from = api.arrive();
+    api.slideFrom = (start, to) => {
+      place(start, false);                                  // start where the last page left off...
       ind.getBoundingClientRect();                          // lock in that starting spot
-      place(current, true);                                 // ...and slide over
+      api.moveTo(to, true);                                 // ...and slide over
       setTimeout(() => {                                    // backstop if the browser paused the animation
         if (ind.getAnimations) ind.getAnimations().forEach(x => x.finish());
         place(api.activeIndex(), false);
       }, 500);
-    } else place(current, false);
+    };
+    if (from >= 0 && from !== current && current >= 0 && !reduceMotion && !document.hidden) api.slideFrom(from, current);
+    else place(current, false);
     addEventListener('resize', () => place(api.activeIndex(), false));
     if (document.fonts) document.fonts.ready.then(() => place(api.activeIndex(), false));
     return api;
   })();
+
+  // Already on the home page? Clicking Home makes the cards hop instead of reloading
+  const homeMain = document.querySelector('main.home');
+  if (homeMain) document.querySelectorAll('.topbar a[href="./"]').forEach(link => link.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // still opens in a new tab
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (reduceMotion) return;
+    const hop = (el, i, h) => {
+      if (!el.animate) return;
+      el.getAnimations().filter(x => x.id === 'hop').forEach(x => x.cancel());   // restart on quick clicks
+      const tilt = i % 2 ? 1 : -1;
+      el.animate([
+        { translate: '0 0', scale: '1 1', rotate: '0deg', easing: 'ease-out' },
+        { translate: '0 4px', scale: '1.02 .95', rotate: '0deg', offset: .14, easing: 'cubic-bezier(.2, .7, .4, 1)' },
+        { translate: `0 ${-h}px`, scale: '.98 1.03', rotate: `${tilt * 1.5}deg`, offset: .4, easing: 'cubic-bezier(.6, 0, .8, .4)' },
+        { translate: '0 3px', scale: '1.02 .96', rotate: '0deg', offset: .64, easing: 'ease-out' },
+        { translate: `0 ${-h * .3}px`, scale: '1 1.01', rotate: `${tilt * -.6}deg`, offset: .81, easing: 'ease-in' },
+        { translate: '0 0', scale: '1 1', rotate: '0deg' }
+      ], { duration: 750, delay: i * 60, id: 'hop' });
+    };
+    homeMain.querySelectorAll('.card-id, .contact, .pcard').forEach((el, i) => hop(el, i, 30));
+    if (link.classList.contains('logo')) hop(link, 0, 10);
+  }));
 
   // Quick transition when moving between pages of this site
   const bar = document.createElement('div');
@@ -189,20 +221,21 @@
     const navTarget = nav.links.findIndex(l => norm(new URL(l.href).pathname) === norm(url.pathname));
     if (navTarget >= 0) nav.moveTo(navTarget, true);
     try { sessionStorage.setItem('navFrom', navTarget >= 0 ? navTarget : nav.activeIndex()); } catch (err) {}
-    // Remember the top-left pill (width and label) so the next page can morph from it
-    const pill = document.querySelector('.topbar .status');
-    if (pill && pill.offsetWidth) {
-      const label = pill.querySelector('.opp') ? '<span class="dot"></span><span>' + pill.querySelector('.opp').textContent + '</span>' : pill.textContent.trim();
-      try { sessionStorage.setItem('pillFrom', JSON.stringify({ w: pill.getBoundingClientRect().width, label })); } catch (err) {}
-    }
     document.body.classList.add('leaving');
     setTimeout(() => { location.href = url.href; }, 300);
   });
-  // Coming back with the browser's back button: show the page again, with its own tab lit
   const ownTab = nav.activeIndex();
+  // Back/forward: pages the browser kept in memory come back frozen, so replay the same arrival animation
   window.addEventListener('pageshow', e => {
     document.body.classList.remove('leaving');
-    if (e.persisted) nav.moveTo(ownTab, false);
+    if (!e.persisted) return;
+    const from = nav.arrive ? nav.arrive() : -1;
+    if (reduceMotion) { nav.moveTo(ownTab, false); return; }
+    if (from >= 0 && from !== ownTab && ownTab >= 0) nav.slideFrom(from, ownTab);
+    else nav.moveTo(ownTab, false);
+    document.querySelectorAll('body > main, body > .case, body > footer.site').forEach(el => el.animate(
+      [{ opacity: 0, transform: 'translateY(48px)' }, {}],
+      { duration: 550, easing: 'cubic-bezier(.2, .8, .2, 1)', id: 'arrive' }));
   });
 
   // Light / dark mode switch (dark by default, remembered between visits)
@@ -416,14 +449,18 @@
   const tocLinks = [...document.querySelectorAll('.toc a[href^="#"]')];
   if (tocLinks.length && 'IntersectionObserver' in window) {
     const byId = new Map(tocLinks.map(a => [a.getAttribute('href').slice(1), a]));
+    let current = null;
+    const light = () => {
+      // A short last section can't scroll up to the trigger line, so the page's end counts as reaching it
+      const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      const on = atEnd ? tocLinks[tocLinks.length - 1] : current;
+      tocLinks.forEach(a => a.classList.toggle('on', a === on));
+    };
     const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          tocLinks.forEach(a => a.classList.remove('on'));
-          const a = byId.get(en.target.id); if (a) a.classList.add('on');
-        }
-      });
+      entries.forEach(en => { if (en.isIntersecting) current = byId.get(en.target.id) || current; });
+      light();
     }, { rootMargin: '-40% 0px -55% 0px' });
+    addEventListener('scroll', light, { passive: true });
     byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
   }
 })();
@@ -440,10 +477,10 @@
   setTimeout(align, 700);
 })();
 
-// Status bubble: click or tap toggles the "looking for" line (hover also opens it on desktop)
+// Status: click or tap toggles the "looking for" line under the pill
 document.querySelectorAll('.opp-bubble').forEach(b => {
-  const set = on => { b.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
-  b.addEventListener('click', e => { e.stopPropagation(); set(!b.classList.contains('open')); });
+  const set = on => { b.closest('.tb-right').classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(b.getAttribute('aria-expanded') !== 'true'); });
   document.addEventListener('click', () => set(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 });
@@ -454,10 +491,20 @@ document.querySelectorAll('.opp-toggle').forEach(b => b.addEventListener('click'
   wrap.classList.toggle('open', on); b.setAttribute('aria-expanded', on);
 }));
 
-// Top-left pill: morph from the previous page's pill ("open to opportunities" <-> "all projects")
+// Status in the top bar: morph from the previous page's pill ("open to opportunities" <-> "all projects")
 (function () {
-  let from; try { from = JSON.parse(sessionStorage.getItem('pillFrom') || 'null'); sessionStorage.removeItem('pillFrom'); } catch (e) { return; }
+  const morph = () => {
   const pill = document.querySelector('.topbar .status');
+  let from;
+  try {
+    from = JSON.parse(sessionStorage.getItem('pillFrom') || 'null');
+    // Note this page's own pill (width and label) for the next page to morph from
+    if (pill && pill.offsetWidth) {
+      const opp = pill.querySelector('.opp');
+      const label = opp ? '<span class="dot"></span><span>' + opp.textContent + '</span>' : pill.textContent.trim();
+      sessionStorage.setItem('pillFrom', JSON.stringify({ w: pill.getBoundingClientRect().width, label }));
+    } else sessionStorage.removeItem('pillFrom');
+  } catch (e) { return; }
   if (!from || !pill || !pill.offsetWidth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const oldText = from.label.replace(/<[^>]+>/g, '').trim();
   const newText = (pill.querySelector('.opp') || pill).textContent.trim();
@@ -477,6 +524,9 @@ document.querySelectorAll('.opp-toggle').forEach(b => b.addEventListener('click'
     [...inner.childNodes].forEach(n => pill.insertBefore(n, inner));
     inner.remove(); ghost.remove(); pill.classList.remove('morphing');
   });
+  };
+  morph();
+  window.addEventListener('pageshow', e => { if (e.persisted) morph(); });
 })();
 
 // Back-to-top arrow: appears on long pages once you've scrolled down
