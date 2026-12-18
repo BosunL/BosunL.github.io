@@ -494,3 +494,10 @@ document.querySelectorAll('.opp-toggle').forEach(b => b.addEventListener('click'
     scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 })();
+
+// GitHub icon on a project card: opens the repo in a new tab instead of the card's page
+document.querySelectorAll('.pcard .gh[data-href]').forEach(gh => {
+  const go = e => { e.preventDefault(); e.stopPropagation(); window.open(gh.dataset.href, '_blank', 'noopener'); };
+  gh.addEventListener('click', go);
+  gh.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+});
