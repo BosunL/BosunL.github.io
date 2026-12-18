@@ -397,3 +397,17 @@
   host.addEventListener('animationend', align, { once: true });
   setTimeout(align, 700);
 })();
+
+// Status bubble: click or tap toggles the "looking for" line (hover also opens it on desktop)
+document.querySelectorAll('.opp-bubble').forEach(b => {
+  const set = on => { b.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!b.classList.contains('open')); });
+  document.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+});
+
+// Contact panels: clicking "open to opportunities" shows or hides the "looking for" line
+document.querySelectorAll('.opp-toggle').forEach(b => b.addEventListener('click', () => {
+  const wrap = b.closest('.online-wrap'), on = !wrap.classList.contains('open');
+  wrap.classList.toggle('open', on); b.setAttribute('aria-expanded', on);
+}));
