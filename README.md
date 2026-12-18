@@ -1,0 +1,60 @@
+# Olatunbosun Lapite · Portfolio
+
+**Live site: [bosunl.github.io](https://bosunl.github.io)**
+
+My personal portfolio. I'm an Electrical and Computer Engineering student at Princeton (Class of 2028), concentrating in Biomedical Engineering. The site collects my projects in hardware, computer vision, AI research, and data, along with my resume, writing, films, and photography.
+
+## What's on the site
+
+| Page | What it has |
+|---|---|
+| [Home](https://bosunl.github.io) | Name card with a quick tour of my focus areas, featured projects, and contact links |
+| [Projects](https://bosunl.github.io/projects.html) | All seven projects, filterable by academic, research, hardware, and internship |
+| [Personal](https://bosunl.github.io/personal.html) | A video essay, a travel film, two papers, a shuffling photo gallery, and hobbies |
+| [Resume](https://bosunl.github.io/resume.html) | Education, experience, skills, and coursework, plus the PDF |
+| [Contact](https://bosunl.github.io/contact.html) | Email, LinkedIn, GitHub, and my local time |
+
+### Project case studies
+
+| # | Project | Highlights |
+|---|---|---|
+| 01 | [ecotera Environmental Health Dashboard](https://bosunl.github.io/projects/ecotera-dashboard.html) | Internship mapping weather and river data against microplastic samples (in progress) |
+| 02 | [Finding Camouflaged People](https://bosunl.github.io/projects/camouflage-detection.html) | Benchmarked 11 detectors and built a multi-view pipeline that raised recall from 44% to 56% |
+| 03 | [SEA-VQA](https://bosunl.github.io/projects/sea-vqa.html) | Tested six vision-language models on Kenyan cultural images in Swahili, English, and Ateso, with a playable quiz |
+| 04 | [SAURS: Ultrasonic Radar](https://bosunl.github.io/projects/saurs.html) | An Arduino radar that sweeps 180° and maps nearby objects live |
+| 05 | [PUnC: 16-Bit Microprocessor](https://bosunl.github.io/projects/punc.html) | A Verilog computer running LC-3, with a live instruction decoder and a step-through program runner |
+| 06 | [Chat126](https://bosunl.github.io/projects/chat126.html) | A character-level Markov language model, with a text generator you can try |
+| 07 | [Atomic Nature of Matter](https://bosunl.github.io/projects/atomic-nature-of-matter.html) | Estimating Avogadro's number by tracking beads in microscope video |
+
+## How it's built
+
+- Plain HTML, CSS, and JavaScript, with no framework or build step
+- Hosted on GitHub Pages
+- Fonts: [Archivo](https://fonts.google.com/specimen/Archivo) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) from Google Fonts
+- Light and dark mode, saved between visits
+- Videos are hosted on YouTube and embedded, which keeps the repository small
+
+## Folder layout
+
+```
+index.html, projects.html, personal.html, resume.html, contact.html
+projects/        one page per case study
+assets/          style.css, site.js, icons, and images
+media/           papers, posters, and Verilog PDFs
+photos/          the photography gallery (p01.jpg to p50.jpg)
+resume.pdf       the resume shown on the site
+```
+
+## Updating the site
+
+1. Edit the files in this folder.
+2. Preview locally: run `python3 -m http.server 8000` here, then open http://localhost:8000.
+3. Commit and push to `main`. GitHub Pages republishes in about a minute.
+
+To add photos to the gallery, put the image in `photos/`, then add an entry to the `photo-list` block near the bottom of `personal.html` with its file name, shape (`L` for landscape or `P` for portrait), and caption.
+
+## Credits
+
+Project work was done with collaborators credited on each case-study page. The camouflage photos are by artist Liu Bolin, used for research and credited on that page.
+
+© Olatunbosun Lapite. All rights reserved.
