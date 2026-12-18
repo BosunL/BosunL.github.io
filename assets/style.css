@@ -460,8 +460,7 @@ body.leaving .pagebar { width: 100%; transition: width .28s ease-out; }
 @keyframes fadein { from { opacity: 0; } }
 .lightbox .x { position: absolute; top: 16px; right: 20px; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
 /* Red, glowing difficulty pill */
-.pill.red { border-color: #FF4D4D; color: #FF6B6B; box-shadow: 0 0 10px rgba(255, 77, 77, .55), inset 0 0 6px rgba(255, 77, 77, .25); text-shadow: 0 0 8px rgba(255, 77, 77, .7); animation: redglow 2.4s ease-in-out infinite; }
-@keyframes redglow { 50% { box-shadow: 0 0 18px rgba(255, 77, 77, .8), inset 0 0 8px rgba(255, 77, 77, .35); } }
+.pill.red { border-color: #FF4D4D; color: #FF6B6B; }
 /* YouTube covers */
 .yt.ready { cursor: pointer; }
 .yt.ready .play { transition: transform .2s; }
@@ -693,3 +692,46 @@ button.opp-toggle { background: none; border: 0; padding: 0; font: inherit; font
 .notfound { align-items: center; text-align: center; }
 .notfound p { margin-left: auto; margin-right: auto; }
 .notfound .btns { justify-content: center; }
+
+/* Video covers: same centered play button on both, lighter overlay so the thumbnails read like YouTube's */
+.yt .ph::before { background: rgba(0, 0, 0, .22); }
+.yt .ph .label { text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.yt .play { box-shadow: 0 6px 24px rgba(0, 0, 0, .45); }
+/* Play button alone, like YouTube; the label stays for screen readers */
+.yt .ph .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.yt .ph .play { margin: 0; width: 68px; height: 68px; }
+.yt.vertical .ph .label, .ytlink .label { position: static; width: auto; height: auto; clip-path: none; }
+
+/* Top-left pill morph between pages */
+.status.morphing { overflow: hidden; position: relative; }
+.status .pill-in { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.status .pill-ghost { position: absolute; left: 14px; top: 50%; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; pointer-events: none; }
+.status .pill-ghost .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+/* Back-to-top arrow */
+.totop {
+  position: fixed; right: clamp(14px, 3vw, 28px); bottom: clamp(14px, 3vw, 28px); z-index: 60;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: var(--panel-solid); color: var(--text); border: 1px solid var(--line-strong);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .25s, transform .25s cubic-bezier(.2, .8, .2, 1), border-color .2s, color .2s;
+}
+.totop svg { width: 18px; height: 18px; }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { border-color: var(--accent); color: var(--accent); }
+.totop:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .totop { transition: none; } }
+
+/* Enlarged view: step through images */
+.lightbox .lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%;
+  display: none; place-items: center; cursor: pointer; font: 600 1.15rem/1 var(--mono);
+  color: #F3EBDD; background: rgba(20, 20, 20, .75); border: 1px solid rgba(243, 235, 221, .25); transition: border-color .2s, color .2s;
+}
+.lightbox.multi .lb-nav { display: grid; }
+.lightbox .lb-prev { left: clamp(8px, 2.5vw, 28px); }
+.lightbox .lb-next { right: clamp(8px, 2.5vw, 28px); }
+.lightbox .lb-nav:hover, .lightbox .lb-nav:focus-visible { border-color: #FF8A1F; color: #FF8A1F; outline: none; }
+.lightbox .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font: 0.78rem var(--mono); color: rgba(243, 235, 221, .75); letter-spacing: .08em; }
+@media (max-width: 600px) { .lightbox .lb-nav { width: 40px; height: 40px; top: auto; bottom: 10px; transform: none; } }

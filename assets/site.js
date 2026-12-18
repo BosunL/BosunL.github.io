@@ -48,20 +48,50 @@
   // Lightbox for images marked zoomable
   const lb = document.createElement('div');
   lb.className = 'lightbox';
-  lb.innerHTML = '<span class="x">click anywhere to close ✕</span><img alt="">';
+  lb.innerHTML = '<span class="x">click anywhere to close ✕</span><img alt="">'
+    + '<button type="button" class="lb-nav lb-prev" aria-label="Previous image">←</button>'
+    + '<button type="button" class="lb-nav lb-next" aria-label="Next image">→</button>'
+    + '<span class="lb-count" aria-live="polite"></span>';
   document.body.appendChild(lb);
-  const lbImg = lb.querySelector('img');
-  const openLb = (src, alt) => { lbImg.src = src; lbImg.alt = alt || ''; lb.classList.add('open'); };
+  const lbImg = lb.querySelector('img'), lbCount = lb.querySelector('.lb-count');
+  // Everything zoomable on the page forms one set you can step through
+  const srcOf = el => {
+    if (el.dataset.zoom) return { src: el.dataset.zoom, alt: el.dataset.alt };
+    const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+    return img ? { src: img.dataset.full || img.src, alt: img.alt } : null;
+  };
+  let set = [], at = 0;
+  const show = i => {
+    at = (i + set.length) % set.length;
+    const it = srcOf(set[at]); lbImg.src = it.src; lbImg.alt = it.alt || '';
+    lb.classList.toggle('multi', set.length > 1);
+    lbCount.textContent = set.length > 1 ? (at + 1) + ' / ' + set.length : '';
+  };
+  const openFrom = el => {
+    set = [...document.querySelectorAll('[data-zoom]')].filter(z => z.offsetParent !== null && srcOf(z));
+    const i = set.indexOf(el); if (i < 0) set = [el];
+    show(Math.max(0, i)); lb.classList.add('open');
+  };
   document.querySelectorAll('[data-zoom]').forEach(el => {
-    el.addEventListener('click', e => {
-      if (el.dataset.zoom) { e.preventDefault(); openLb(el.dataset.zoom, el.dataset.alt); return; }
-      const img = el.tagName === 'IMG' ? el : el.querySelector('img');
-      if (!img) return;
-      openLb(img.dataset.full || img.src, img.alt);
-    });
+    el.addEventListener('click', e => { if (!srcOf(el)) return; e.preventDefault(); openFrom(el); });
   });
+  lb.querySelector(".lb-prev").addEventListener('click', e => { e.stopPropagation(); show(at - 1); });
+  lb.querySelector(".lb-next").addEventListener('click', e => { e.stopPropagation(); show(at + 1); });
   lb.addEventListener('click', () => lb.classList.remove('open'));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lb.classList.remove('open');
+    else if (e.key === 'ArrowRight' && set.length > 1) { e.preventDefault(); show(at + 1); }
+    else if (e.key === 'ArrowLeft' && set.length > 1) { e.preventDefault(); show(at - 1); }
+  });
+  // Swipe left or right on phones
+  let x0 = null, y0 = null;
+  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (x0 === null || set.length < 2) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { e.preventDefault(); show(dx < 0 ? at + 1 : at - 1); }
+  });
 
   // YouTube players: put a link or video ID in data-youtube="..."
   // The cover shows until it's clicked, then the YouTube player loads and starts.
@@ -157,6 +187,12 @@
     const navTarget = nav.links.findIndex(l => l.href.split('#')[0] === url.href.split('#')[0]);
     if (navTarget >= 0) nav.moveTo(navTarget, true);
     try { sessionStorage.setItem('navFrom', navTarget >= 0 ? navTarget : nav.activeIndex()); } catch (err) {}
+    // Remember the top-left pill (width and label) so the next page can morph from it
+    const pill = document.querySelector('.topbar .status');
+    if (pill && pill.offsetWidth) {
+      const label = pill.querySelector('.opp') ? '<span class="dot"></span><span>' + pill.querySelector('.opp').textContent + '</span>' : pill.textContent.trim();
+      try { sessionStorage.setItem('pillFrom', JSON.stringify({ w: pill.getBoundingClientRect().width, label })); } catch (err) {}
+    }
     document.body.classList.add('leaving');
     setTimeout(() => { location.href = url.href; }, 300);
   });
@@ -353,7 +389,7 @@
       figs.forEach((f, i) => {
         const p = pool[f.dataset.shape].shift(), img = f.querySelector('img'), cap = f.querySelector('figcaption');
         const apply = () => {
-          img.loading = 'eager'; img.src = p.src; img.alt = p.cap; cap.textContent = p.cap;
+          if (animate) img.loading = 'eager'; img.src = p.src; img.alt = p.cap; cap.textContent = p.cap;
           const show = () => f.classList.remove('swap');
           if (img.complete) show(); else { img.onload = show; img.onerror = show; }
         };
@@ -411,3 +447,44 @@ document.querySelectorAll('.opp-toggle').forEach(b => b.addEventListener('click'
   const wrap = b.closest('.online-wrap'), on = !wrap.classList.contains('open');
   wrap.classList.toggle('open', on); b.setAttribute('aria-expanded', on);
 }));
+
+// Top-left pill: morph from the previous page's pill ("open to opportunities" <-> "all projects")
+(function () {
+  let from; try { from = JSON.parse(sessionStorage.getItem('pillFrom') || 'null'); sessionStorage.removeItem('pillFrom'); } catch (e) { return; }
+  const pill = document.querySelector('.topbar .status');
+  if (!from || !pill || !pill.offsetWidth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const oldText = from.label.replace(/<[^>]+>/g, '').trim();
+  const newText = (pill.querySelector('.opp') || pill).textContent.trim();
+  if (newText.startsWith(oldText)) return;                 // same pill on both pages: nothing to morph
+  const w = pill.getBoundingClientRect().width;
+  const more = pill.querySelector('.more');
+  const inner = document.createElement('span'); inner.className = 'pill-in';
+  [...pill.childNodes].filter(n => n !== more).forEach(n => inner.appendChild(n));
+  pill.insertBefore(inner, more);
+  const ghost = document.createElement('span'); ghost.className = 'pill-ghost'; ghost.innerHTML = from.label;
+  pill.appendChild(ghost); pill.classList.add('morphing');
+  const ease = 'cubic-bezier(.2, .8, .2, 1)';
+  const grow = pill.animate([{ width: from.w + 'px' }, { width: w + 'px' }], { duration: 460, easing: ease });
+  ghost.animate([{ opacity: 1, transform: 'translateY(-50%)' }, { opacity: 0, transform: 'translateY(calc(-50% - 8px))' }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+  inner.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 150, easing: ease, fill: 'backwards' });
+  grow.finished.then(() => {
+    [...inner.childNodes].forEach(n => pill.insertBefore(n, inner));
+    inner.remove(); ghost.remove(); pill.classList.remove('morphing');
+  });
+})();
+
+// Back-to-top arrow: appears on long pages once you've scrolled down
+(function () {
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'totop'; btn.setAttribute('aria-label', 'Back to top');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(btn);
+  const update = () => {
+    const long = document.documentElement.scrollHeight > innerHeight * 2;
+    btn.classList.toggle('show', long && scrollY > innerHeight * 0.8);
+  };
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+  btn.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+})();
