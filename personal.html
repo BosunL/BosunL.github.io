@@ -29,37 +29,44 @@
 
   <header class="topbar">
     <div class="wrap">
-      <button class="status opp-bubble" type="button" aria-expanded="false" aria-controls="opp-more"><span class="dot"></span><span class="opp">open to opportunities</span> <span class="when">· <span data-clock></span></span><span class="more" id="opp-more">Looking for Summer 2027 internships in hardware, biomedical devices, or computer vision</span></button>
+      <a class="logo" href="./" aria-label="Home"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#F3EBDD"/><g fill="none" stroke="#FF8A1F" stroke-width="7"><circle cx="23" cy="32" r="11"/><path d="M41 19.5V43H54"/></g></svg></a>
       <nav class="navpills" aria-label="Main">
         <a href="./">home</a>
         <a href="projects">projects</a>
-        <a class="active" href="personal">personal</a>
         <a href="resume">resume</a>
+        <a class="active" href="personal">personal</a>
         <a href="contact">contact</a>
       </nav>
       <div class="tb-right">
+        <button class="status opp-bubble" type="button" aria-expanded="false" aria-controls="opp-more"><span class="dot"></span><span class="opp">open to opportunities</span> <span class="when">· <span data-clock></span></span><span class="more" id="opp-more">Looking for Summer 2027 internships in hardware, biomedical devices, or computer vision</span></button>
         <button class="themebtn" type="button" aria-label="Switch to light mode" title="Light / dark mode">
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
         </button>
-        <a class="homebtn" href="./" aria-label="Home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
-      </a>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap case">
+    <nav class="toc" aria-label="On this page">
+      <span class="label">on this page</span>
+      <a href="#videography">01<span>Videography</span></a>
+      <a href="#writing">02<span>Writing</span></a>
+      <a href="#photography">03<span>Photography</span></a>
+      <a href="#hobbies">04<span>On the side</span></a>
+    </nav>
+
+    <article>
     <header class="page-head">
-      <div class="label accent">(03) · personal</div>
-      <h1>Off the problem set.</h1>
+      <div class="label accent">(04) · personal</div>
+      <h1>Off the problem sets<span class="hot">.</span></h1>
       <p>Videos I make, things I write, photos I take, and whatever I'm tinkering with on the side.</p>
     </header>
 
-    <!-- 01 · Video essay
-         The YouTube link is in data-youtube below; swap it to change the video. -->
-    <section class="block">
-      <div class="section-head"><span class="label accent">01 · Video essay</span><span class="label">EAS 313 · 17 min</span></div>
+    <!-- 01 · Videography
+         Each YouTube link is in data-youtube below; swap it to change the video. -->
+    <section class="block" id="videography">
+      <div class="section-head"><span class="label accent">01 · Videography</span><span class="label">2 videos</span></div>
       <div class="panel feature">
         <div class="yt" data-youtube="https://youtu.be/XuLzEZGTy3U" data-title="Horror in a Happy World: A Video Essay">
           <div class="ph" style="background-image:url('assets/img/video-essay-cover.jpg?v=4')">
@@ -70,18 +77,12 @@
           </div>
         </div>
         <div class="body">
-          <div class="pills"><span class="pill accent">VIDEO ESSAY</span><span class="pill">2026</span></div>
+          <div class="pills"><span class="pill accent">VIDEO ESSAY</span><span class="pill">EAS 313</span><span class="pill">17 min</span><span class="pill">2026</span></div>
           <h3>Horror in a Happy World: A Video Essay</h3>
           <p>My final project for EAS 313: a 17-minute video essay that moves through stories like Doki Doki Literature Club and One Piece.</p>
         </div>
       </div>
-    </section>
-
-    <!-- 02 · Film
-         The YouTube link is in data-youtube below; swap it to change the video. -->
-    <section class="block">
-      <div class="section-head"><span class="label accent">02 · Film</span><span class="label">Kenya · 17 min</span></div>
-      <div class="panel feature">
+      <div class="panel feature" style="margin-top:14px">
         <div class="yt" data-youtube="https://youtu.be/nPpUyP0UeRY" data-title="a week in kenya">
           <div class="ph" style="background-image:url('assets/img/kenya-cover.jpg?v=2')">
             <div>
@@ -91,16 +92,16 @@
           </div>
         </div>
         <div class="body">
-          <div class="pills"><span class="pill teal">TRAVEL FILM</span><span class="pill">2026</span></div>
+          <div class="pills"><span class="pill teal">TRAVEL FILM</span><span class="pill">Kenya</span><span class="pill">17 min</span><span class="pill">2026</span></div>
           <h3>a week in kenya</h3>
           <p>A film from my summer in Kenya: city streets, boat rides on the lake, wildlife up close, and sunsets over the water. Shot on a Canon 90D, a Canon G11, and an iPhone 17 Pro Max.</p>
         </div>
       </div>
     </section>
 
-    <!-- 03 · Writing -->
-    <section class="block">
-      <div class="section-head"><span class="label accent">03 · Writing</span><span class="label">2 papers</span></div>
+    <!-- 02 · Writing -->
+    <section class="block" id="writing">
+      <div class="section-head"><span class="label accent">02 · Writing</span><span class="label">2 papers</span></div>
       <div class="panel paper" id="ece450-paper">
         <div>
           <div class="pills"><span class="pill accent">TERM PAPER</span><span class="pill">ECE 450 · Biosensing &amp; Diagnostics</span><span class="pill">Dec 2026</span></div>
@@ -129,10 +130,10 @@
       </div>
     </section>
 
-    <!-- 04 · Photography: all photos live in photos/ (p01.jpg ...). To add one, put it in photos/
+    <!-- 03 · Photography: all photos live in photos/ (p01.jpg ...). To add one, put it in photos/
          and add a line to the list below ("L" = landscape, "P" = portrait). Each load shows a random 7. -->
-    <section class="block">
-      <div class="section-head"><span class="label accent">04 · Photography</span><span class="label">Head of Photography, BSU · Head of Media, PBMA</span></div>
+    <section class="block" id="photography">
+      <div class="section-head"><span class="label accent">03 · Photography</span><span class="label">Head of Photography, BSU · Head of Media, PBMA</span></div>
       <div class="gallery shuffle" data-gallery>
         <figure class="s-a" data-shape="L" data-zoom><img width="1600" height="1066" src="photos/p17.jpg" alt="Giraffe under an acacia" loading="lazy"><figcaption>Giraffe under an acacia</figcaption></figure>
         <figure class="s-b" data-shape="P" data-zoom><img width="1200" height="1600" src="photos/p02.jpg" alt="Statue of Liberty, New York" loading="lazy"><figcaption>Statue of Liberty, New York</figcaption></figure>
@@ -149,15 +150,16 @@
       <script type="application/json" id="photo-list">[{"src": "photos/p01.jpg", "shape": "L", "cap": "The Reflecting Pool, Washington, D.C."}, {"src": "photos/p02.jpg", "shape": "P", "cap": "Statue of Liberty, New York"}, {"src": "photos/p03.jpg", "shape": "P", "cap": "In the tea fields"}, {"src": "photos/p04.jpg", "shape": "P", "cap": "Street at dusk"}, {"src": "photos/p05.jpg", "shape": "P", "cap": "Looking up"}, {"src": "photos/p06.jpg", "shape": "P", "cap": "Banana trees at golden hour"}, {"src": "photos/p07.jpg", "shape": "L", "cap": "Summer on the lawn"}, {"src": "photos/p08.jpg", "shape": "L", "cap": "Parrot at feeding time"}, {"src": "photos/p09.jpg", "shape": "L", "cap": "Young crocodile, up close"}, {"src": "photos/p10.jpg", "shape": "L", "cap": "Gull in flight"}, {"src": "photos/p11.jpg", "shape": "L", "cap": "Acacia trees on the savanna"}, {"src": "photos/p12.jpg", "shape": "L", "cap": "Silhouettes on the lake"}, {"src": "photos/p13.jpg", "shape": "P", "cap": "Lincoln Memorial"}, {"src": "photos/p14.jpg", "shape": "L", "cap": "Cheetah in the grass"}, {"src": "photos/p15.jpg", "shape": "L", "cap": "Washington Monument at sunset"}, {"src": "photos/p16.jpg", "shape": "P", "cap": "Palm-lined beach"}, {"src": "photos/p17.jpg", "shape": "L", "cap": "Giraffe under an acacia"}, {"src": "photos/p18.jpg", "shape": "P", "cap": "City sidewalk"}, {"src": "photos/p19.jpg", "shape": "P", "cap": "One World Trade Center"}, {"src": "photos/p20.jpg", "shape": "P", "cap": "Portrait in traditional dress"}, {"src": "photos/p21.jpg", "shape": "L", "cap": "AAS, Class of 2028"}, {"src": "photos/p22.jpg", "shape": "L", "cap": "ECE, Class of 2028"}, {"src": "photos/p23.jpg", "shape": "L", "cap": "On the steps"}, {"src": "photos/p24.jpg", "shape": "P", "cap": "Portrait on the steps"}, {"src": "photos/p25.jpg", "shape": "L", "cap": "Dance performance in teal light"}, {"src": "photos/p26.jpg", "shape": "L", "cap": "Dancers in a pool of light"}, {"src": "photos/p27.jpg", "shape": "L", "cap": "Solo under the spotlight"}, {"src": "photos/p28.jpg", "shape": "L", "cap": "Full company, mid-move"}, {"src": "photos/p29.jpg", "shape": "L", "cap": "Dancers in blue light"}, {"src": "photos/p30.jpg", "shape": "L", "cap": "Dancer in purple and red light"}, {"src": "photos/p31.jpg", "shape": "L", "cap": "In the spotlight"}, {"src": "photos/p32.jpg", "shape": "L", "cap": "Group portrait in suits"}, {"src": "photos/p33.jpg", "shape": "P", "cap": "Campus under a purple sky"}, {"src": "photos/p34.jpg", "shape": "P", "cap": "Dining hall"}, {"src": "photos/p35.jpg", "shape": "P", "cap": "Looking at the soup cans"}, {"src": "photos/p36.jpg", "shape": "P", "cap": "Fair at sunset"}, {"src": "photos/p37.jpg", "shape": "P", "cap": "Rooftops on the hillside"}, {"src": "photos/p38.jpg", "shape": "P", "cap": "Stream through the palms"}, {"src": "photos/p39.jpg", "shape": "P", "cap": "Carved stone, up close"}, {"src": "photos/p40.jpg", "shape": "L", "cap": "Dunga Hill Camp"}, {"src": "photos/p41.jpg", "shape": "L", "cap": "Climbing the rocks"}, {"src": "photos/p42.jpg", "shape": "L", "cap": "Looking out to sea"}, {"src": "photos/p43.jpg", "shape": "P", "cap": "Rocky hillside"}, {"src": "photos/p44.jpg", "shape": "L", "cap": "Jumping on the beach"}, {"src": "photos/p45.jpg", "shape": "P", "cap": "Coastline from the plane window"}, {"src": "photos/p46.jpg", "shape": "P", "cap": "Autumn on campus"}, {"src": "photos/p47.jpg", "shape": "L", "cap": "Flag in the wind"}, {"src": "photos/p48.jpg", "shape": "P", "cap": "Plane at sunset"}, {"src": "photos/p49.jpg", "shape": "P", "cap": "Walking with friends"}, {"src": "photos/p50.jpg", "shape": "P", "cap": "Hiking through the forest"}]</script>
     </section>
 
-    <!-- 05 · On the side -->
-    <section class="block">
-      <div class="section-head"><span class="label accent">05 · On the side</span><span class="label">hobbies</span></div>
+    <!-- 04 · On the side -->
+    <section class="block" id="hobbies">
+      <div class="section-head"><span class="label accent">04 · On the side</span><span class="label">hobbies</span></div>
       <div class="side">
         <div class="panel"><span class="pill accent">HOBBY</span><h4>Photography</h4><p>I shoot events and everyday moments on a Canon 90D, and I'm thinking about upgrading to a Canon R6 Mark II.</p></div>
         <div class="panel"><span class="pill accent">HOBBY</span><h4>Biking</h4><p>I like getting around on two wheels. My current ride is a Trek Verve 1 Lowstep.</p></div>
         <div class="panel"><span class="pill accent">HOBBY</span><h4>Anime</h4><p>My top three: <strong>One Piece</strong>, <strong>Monster</strong>, and <strong>Ponyo</strong>.</p></div>
       </div>
     </section>
+    </article>
   </main>
 
   <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
