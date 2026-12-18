@@ -487,8 +487,7 @@ pre.code .k { color: var(--accent-text); }
 
 /* ---------- Light / dark mode ---------- */
 .tb-right {
-  justify-self: end; position: relative; display: flex; align-items: center; height: 44px; padding: 0 4px;
-  border: 1px solid var(--line); border-radius: 22px; background: var(--panel-solid);
+  justify-self: end; position: relative; isolation: isolate; display: flex; align-items: center; height: 44px; padding: 0 5px;
 }
 .themebtn {
   flex: none; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer;
@@ -498,11 +497,11 @@ pre.code .k { color: var(--accent-text); }
 .themebtn svg { width: 19px; height: 19px; }
 @media (min-width: 1041px) {   /* divider between the status and the theme switch */
   .tb-right .status + .themebtn { margin-left: 9px; }
-  .tb-right .status + .themebtn::before { content: ""; position: absolute; right: 44px; top: 9px; bottom: 9px; width: 1px; background: var(--line-strong); }
+  .tb-right .status + .themebtn::before { content: ""; position: absolute; right: 45px; top: 10px; bottom: 10px; width: 1px; background: var(--line-strong); }
 }
 @media (max-width: 640px) {    /* phones: smaller logo, and the theme switch is a plain circle */
   .logo { width: 36px; height: 36px; }
-  .tb-right { height: 36px; padding: 0; }
+  .tb-right { height: 36px; padding: 0 1px; }
   .themebtn { width: 34px; height: 34px; }
 }
 @media (max-width: 480px) { .topbar .wrap { gap: 6px; padding: 0 12px; } .navpills { gap: 0; padding: 4px; } .navpills a { padding: 6px; } }
@@ -646,24 +645,23 @@ html[data-theme="light"] { --accent-text: #9A4A00; --teal-text: #0B6B63; }
 button.status { cursor: pointer; text-align: left; }
 .status .opp { color: var(--text); text-decoration: underline dotted var(--accent-text); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .status.opp-bubble:hover .opp { text-decoration-style: solid; }
-/* Opening: the pill's bottom corners square off, then the panel slides down. Closing runs in reverse. */
+/* The pill's background is one rounded card (::before) that grows downward by the text's height (--more-h, set
+   in site.js). The text is uncovered by the same motion, so the card's edge and the text always move together. */
+.tb-right::before, .status .more { transition-duration: .26s; transition-timing-function: cubic-bezier(.4, 0, .2, 1); }
+.status .more { transition-duration: .26s, .16s; }   /* closing: the text fades before the edge reaches it */
+.tb-right.open::before, .tb-right.open .more { transition-duration: .38s; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
+.tb-right::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; border: 1px solid var(--line); border-radius: 22px;
+  background: var(--panel-solid); transition-property: bottom, border-color;
+}
+.tb-right.open::before { bottom: calc(-1 * var(--more-h, 0px)); border-color: var(--line-strong); }
 .status .more {
-  position: absolute; left: -1px; right: -1px; top: calc(100% - 1px);
-  padding: 8px 18px 14px 33px; white-space: normal; line-height: 1.45;
+  position: absolute; left: 0; right: 0; top: 100%;
+  padding: 2px 18px 16px 34px; white-space: normal; line-height: 1.45;
   font-family: var(--sans, inherit); font-size: 0.8rem; color: var(--text);
-  background: var(--panel-solid); border: 1px solid var(--line-strong); border-top: 0; border-radius: 0 0 22px 22px;
-  clip-path: inset(0 0 100% 0); opacity: 0; pointer-events: none;
-  transition: clip-path .22s cubic-bezier(.4, 0, .6, 1), opacity .18s ease;
+  clip-path: inset(0 0 100% 0); opacity: 0; pointer-events: none; transition-property: clip-path, opacity;
 }
-.tb-right { transition: border-radius .14s ease .2s, border-bottom-color .14s ease .2s, border-color .2s; }
-.tb-right.open {
-  border-radius: 22px 22px 0 0; border-color: var(--line-strong); border-bottom-color: transparent;
-  transition: border-radius .12s ease, border-bottom-color .12s ease, border-color .2s;
-}
-.tb-right.open .more {
-  clip-path: inset(0); opacity: 1; pointer-events: auto;
-  transition: clip-path .3s cubic-bezier(.2, .8, .2, 1) .06s, opacity .2s ease .06s;
-}
+.tb-right.open .more { clip-path: inset(0); opacity: 1; pointer-events: auto; }
 
 /* ---------- 404 page ---------- */
 .notfound { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 40px; padding-bottom: 40px; }
