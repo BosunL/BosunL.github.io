@@ -198,8 +198,12 @@
     document.body.classList.add('leaving');
     setTimeout(() => { location.href = url.href; }, 300);
   });
-  // Coming back with the browser's back button: show the page again
-  window.addEventListener('pageshow', () => document.body.classList.remove('leaving'));
+  // Coming back with the browser's back button: show the page again, with its own tab lit
+  const ownTab = nav.activeIndex();
+  window.addEventListener('pageshow', e => {
+    document.body.classList.remove('leaving');
+    if (e.persisted) nav.moveTo(ownTab, false);
+  });
 
   // Light / dark mode switch (dark by default, remembered between visits)
   const root = document.documentElement;
