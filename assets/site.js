@@ -189,11 +189,14 @@
     return api;
   })();
 
-  // Already on the home page? Clicking Home makes the cards hop instead of reloading
-  const homeMain = document.querySelector('main.home');
-  if (homeMain) document.querySelectorAll('.topbar a[href="./"]').forEach(link => link.addEventListener('click', e => {
+  // Clicking the tab you're already on scrolls to the top, then makes the cards hop, instead of reloading
+  const norm = p => p.replace(/\.html?$/, '').replace(/\/index$/, '/');
+  const isHere = a => a.origin === location.origin && !a.hash && norm(a.pathname) === norm(location.pathname);
+  let hopRun = 0;
+  document.querySelectorAll('.topbar a[href]').forEach(link => isHere(link) && link.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // still opens in a new tab
     e.preventDefault();
+    if (location.hash) history.replaceState(history.state, '', location.pathname);
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     if (reduceMotion) return;
     const hop = (el, i, h) => {
@@ -209,8 +212,16 @@
         { translate: '0 0', scale: '1 1', rotate: '0deg' }
       ], { duration: 750, delay: i * 60, id: 'hop' });
     };
-    homeMain.querySelectorAll('.card-id, .contact, .pcard').forEach((el, i) => hop(el, i, 30));
     if (link.classList.contains('logo')) hop(link, 0, 10);
+    const run = ++hopRun, giveUp = performance.now() + 3000;
+    const whenAtTop = () => {
+      if (run !== hopRun || performance.now() > giveUp) return;   // clicked again, or scrolled away meanwhile
+      if (window.scrollY > 4) { requestAnimationFrame(whenAtTop); return; }
+      [...document.querySelectorAll('main :is(.card-id, .contact, .pcard, .rsec, .feature, .tile, .side-info)')]
+        .filter(el => el.offsetParent && !el.parentElement.closest('.contact') && el.getBoundingClientRect().top < innerHeight)
+        .forEach((el, i) => hop(el, i, 30));
+    };
+    whenAtTop();
   }));
 
   // Quick transition when moving between pages of this site
@@ -226,7 +237,6 @@
     if (url.origin !== location.origin) return;           // external link
     // Pages end in .html, /, or have no file extension at all (clean addresses like /projects)
     if (!/(\.html?|\/|\/[^./]+)$/.test(url.pathname)) return;   // PDFs, videos, images
-    const norm = p => p.replace(/\.html?$/, '').replace(/\/index$/, '/');
     if (norm(url.pathname) === norm(location.pathname) && url.hash) return; // same-page jump
     e.preventDefault();
     // If the link matches one of the tabs, slide the highlight there now. Otherwise
