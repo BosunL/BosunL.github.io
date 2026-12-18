@@ -479,7 +479,11 @@
 
 // Status: click or tap toggles the "looking for" line under the pill
 document.querySelectorAll('.opp-bubble').forEach(b => {
-  const set = on => { b.closest('.tb-right').classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+  const pill = b.closest('.tb-right'), more = b.querySelector('.more');
+  const set = on => {
+    if (on) pill.style.setProperty('--more-h', more.offsetHeight + 'px');   // how far the card grows
+    pill.classList.toggle('open', on); b.setAttribute('aria-expanded', on);
+  };
   b.addEventListener('click', e => { e.stopPropagation(); set(b.getAttribute('aria-expanded') !== 'true'); });
   document.addEventListener('click', () => set(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
