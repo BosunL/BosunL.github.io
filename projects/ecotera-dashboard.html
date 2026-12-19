@@ -110,7 +110,7 @@
         </div>
         <div class="callout">
           <div class="label">About the demo data</div>
-          <p>The sites, rivers, weather, and lab results are real. The microplastic and nanoplastic values are randomly generated placeholders, because real field data wasn't available yet, so no conclusion about plastics can be drawn from them. Every page of the dashboard says so.</p>
+          <p>The sites, rivers, weather, and lab results are real. The microplastic and nanoplastic values are randomly generated placeholders, because real field data wasn't available yet. The demo set has 239 of these samples, and no conclusion about plastics can be drawn from them. Every page of the dashboard says so.</p>
         </div>
       </section>
 
@@ -118,17 +118,62 @@
         <div class="label">03 · How it works</div>
         <h2>A slow pipeline and a fast dashboard</h2>
         <p>The work happens in two stages. A pipeline fetches everything from the public APIs once and saves it to a SQLite database. The dashboard only reads that database, so it opens quickly and a service outage can't break a demo.</p>
+        <div class="panel diagram">
+          <svg viewBox="0 0 700 330" role="img" aria-label="Flow diagram. Stage 1, the pipeline: field samples are validated and saved to a SQLite database, along with USGS river tracing, Open-Meteo weather, and Water Quality Portal lab results. Stage 2, the dashboard: Streamlit reads the database and draws the maps and charts in the browser.">
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#F3EBDD"/></marker></defs>
+            <g font-family="JetBrains Mono, monospace" font-size="12" fill="#A39C90">
+              <text x="10" y="20">STAGE 1: PIPELINE</text><text x="10" y="36">slow, needs internet</text>
+              <text x="530" y="20">STAGE 2: DASHBOARD</text><text x="530" y="36">fast, reads saved data</text>
+            </g>
+            <path d="M510 8 V322" stroke="#A39C90" stroke-opacity=".6" stroke-dasharray="4 5" fill="none"/>
+            <g font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#F3EBDD" text-anchor="middle">
+              <rect x="10" y="56" width="150" height="52" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="85" y="78">Field samples</text><text x="85" y="97" font-size="12" font-weight="500" fill="#A39C90">CSV file</text>
+              <rect x="200" y="56" width="110" height="52" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="255" y="87">Validate</text>
+              <rect x="10" y="126" width="300" height="52" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="160" y="148">USGS river network</text><text x="160" y="167" font-size="12" font-weight="500" fill="#A39C90">basin, river, stations upstream</text>
+              <rect x="10" y="196" width="300" height="52" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="160" y="218">Open-Meteo weather</text><text x="160" y="237" font-size="12" font-weight="500" fill="#A39C90">temperature, rain, humidity, wind</text>
+              <rect x="10" y="266" width="300" height="52" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="160" y="288">Water Quality Portal</text><text x="160" y="307" font-size="12" font-weight="500" fill="#A39C90">phosphorus, E. coli, turbidity</text>
+              <rect x="372" y="156" width="118" height="62" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="431" y="183">SQLite</text><text x="431" y="203">database</text>
+              <rect x="540" y="156" width="130" height="62" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="605" y="183">Streamlit</text><text x="605" y="203" font-size="12" font-weight="500" fill="#A39C90">maps and charts</text>
+              <rect x="540" y="266" width="130" height="52" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="605" y="297">Browser</text>
+            </g>
+            <g stroke="#F3EBDD" stroke-width="1.6" fill="none">
+              <path d="M160 82 H196" marker-end="url(#ar)"/>
+              <path d="M310 82 H340 V292 H310 M310 152 H340 M310 222 H340"/>
+              <path d="M340 187 H368" marker-end="url(#ar)"/>
+              <path d="M490 187 H536" marker-end="url(#ar)"/>
+              <path d="M605 218 V262" marker-end="url(#ar)"/>
+            </g>
+          </svg>
+        </div>
+        <h3>What happens to each sampling site</h3>
+        <div class="trio">
+          <div class="panel"><div class="n">1</div><h3>Check the file</h3><p>Every row of the field data is checked for problems such as swapped coordinates, wrong units, and duplicates. One error blocks the whole import, and the message names the rows to fix.</p></div>
+          <div class="panel"><div class="n">2</div><h3>Trace the river</h3><p>The site is placed on the national river network. The pipeline then finds the land that drains to it and follows the main river and its tributaries up to 50 km upstream.</p></div>
+          <div class="panel"><div class="n">3</div><h3>Add the weather</h3><p>Daily weather starts 30 days before the first sample, so delayed effects can show up. Rain is also averaged over points across the basin, since most of the water at a site fell upstream.</p></div>
+          <div class="panel"><div class="n">4</div><h3>Find lab results</h3><p>Public results come only from stations on the traced river. Units are converted to match, and anything unclear is removed and counted, never guessed.</p></div>
+          <div class="panel"><div class="n">5</div><h3>Save it all</h3><p>If one source fails, the pipeline records the failure and continues with the rest. Running it again updates the saved rows instead of duplicating them.</p></div>
+          <div class="panel"><div class="n">6</div><h3>Look for patterns</h3><p>The dashboard compares each sample with the conditions 0 to 14 days earlier, using Spearman rank correlation with 95% confidence intervals.</p></div>
+        </div>
+        <h3>Three design decisions</h3>
         <ul class="goals">
           <li><strong>River-connected stations, not nearest stations:</strong> the closest monitoring station can sit on a different river, or downstream, where it says nothing about the water passing the site. The pipeline walks the actual river network upstream and measures distance along the channel with Dijkstra's shortest-path algorithm.</li>
           <li><strong>One row per measurement:</strong> each result is stored with an assay ID instead of in its own column, so adding a new assay, such as phosphate, is one line in a config file and needs no database change.</li>
           <li><strong>Honest demo values:</strong> it would be easy to make fake plastics rise after rain and show an impressive chart, but that chart would only rediscover what was planted. Instead, a test plants a known 3-day lag in synthetic data and checks that the analysis finds it, then checks that it finds nothing in random data.</li>
         </ul>
-        <p>49 automated tests cover data validation, river geometry, unit handling, the lag analysis, and the pipeline, and they run on every push.</p>
+        <p>49 automated tests cover data validation, river geometry, unit handling, the lag analysis, and the pipeline. They make no network calls, and GitHub Actions runs them on Python 3.12 and 3.13 for every push.</p>
       </section>
 
       <section class="chapter" id="dashboard">
         <div class="label">04 · The dashboard</div>
         <h2>From a map to a timeline to a test</h2>
+        <p>The dashboard has five pages:</p>
+        <ul class="goals">
+          <li><strong>Home:</strong> what the project is, an overview map of every site, and a glossary of key terms. Click a site to open it.</li>
+          <li><strong>Map:</strong> one site's upstream basin, main river, tributaries, and connected monitoring stations, with arrows to step between sites.</li>
+          <li><strong>Site timeline:</strong> a site's samples lined up with rain and temperature, plus upstream lab results for phosphorus, E. coli, and turbidity.</li>
+          <li><strong>Relationships:</strong> whether a measurement follows rain, temperature, humidity, or wind by 0 to 14 days.</li>
+          <li><strong>Data:</strong> whether each source was fetched correctly, which assays are supported, and a CSV import for field data. Importing is turned off on the hosted version, so visitors can't change the shared data.</li>
+        </ul>
         <div class="shots">
           <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/map-site.jpg?v=2" alt="Map page for the Milwaukee River site: a 1,807 square kilometer upstream basin outlined in blue, 180 km of river traced, and 64 monitoring stations with lab data" data-zoom><figcaption>Map: the Milwaukee River traced upstream. The blue outline is the 1,807 km² basin that drains to the site, and the orange dots are the 64 stations on that network with lab data.</figcaption></figure>
           <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/timeline.jpg?v=2" alt="Site timeline: microplastic samples over 21 months, with daily rain across the upstream basin and air temperature below" data-zoom><figcaption>Site timeline: each sample lined up with the rain across its upstream basin and the temperature, with a draggable date window.</figcaption></figure>
@@ -142,7 +187,7 @@
         <ul class="goals">
           <li><strong>Snapping to the right river:</strong> the river network places a point in the catchment that contains it, not on the nearest river. Even a USGS gauge's official coordinates on the Raritan River landed in a 3 km² side stream. The pipeline now flags any basin under 10 km² for review.</li>
           <li><strong>Units that don't match:</strong> phosphorus can be reported "as P" or "as PO4," which differ by about three times for the same water, so only "as P" is kept. Some E. coli results say just "MPN" with no volume. Instead of guessing, the pipeline removes and counts them.</li>
-          <li><strong>Sparse lab data:</strong> most stations found by tracing had no recent results, so the pipeline keeps only stations that reported something and looks back five years.</li>
+          <li><strong>Sparse lab data:</strong> most stations found by tracing had no recent results. On the Cuyahoga River, only 3 of 321 did. So the pipeline keeps only stations that reported something and looks back five years.</li>
           <li><strong>Two data formats:</strong> the Water Quality Portal's older format stopped receiving new USGS results, which only showed up as missing data until I switched to the newer one.</li>
         </ul>
       </section>
@@ -151,6 +196,12 @@
         <div class="label">06 · Status</div>
         <h2>A working prototype</h2>
         <p>The weather data, river tracing, lab results, maps, and lag analysis all work. Connecting to the EcoExposure platform is next. Until then, a validated CSV import stands in, and it keeps demo and real data in separate datasets.</p>
+        <p>What it can't do yet:</p>
+        <ul class="goals">
+          <li><strong>Catch every storm:</strong> the weather comes from a coarse model, so it can miss a local storm, especially over a small basin.</li>
+          <li><strong>Give exact station distances:</strong> distances along the river are accurate to about one river segment, and tracing stops 50 km upstream.</li>
+          <li><strong>Work outside the US:</strong> the river network and lab data only cover the US.</li>
+        </ul>
         <p>Next steps, in order:</p>
         <ul class="goals">
           <li><strong>Real field data:</strong> load actual EcoExposure samples. Everything else depends on this.</li>
