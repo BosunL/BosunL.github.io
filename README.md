@@ -11,7 +11,7 @@ My personal portfolio. I'm an Electrical and Computer Engineering student at Pri
 | [Home](https://bosunl.github.io) | Name card with a quick tour of my focus areas, featured projects, and contact links |
 | [Projects](https://bosunl.github.io/projects) | All seven projects, filterable by academic, research, hardware, and internship |
 | [Resume](https://bosunl.github.io/resume) | Education, experience, skills, and coursework, plus the PDF |
-| [Personal](https://bosunl.github.io/personal) | A video essay, a travel film, three papers, a shuffling photo gallery, and hobbies |
+| [Personal](https://bosunl.github.io/personal) | A video essay, a travel film, three papers, a shuffling photo gallery, and a camera, bike, and TV to play with |
 | [Contact](https://bosunl.github.io/contact) | Email, LinkedIn, GitHub, and my local time |
 
 ### Project case studies
@@ -41,7 +41,7 @@ index.html, projects.html, resume.html, personal.html, contact.html
 projects/        one page per case study
 assets/          style.css, site.js, icons, and images
 media/           papers, posters, and Verilog PDFs
-photos/          the photography gallery (p01.jpg to p50.jpg)
+photos/          the photography gallery (p01.jpg to p50.jpg), with small copies in photos/small for the camera
 resume.pdf       the resume shown on the site
 ```
 
@@ -51,7 +51,7 @@ resume.pdf       the resume shown on the site
 2. Preview locally: run `python3 serve.py` here, then open http://localhost:8000. It opens clean addresses like `/projects` the same way GitHub Pages does. Press Ctrl+C to stop it.
 3. Commit and push to `main`. GitHub Pages republishes in about a minute.
 
-To add photos to the gallery, put the image in `photos/`, then add an entry to the `photo-list` block near the bottom of `personal.html` with its file name, shape (`L` for landscape or `P` for portrait), and caption.
+To add photos to the gallery, put the image in `photos/`, then add an entry to the `photo-list` block near the bottom of `personal.html` with its file name, shape (`L` for landscape or `P` for portrait), and caption. For a faster camera print, also save a small copy under the same name: `sips -Z 560 photos/p51.jpg --out photos/small/p51.jpg`.
 
 ## Credits
 
