@@ -1,18 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Cartoon of a photo next to a multiple-choice question bubble with one answer highlighted">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Cartoon of a photo card showing Kenya filled with its flag next to a multiple-choice question bubble with one answer highlighted">
   <defs>
     <pattern id="dots2" width="16" height="16" patternUnits="userSpaceOnUse">
       <circle cx="4" cy="4" r="1.2" fill="#F3EBDD" opacity=".08"/>
     </pattern>
+    <clipPath id="pic"><rect x="70" y="74" width="156" height="118" rx="6"/></clipPath>
+    <clipPath id="kenya"><path d="M70 0 L83 10 L92 27 L105 50 L130 52 L160 55 L185 72 L205 92 L240 94 L275 101 L290 82 L312 70 L330 60 L345 60 L360 73 L395 76 L372 106 L351 133 L351 315 L379 350 L372 362 L350 375 L348 385 L330 398 L315 405 L310 425 L296 450 L283 490 L265 505 L183 452 L187 424 L0 324 L2 262 L20 235 L45 208 L55 190 L50 150 L40 120 L28 105 L25 85 L5 65 Z"/></clipPath>
+    <clipPath id="shield"><path d="M198 100 C298 180 298 324 198 404 C98 324 98 180 198 100 Z"/></clipPath>
   </defs>
   <rect width="480" height="300" fill="#0c0c0c"/>
   <rect width="480" height="300" fill="url(#dots2)"/>
   <!-- photo card -->
   <g transform="rotate(-5 150 150)">
     <rect x="58" y="62" width="180" height="170" rx="10" fill="#F3EBDD"/>
-    <rect x="70" y="74" width="156" height="118" rx="6" fill="#1d2b3a"/>
-    <circle cx="196" cy="98" r="12" fill="#FFC44D"/>
-    <path d="M70 192 L118 130 L150 168 L176 140 L226 192 Z" fill="#2f6b4f"/>
-    <path d="M70 192 L104 158 L130 192 Z" fill="#3f8a63"/>
+    <g clip-path="url(#pic)">
+      <rect x="70" y="74" width="156" height="118" fill="#7fa8d1"/>
+      <!-- Kenya, filled with its flag -->
+      <g transform="translate(107.3 81) scale(.205)">
+        <g clip-path="url(#kenya)">
+          <path d="M0 0 H400 V152 H0 Z" fill="#161414"/><path d="M0 152 H400 V352 H0 Z" fill="#F3EBDD"/><path d="M0 177 H400 V327 H0 Z" fill="#b3261e"/><path d="M0 352 H400 V510 H0 Z" fill="#2f6b3f"/>
+          <path d="M140 150 L285 402" stroke="#F3EBDD" stroke-width="9"/><path d="M97 78 C122 92 140 122 141 152 C118 138 102 110 97 78 Z" fill="#F3EBDD"/><g transform="matrix(-1 0 0 1 396 0)"><path d="M140 150 L285 402" stroke="#F3EBDD" stroke-width="9"/><path d="M97 78 C122 92 140 122 141 152 C118 138 102 110 97 78 Z" fill="#F3EBDD"/></g>
+        </g>
+        <path d="M198 100 C298 180 298 324 198 404 C98 324 98 180 198 100 Z" fill="#b3261e"/>
+        <g clip-path="url(#shield)" fill="#161414"><path d="M138 170 Q172 252 138 334 H90 V170 Z"/><path d="M258 170 Q224 252 258 334 H306 V170 Z"/></g>
+        <path d="M198 102 C176 140 176 200 198 234 C220 200 220 140 198 102 Z M198 270 C176 308 176 368 198 402 C220 368 220 308 198 270 Z" fill="#F3EBDD"/><path d="M198 104 V400" stroke="#b3261e" stroke-width="6"/>
+        <ellipse cx="198" cy="252" rx="14" ry="20" fill="#F3EBDD"/>
+      </g>
+    </g>
     <rect x="70" y="206" width="90" height="8" rx="4" fill="#0b0b0b" opacity=".25"/>
   </g>
   <!-- question bubble -->

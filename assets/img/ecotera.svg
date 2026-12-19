@@ -1,28 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Cartoon of a dashboard with a map of sampling points along a river and a line chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Cartoon of the ecotera dashboard: a river basin traced upstream from a sampling site, with a sample timeline over rain bars and a lag chart">
   <defs>
     <pattern id="dots4" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#F3EBDD" opacity=".08"/></pattern>
+    <clipPath id="map"><rect x="68" y="40" width="218" height="220" rx="12"/></clipPath>
   </defs>
   <rect width="480" height="300" fill="#0c0c0c"/>
   <rect width="480" height="300" fill="url(#dots4)"/>
-  <!-- map panel -->
-  <rect x="36" y="40" width="250" height="220" rx="12" fill="#111" stroke="#F3EBDD" stroke-opacity=".25"/>
-  <g stroke="#F3EBDD" stroke-opacity=".08"><path d="M36 95 H286 M36 150 H286 M36 205 H286 M98 40 V260 M161 40 V260 M223 40 V260"/></g>
-  <path d="M50 250 C90 210 80 170 130 150 S190 110 210 80 S260 50 280 46" fill="none" stroke="#3B82F6" stroke-width="9" stroke-linecap="round" opacity=".85"/>
-  <path d="M50 250 C90 210 80 170 130 150 S190 110 210 80 S260 50 280 46" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-  <g fill="#FF8A1F" stroke="#0c0c0c" stroke-width="2">
-    <circle cx="96" cy="206" r="7"/><circle cx="150" cy="140" r="9"/><circle cx="202" cy="96" r="6"/><circle cx="248" cy="62" r="8"/><circle cx="120" cy="178" r="5"/>
+  <!-- sidebar: five pages, map selected -->
+  <rect x="28" y="40" width="30" height="220" rx="10" fill="#111" stroke="#F3EBDD" stroke-opacity=".25"/>
+  <rect x="33" y="78" width="20" height="20" rx="6" fill="#FF8A1F"/>
+  <g fill="#F3EBDD" opacity=".4"><circle cx="43" cy="60" r="4.5"/><circle cx="43" cy="116" r="4.5"/><circle cx="43" cy="144" r="4.5"/><circle cx="43" cy="172" r="4.5"/></g>
+  <circle cx="43" cy="88" r="4.5" fill="#0c0c0c"/>
+  <!-- map: basin, river, stations, and the sampling site -->
+  <rect x="68" y="40" width="218" height="220" rx="12" fill="#111"/>
+  <g clip-path="url(#map)">
+    <g stroke="#F3EBDD" stroke-opacity=".08" fill="none" stroke-width="1.5"><path d="M68 96 L120 130 L150 210 L140 262 M68 190 L150 210 L206 238 M120 130 L214 60 L220 38"/></g>
+    <path d="M238 38 C232 70 252 90 244 122 S228 168 234 196 S226 240 236 262 H290 V38 Z" fill="#1d2b3a"/>
+    <path d="M112 84 L126 72 L140 76 L152 64 L170 66 L184 56 L200 60 L206 76 L218 88 L214 104 L222 122 L216 140 L222 158 L216 176 L222 194 L214 210 L206 222 L192 218 L184 202 L188 186 L176 178 L160 182 L148 170 L150 152 L138 136 L132 116 L116 104 Z" fill="#3B82F6" fill-opacity=".16" stroke="#3B82F6" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M203 190 C194 188 190 192 188 198 M203 178 C212 172 214 166 213 156 M195 152 C182 152 170 158 162 170 M194 134 C204 126 208 116 206 102 M187 116 C172 116 160 108 148 92" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M205 226 C198 208 210 198 203 182 S190 160 196 142 S178 112 182 92" fill="none" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#FF8A1F" stroke="#0c0c0c" stroke-width="1.5"><circle cx="205" cy="212" r="5"/><circle cx="207" cy="197" r="5"/><circle cx="203" cy="181" r="5"/><circle cx="197" cy="166" r="5"/><circle cx="194" cy="148" r="5"/><circle cx="196" cy="133" r="5"/></g>
+    <g fill="#F3EBDD" stroke="#FF8A1F" stroke-width="2"><circle cx="213" cy="160" r="4"/><circle cx="190" cy="194" r="4"/><circle cx="181" cy="154" r="4"/><circle cx="168" cy="162" r="4"/><circle cx="205" cy="118" r="4"/><circle cx="214" cy="176" r="4"/></g>
+    <circle cx="205" cy="228" r="15" fill="none" stroke="#93C5FD" stroke-opacity=".5" stroke-width="2"/>
+    <circle cx="205" cy="228" r="8.5" fill="#3B82F6" stroke="#F3EBDD" stroke-width="2.5"/>
   </g>
-  <circle cx="150" cy="140" r="16" fill="none" stroke="#FF8A1F" stroke-opacity=".5" stroke-width="2"/>
-  <!-- chart panel -->
-  <rect x="304" y="40" width="140" height="102" rx="12" fill="#111" stroke="#F3EBDD" stroke-opacity=".25"/>
-  <path d="M318 122 L340 104 L360 112 L382 84 L404 92 L430 62" fill="none" stroke="#4FD1C5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M318 126 L340 118 L360 120 L382 106 L404 112 L430 98" fill="none" stroke="#FF8A1F" stroke-width="2" stroke-dasharray="4 4"/>
-  <!-- stat panel -->
-  <rect x="304" y="158" width="140" height="102" rx="12" fill="#111" stroke="#F3EBDD" stroke-opacity=".25"/>
-  <g font-family="JetBrains Mono, monospace" fill="#F3EBDD">
-    <text x="318" y="184" font-size="10" opacity=".6">MP/NP SAMPLES</text>
-    <rect x="318" y="198" width="70" height="10" rx="5" fill="#FF8A1F"/>
-    <rect x="318" y="216" width="104" height="10" rx="5" fill="#4FD1C5"/>
-    <rect x="318" y="234" width="48" height="10" rx="5" fill="#3B82F6"/>
-  </g>
+  <rect x="68" y="40" width="218" height="220" rx="12" fill="none" stroke="#F3EBDD" stroke-opacity=".25"/>
+  <!-- timeline: samples over rain -->
+  <rect x="300" y="40" width="152" height="104" rx="12" fill="#111" stroke="#F3EBDD" stroke-opacity=".25"/>
+  <g stroke="#F3EBDD" stroke-opacity=".35" stroke-width="3"><path d="M312.0 134 v-3"/><path d="M318.1 134 v-6"/><path d="M324.2 134 v-2"/><path d="M330.3 134 v-11"/><path d="M336.4 134 v-4"/><path d="M342.5 134 v-2"/><path d="M348.6 134 v-8"/><path d="M354.7 134 v-16"/><path d="M360.8 134 v-5"/><path d="M366.9 134 v-2"/><path d="M373.0 134 v-3"/><path d="M379.1 134 v-9"/><path d="M385.2 134 v-4"/><path d="M391.3 134 v-13"/><path d="M397.4 134 v-6"/><path d="M403.5 134 v-2"/><path d="M409.6 134 v-7"/><path d="M415.7 134 v-3"/><path d="M421.8 134 v-18"/><path d="M427.9 134 v-5"/><path d="M434.0 134 v-2"/><path d="M440.1 134 v-6"/></g>
+  <path d="M314 91 L326 86 L337 62 L349 93 L361 72 L374 88 L387 80 L399 58 L412 90 L424 70 L438 82" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="#93C5FD"><circle cx="314" cy="91" r="3.2"/><circle cx="326" cy="86" r="3.2"/><circle cx="337" cy="62" r="3.2"/><circle cx="349" cy="93" r="3.2"/><circle cx="361" cy="72" r="3.2"/><circle cx="374" cy="88" r="3.2"/><circle cx="387" cy="80" r="3.2"/><circle cx="399" cy="58" r="3.2"/><circle cx="412" cy="90" r="3.2"/><circle cx="424" cy="70" r="3.2"/><circle cx="438" cy="82" r="3.2"/></g>
+  <!-- relationships: no link at any lag -->
+  <rect x="300" y="156" width="152" height="104" rx="12" fill="#111" stroke="#F3EBDD" stroke-opacity=".25"/>
+  <text x="314" y="178" font-family="JetBrains Mono, monospace" font-size="10" fill="#F3EBDD" opacity=".6">LAG 0–14 DAYS</text>
+  <path d="M314 216 H438" stroke="#FF8A1F" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M324 210 v18" stroke="#F3EBDD" stroke-opacity=".35" stroke-width="2"/><circle cx="324" cy="219" r="3.6" fill="#4FD1C5"/><path d="M339 205 v18" stroke="#F3EBDD" stroke-opacity=".35" stroke-width="2"/><circle cx="339" cy="214" r="3.6" fill="#4FD1C5"/><path d="M354 203 v18" stroke="#F3EBDD" stroke-opacity=".35" stroke-width="2"/><circle cx="354" cy="212" r="3.6" fill="#4FD1C5"/><path d="M369 209 v18" stroke="#F3EBDD" stroke-opacity=".35" stroke-width="2"/><circle cx="369" cy="218" r="3.6" fill="#4FD1C5"/><path d="M384 212 v18" stroke="#F3EBDD" stroke-opacity=".35" stroke-width="2"/><circle cx="384" cy="221" r="3.6" fill="#4FD1C5"/><path d="M399 206 v18" stroke="#F3EBDD" stroke-opacity=".35" stroke-width="2"/><circle cx="399" cy="215" r="3.6" fill="#4FD1C5"/><path d="M414 202 v18" stroke="#F3EBDD" stroke-opacity=".35" stroke-width="2"/><circle cx="414" cy="211" r="3.6" fill="#4FD1C5"/><path d="M429 207 v18" stroke="#F3EBDD" stroke-opacity=".35" stroke-width="2"/><circle cx="429" cy="216" r="3.6" fill="#4FD1C5"/>
 </svg>
