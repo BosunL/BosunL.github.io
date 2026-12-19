@@ -576,3 +576,32 @@ document.querySelectorAll('.pcard .gh[data-href]').forEach(gh => {
   gh.addEventListener('click', go);
   gh.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
 });
+
+// Background glow: drifts after the mouse. Touch screens and reduced motion keep it at the top center
+(function () {
+  const glow = document.createElement('div');
+  glow.className = 'glow'; glow.setAttribute('aria-hidden', 'true');
+  document.body.prepend(glow);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // x, y in px; k goes from 0 (tall resting shape) to 1 (rounder shape around the mouse)
+  let now = { x: innerWidth / 2, y: innerHeight * -0.1, k: 0 }, goal = null, frame = 0, last = 0;
+  const draw = () => {
+    glow.style.transform = `translate(${now.x.toFixed(1)}px, ${now.y.toFixed(1)}px) scale(${(1 - 0.2 * now.k).toFixed(3)}, ${(1 - 0.4 * now.k).toFixed(3)})`;
+  };
+  // Pick up where the last page left it, so it doesn't jump when you change pages
+  try { const g = JSON.parse(sessionStorage.getItem('glow')); if (g) { now = g; draw(); } } catch (e) {}
+  const step = t => {
+    const ease = 1 - Math.exp(-Math.min(t - last, 50) / 180); last = t;   // same speed on any screen refresh rate
+    for (const key in goal) now[key] += (goal[key] - now[key]) * ease;
+    const close = Math.abs(goal.x - now.x) < 0.5 && Math.abs(goal.y - now.y) < 0.5 && Math.abs(goal.k - now.k) < 0.005;
+    if (close) now = { ...goal };
+    draw();
+    frame = close ? 0 : requestAnimationFrame(step);                      // stops when it catches up
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    goal = { x: e.clientX, y: e.clientY, k: 1 };
+    if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+  }, { passive: true });
+  addEventListener('pagehide', () => { if (goal) try { sessionStorage.setItem('glow', JSON.stringify(now)); } catch (e) {} });
+})();
