@@ -43,7 +43,7 @@
     .toys .print { position: absolute; left: 50%; top: 0; width: 56%; padding: 2.2% 2.2% 0; background: #F3EBDD; border-radius: 3px; transform: translate(-50%, -103%); }
     .toys .print.out { transform: translate(-50%, 0) rotate(-1.5deg); transition: transform 1s cubic-bezier(.2, .75, .3, 1); }
     .toys .print img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-    .toys .print span { display: block; color: #1a1714; font: 500 .66rem/1.3 var(--mono); text-align: center; padding: 5px 2px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toys .print span { display: block; color: #1a1714; font: 600 .74rem/14px var(--sans); letter-spacing: -.01em; text-align: center; padding: 5px 0 6px; white-space: nowrap; }
     .toys .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
     .toys .flash.go { animation: flash .45s ease-out; }
     @keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
@@ -220,15 +220,20 @@
           <button class="stage" id="toy-camera" type="button" aria-label="Camera. Press to take a photo">
             <span class="slot"><span class="print" id="toy-print"><img id="toy-shot" alt=""><span id="toy-cap"></span></span></span>
             <svg viewBox="0 0 300 300" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
-              <g class="shutter"><rect x="82" y="40" width="28" height="14" rx="5" fill="#FF8A1F"/></g>
-              <path d="M122 50 L134 28 H170 L182 50 Z" fill="#23262a" stroke="#F3EBDD" stroke-width="3"/>
-              <rect x="62" y="48" width="176" height="98" rx="16" fill="#1a1c1f" stroke="#F3EBDD" stroke-width="3"/>
-              <path d="M64 70 H236" stroke="#F3EBDD" stroke-opacity=".25" stroke-width="2"/>
-              <rect x="66" y="74" width="26" height="66" rx="8" fill="#2b2f34"/>
-              <circle cx="152" cy="100" r="38" fill="#0b0d0e" stroke="#F3EBDD" stroke-width="3"/>
-              <circle cx="152" cy="100" r="25" fill="#12343a" stroke="#4FD1C5" stroke-width="3"/>
-              <circle cx="152" cy="100" r="10" fill="#0b0d0e"/><circle cx="143" cy="90" r="5" fill="#F3EBDD" opacity=".8"/>
-              <circle cx="216" cy="60" r="4" fill="#FF5A4F"/><rect x="196" y="126" width="30" height="5" rx="2.5" fill="#FF8A1F"/>
+              <defs><radialGradient id="toy-glass" cx=".38" cy=".4"><stop offset="0" stop-color="#1b3f52"/><stop offset=".55" stop-color="#17606b"/><stop offset="1" stop-color="#0d2329"/></radialGradient></defs>
+              <rect x="204" y="27" width="22" height="16" rx="2" fill="#2a2d31" stroke="#F3EBDD" stroke-width="2.5"/><path d="M209.5 31 V40 M215 31 V40 M220.5 31 V40" stroke="#73787b" stroke-width="1.5"/>
+              <g class="shutter"><rect x="80" y="33" width="20" height="10" rx="2" fill="#c4c8cb" stroke="#F3EBDD" stroke-width="2"/></g>
+              <path d="M64 144 V52 L73 42 H130 L138 34 L145 15 H189 L196 34 L204 42 H223 L231 50 V144 Z" fill="#1d2023" stroke="#F3EBDD" stroke-width="3"/>
+              <path d="M144 34 L149 21 H185 L190 34 Z" fill="#292d31"/>
+              <path d="M66 62 H109 V142 H66 Z" fill="#2c3034"/><path d="M211 74 H229 V142 H211 Z" fill="#2c3034"/>
+              <g stroke="#474d52" stroke-width="1.2" stroke-dasharray=".1 4"><path d="M72 84 H104 M74 91 H104 M72 98 H104 M74 105 H104 M72 112 H104 M74 119 H104 M72 126 H104 M74 133 H104 M218 119 H227 M216 126 H227 M218 133 H227"/></g>
+              <rect x="81" y="69" width="7" height="7" rx="1.5" fill="#15171a" stroke="#73787b"/><rect x="113" y="50" width="6" height="6" rx="1" fill="#d8bfa8"/><rect x="214" y="51" width="11" height="7" rx="1" fill="#0c0d0f" stroke="#73787b"/>
+              <rect x="217" y="84" width="9" height="22" rx="2" fill="#15171a" stroke="#73787b"/>
+              <circle cx="165" cy="96" r="50" fill="#121416" stroke="#F3EBDD" stroke-width="3"/><circle cx="165" cy="96" r="45.5" fill="none" stroke="#565b60" stroke-width="4" stroke-dasharray="2 2.5" stroke-linecap="butt"/>
+              <circle cx="165" cy="96" r="40" fill="#1a1c1f" stroke="#33383c"/><circle cx="165" cy="96" r="32" fill="url(#toy-glass)" stroke="#4FD1C5" stroke-width="2"/>
+              <g fill="none" stroke="#0b1518" stroke-width="1.6" stroke-opacity=".8"><circle cx="165" cy="96" r="27"/><circle cx="165" cy="96" r="22.5"/></g>
+              <circle cx="165" cy="96" r="17" fill="#0b0d0e" stroke="#4a5055"/><circle cx="165" cy="96" r="10" fill="#1a2c38"/><circle cx="165" cy="96" r="5" fill="#070809"/><circle cx="163.5" cy="94.5" r="1.8" fill="#ffd9a0"/>
+              <path d="M139 88 Q143 75 156 70" stroke="#7fe0d6" stroke-opacity=".8" stroke-width="3.5" fill="none"/>
             </svg>
             <span class="flash" id="toy-flash"></span>
             <span class="say" id="toy-camSay">press the shutter</span>
@@ -261,7 +266,6 @@
               </g>
               <path d="M189.5 131.5 L196.5 129.5" stroke="#15181b" stroke-width="1.2"/>
               <g stroke="#c9873f" stroke-linecap="butt"><path d="M129.3 161 L136.2 159.1" stroke-width="5"/><path d="M130.9 166.5 L137.8 164.6" stroke-width="2.5"/><path d="M196.5 148.6 L202.6 146.1" stroke-width="4.5"/><path d="M198.5 153.6 L204.6 151.1" stroke-width="2"/></g>
-              <text transform="translate(160.5 164.2) rotate(-53.8)" fill="#c9873f" font-family="Archivo, sans-serif" font-size="9.5" font-weight="900" font-style="italic" textLength="31" lengthAdjust="spacingAndGlyphs">TREK</text>
               <g stroke="#15181b"><path d="M127 141 L121.5 119" stroke-width="4.5"/><path d="M123 140 L131 138" stroke-width="3.5"/><path d="M187.5 112 L185.5 105 L182.5 97.5 M185 104 L192 97" stroke-width="5"/><path d="M185 92.5 L193 95" stroke-width="6.5"/><path d="M193 96 L199 99" stroke-width="3"/></g>
               <path d="M105 111 Q104 107 110 108 Q120 111 133 107.5 Q139 108 137.5 111 Q131 113 125 116 Q119 118 113 115 Q106 114 105 111 Z" fill="#15181b" stroke="#15181b"/>
               <circle cx="140.3" cy="187" r="11.5" fill="#15181b" stroke="#3b4045" stroke-width="1.5"/><circle cx="140.3" cy="187" r="6.5" stroke="#73787b" stroke-width="1.5" stroke-dasharray="4 2.8"/>
@@ -349,6 +353,9 @@
     if (!deck.length) { deck = [...PHOTOS]; for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } if (deck[deck.length - 1] === shown) deck.reverse(); }
     return deck.pop();
   };
+  // Long captions shrink to fit the print
+  const fit = () => { const c = $('cap'); c.style.fontSize = ''; const room = c.clientWidth, need = c.scrollWidth; if (need > room) c.style.fontSize = parseFloat(getComputedStyle(c).fontSize) * room / need * .98 + 'px'; };
+  addEventListener('resize', fit);
   const warm = () => { if (!next) { next = pick(); new Image().src = small(next); } };   // loads the next print early
   const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
   $('camera').addEventListener('pointerenter', warm); $('camera').addEventListener('focus', warm);
@@ -357,7 +364,7 @@
     replay($('flash'), 'go'); $('camSay').hidden = true; $('print').classList.remove('out');
     img.src = small(p); try { await img.decode(); } catch (e) { if (p !== shown) return; img.src = p.src; try { await img.decode(); } catch (e) {} }   // no small copy: use the full photo
     if (p !== shown) return;                      // pressed again while this one was loading
-    $('cap').textContent = p.cap; $('live').textContent = 'Photo: ' + p.cap; replay($('print'), 'out'); warm();
+    $('cap').textContent = p.cap; fit(); $('live').textContent = 'Photo: ' + p.cap; replay($('print'), 'out'); warm();
   });
 
   // ---------- bike: the scenery moves, and the wheels turn by the distance covered ----------
