@@ -24,6 +24,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');if(history.length===1&&document.referrer.indexOf(location.origin+'/')===0)sessionStorage.setItem('introSeen','1');if(sessionStorage.getItem('introSeen')!=='1')d.classList.add('intro');}catch(e){}})();</script>
   <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* On the side: three things to play with. The pictures look the same in both themes */
+    .toys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .toys .toy { padding: 12px 12px 18px; }
+    .toys .toy h4 { font-size: 1.15rem; margin: 14px 6px 4px; }
+    .toys .toy p { color: var(--body); font-size: .95rem; margin: 0 6px; }
+    .toys .toy p .on { color: var(--accent-text); }
+    /* The picture is one big button. It stays dark in both themes */
+    .toys .stage { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #0b0d0e; color: #F3EBDD; cursor: pointer; padding: 0; font: inherit; -webkit-tap-highlight-color: transparent; }
+    .toys .stage:hover { border-color: rgba(255, 138, 31, .6); }
+    .toys .stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .toys .stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .toys .say { position: absolute; left: 10px; right: 10px; bottom: 9px; text-align: center; font: 500 .74rem/1.4 var(--mono); color: #F3EBDD; pointer-events: none; }
+
+    /* Camera */
+    .toys .slot { position: absolute; left: 0; right: 0; top: 47%; bottom: 0; overflow: hidden; }
+    .toys .print { position: absolute; left: 50%; top: 0; width: 56%; padding: 2.2% 2.2% 0; background: #F3EBDD; border-radius: 3px; transform: translate(-50%, -103%); }
+    .toys .print.out { transform: translate(-50%, 0) rotate(-1.5deg); transition: transform 1s cubic-bezier(.2, .75, .3, 1); }
+    .toys .print img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .toys .print span { display: block; color: #1a1714; font: 500 .66rem/1.3 var(--mono); text-align: center; padding: 5px 2px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toys .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+    .toys .flash.go { animation: flash .45s ease-out; }
+    @keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+    .toys .shutter { transition: transform .1s; }
+    .toys .stage:active .shutter { transform: translateY(3px); }
+
+    /* Bike */
+    #toy-bike { cursor: grab; touch-action: pan-y; }
+    #toy-bike.held { cursor: grabbing; }
+
+    /* TV */
+    .toys .dial { transition: transform .25s; transform-origin: 243px 118px; }
+    .toys .scene { display: none; } .toys .scene.on { display: inline; }
+    .toys .drift { animation: drift 5s linear infinite; } .toys .bob { animation: bob 3s ease-in-out infinite; } .toys .rain { animation: rain .7s linear infinite; }
+    .toys .float { animation: float 9s ease-in-out infinite alternate; } @keyframes float { from { transform: translateX(-4px); } to { transform: translateX(6px); } }
+    @keyframes drift { to { transform: translateX(-40px); } }
+    @keyframes bob { 50% { transform: translateY(-5px); } }
+    @keyframes rain { to { transform: translate(-6px, 24px); } }
+    #toy-snow { position: absolute; left: 14.6%; top: 27.6%; width: 54.6%; height: 45%; border-radius: 10px; opacity: 0; image-rendering: pixelated; }
+
+    @media (max-width: 820px) { .toys { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-left: auto; margin-right: auto; } }
+    @media (prefers-reduced-motion: reduce) { .toys .drift, .toys .bob, .toys .rain, .toys .float, .toys .flash.go { animation: none; } .toys .print.out, .toys .dial, .toys .shutter { transition: none; } }
+  </style>
 </head>
 <body>
   <div class="splash" aria-hidden="true">
@@ -171,18 +214,216 @@
 
     <!-- 04 · On the side -->
     <section class="block" id="hobbies">
-      <div class="section-head"><span class="label accent">04 · On the side</span><span class="label">hobbies</span></div>
-      <div class="side">
-        <div class="panel"><span class="pill accent">HOBBY</span><h4>Photography</h4><p>I shoot events and everyday moments on a Canon 90D, and I'm thinking about upgrading to a Canon R6 Mark II.</p></div>
-        <div class="panel"><span class="pill accent">HOBBY</span><h4>Biking</h4><p>I like getting around on two wheels. My current ride is a Trek Verve 1 Lowstep.</p></div>
-        <div class="panel"><span class="pill accent">HOBBY</span><h4>Anime</h4><p>My top three: <strong>One Piece</strong>, <strong>Monster</strong>, and <strong>Ponyo</strong>.</p></div>
+      <div class="section-head"><span class="label accent">04 · On the side</span></div>
+      <div class="toys">
+        <div class="panel toy">
+          <button class="stage" id="toy-camera" type="button" aria-label="Camera. Press to take a photo">
+            <span class="slot"><span class="print" id="toy-print"><img id="toy-shot" alt=""><span id="toy-cap"></span></span></span>
+            <svg viewBox="0 0 300 300" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+              <g class="shutter"><rect x="82" y="40" width="28" height="14" rx="5" fill="#FF8A1F"/></g>
+              <path d="M122 50 L134 28 H170 L182 50 Z" fill="#23262a" stroke="#F3EBDD" stroke-width="3"/>
+              <rect x="62" y="48" width="176" height="98" rx="16" fill="#1a1c1f" stroke="#F3EBDD" stroke-width="3"/>
+              <path d="M64 70 H236" stroke="#F3EBDD" stroke-opacity=".25" stroke-width="2"/>
+              <rect x="66" y="74" width="26" height="66" rx="8" fill="#2b2f34"/>
+              <circle cx="152" cy="100" r="38" fill="#0b0d0e" stroke="#F3EBDD" stroke-width="3"/>
+              <circle cx="152" cy="100" r="25" fill="#12343a" stroke="#4FD1C5" stroke-width="3"/>
+              <circle cx="152" cy="100" r="10" fill="#0b0d0e"/><circle cx="143" cy="90" r="5" fill="#F3EBDD" opacity=".8"/>
+              <circle cx="216" cy="60" r="4" fill="#FF5A4F"/><rect x="196" y="126" width="30" height="5" rx="2.5" fill="#FF8A1F"/>
+            </svg>
+            <span class="flash" id="toy-flash"></span>
+            <span class="say" id="toy-camSay">press the shutter</span>
+          </button>
+          <h4>Photography</h4>
+          <p>I shoot events and everyday moments on a Canon 90D, and I'm thinking about upgrading to a Canon R6 Mark II.</p>
+        </div>
+    
+        <div class="panel toy">
+          <button class="stage" id="toy-bike" type="button" aria-label="Bike. Press to pedal, or use the left and right arrow keys">
+            <svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <rect width="300" height="222" fill="#4f8894"/>
+              <circle cx="238" cy="52" r="19" fill="#FFB061"/>
+              <g id="toy-hills" fill="#3a7468"><path d="M0 222 V180 Q50 120 100 172 Q150 206 200 160 Q250 124 300 180 Q350 120 400 172 Q450 206 500 160 Q550 124 600 180 V222 Z"/></g>
+              <g id="toy-near"></g>
+              <rect y="221" width="300" height="79" fill="#24272a"/><path d="M0 222 H300" stroke="#F3EBDD" stroke-opacity=".7" stroke-width="2"/>
+              <g id="toy-dashes" stroke="#F3EBDD" stroke-opacity=".45" stroke-width="4"><path d="M10 250 H50 M85 250 H125 M160 250 H200 M235 250 H275 M310 250 H350"/></g>
+              <g id="toy-wheelA"></g><g id="toy-wheelB"></g>
+              <g stroke="#b9bdbf" stroke-width="2.5"><circle cx="86" cy="179" r="8" stroke-dasharray="2.5 1.5"/><circle cx="214" cy="179" r="9" stroke-dasharray="2.5 1.5"/></g>
+              <circle cx="86" cy="179" r="6" fill="#6a6148"/>
+              <g id="toy-armBack" stroke="#15181b"></g>
+              <path d="M86 173 L140 176 M92 197 L140 199" stroke="#73787b" stroke-width="1.5"/>
+              <path d="M87 182 L93 191 L91 197" stroke="#15181b" stroke-width="4"/>
+              <path d="M189 96 Q201 99 198 114 Q194 127 186 127 M193 96 Q206 106 194 130" stroke="#15181b" stroke-width="1.3"/>
+              <g stroke="#F1EDE0">
+                <path d="M85 174 L127 144" stroke-width="3.5"/><path d="M86 179 L139 187" stroke-width="4.5"/>
+                <path d="M127 141 L137 177" stroke-width="7"/><path d="M137 171 H151" stroke-width="5"/>
+                <path d="M145 181 L183 129 Q187 123 187.5 114" stroke-width="10.5"/>
+                <path d="M188 114 L193 131" stroke-width="8"/><path d="M193 131 L203 156 L214 179" stroke-width="6"/>
+              </g>
+              <path d="M189.5 131.5 L196.5 129.5" stroke="#15181b" stroke-width="1.2"/>
+              <g stroke="#c9873f" stroke-linecap="butt"><path d="M129.3 161 L136.2 159.1" stroke-width="5"/><path d="M130.9 166.5 L137.8 164.6" stroke-width="2.5"/><path d="M196.5 148.6 L202.6 146.1" stroke-width="4.5"/><path d="M198.5 153.6 L204.6 151.1" stroke-width="2"/></g>
+              <text transform="translate(160.5 164.2) rotate(-53.8)" fill="#c9873f" font-family="Archivo, sans-serif" font-size="9.5" font-weight="900" font-style="italic" textLength="31" lengthAdjust="spacingAndGlyphs">TREK</text>
+              <g stroke="#15181b"><path d="M127 141 L121.5 119" stroke-width="4.5"/><path d="M123 140 L131 138" stroke-width="3.5"/><path d="M187.5 112 L185.5 105 L182.5 97.5 M185 104 L192 97" stroke-width="5"/><path d="M185 92.5 L193 95" stroke-width="6.5"/><path d="M193 96 L199 99" stroke-width="3"/></g>
+              <path d="M105 111 Q104 107 110 108 Q120 111 133 107.5 Q139 108 137.5 111 Q131 113 125 116 Q119 118 113 115 Q106 114 105 111 Z" fill="#15181b" stroke="#15181b"/>
+              <circle cx="140.3" cy="187" r="11.5" fill="#15181b" stroke="#3b4045" stroke-width="1.5"/><circle cx="140.3" cy="187" r="6.5" stroke="#73787b" stroke-width="1.5" stroke-dasharray="4 2.8"/>
+              <g id="toy-armFront" stroke="#15181b"></g><circle cx="140.3" cy="187" r="2" fill="#73787b"/>
+            </svg>
+            <span class="say" id="toy-ride">tap to pedal, or drag</span>
+          </button>
+          <h4>Biking</h4>
+          <p>I like getting around on two wheels. My current ride is a Trek Verve 1 Lowstep.</p>
+        </div>
+    
+        <div class="panel toy">
+          <button class="stage" id="toy-tv" type="button" aria-label="TV. Press to change the channel">
+            <svg viewBox="0 0 300 300" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+              <defs><linearGradient id="toy-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63bfc9"/><stop offset=".35" stop-color="#a5d8cf"/><stop offset=".6" stop-color="#f8d3a6"/></linearGradient><clipPath id="toy-scr"><rect x="44" y="83" width="164" height="135" rx="12"/></clipPath></defs>
+              <path d="M150 64 L112 26 M150 64 L194 22" stroke="#F3EBDD" stroke-width="3"/><circle cx="112" cy="26" r="4" fill="#FF8A1F"/><circle cx="194" cy="22" r="4" fill="#FF8A1F"/>
+              <path d="M76 236 L68 254 M224 236 L232 254" stroke="#F3EBDD" stroke-width="5"/>
+              <rect x="26" y="64" width="248" height="173" rx="20" fill="#3a2618" stroke="#F3EBDD" stroke-width="3"/>
+              <g clip-path="url(#toy-scr)">
+                <g class="scene on">
+                  <rect x="44" y="83" width="164" height="135" fill="#f2b56b"/><circle cx="172" cy="122" r="17" fill="#fff0c9"/>
+                  <g class="bob"><path d="M66 160 H102 L96 172 H72 Z" fill="#6b4226"/><path d="M84 160 V122" stroke="#6b4226" stroke-width="3"/><path d="M86 125 Q108 138 86 154 Z" fill="#F3EBDD"/></g>
+                  <path class="drift" d="M34 172 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V230 H34 Z" fill="#1f7f94"/>
+                  <g class="bob"><ellipse cx="146" cy="188" rx="35" ry="9" fill="#e8c15a"/><path d="M127 187 Q128 162 146 162 Q164 162 165 187 Q146 193 127 187 Z" fill="#f0cf72"/><path d="M127 187 Q146 193 165 187 L164 178 Q146 184 128 178 Z" fill="#c83a2e"/></g>
+                  <path class="drift" d="M24 198 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V230 H24 Z" fill="#17647a"/>
+                </g>
+                <g class="scene">
+                  <rect x="44" y="83" width="164" height="135" fill="#1c2430"/>
+                  <path d="M44 190 V140 H60 L70 124 L80 140 V130 H98 V150 L108 134 L118 150 V120 H124 L129 102 L134 120 H140 V146 H160 V132 L171 116 L182 132 V150 H208 V190 Z" fill="#0d121a"/>
+                  <path d="M66 152 h5 M88 144 h5 M104 160 h5 M146 158 h5 M168 144 h5 M190 162 h5" stroke="#f2b56b" stroke-width="5" stroke-linecap="butt"/>
+                  <rect x="44" y="188" width="164" height="30" fill="#2a3340"/>
+                  <path d="M96 128 L70 196 H122 Z" fill="#f2d48f" opacity=".2"/><path d="M96 196 V126 H88" stroke="#8d97a5" stroke-width="3" fill="none"/><circle cx="90" cy="128" r="4" fill="#ffe3a1"/>
+                  <path d="M150 198 V176 Q150 166 157 166 Q164 166 164 176 V198 Z" fill="#05070a"/><circle cx="157" cy="160" r="5" fill="#05070a"/><path d="M157 168 V142" stroke="#05070a" stroke-width="2"/><path d="M135 152 Q157 126 179 152 Z" fill="#8c2f2a"/><rect x="164" y="186" width="13" height="9" rx="1.5" fill="#6b4226"/>
+                  <path class="rain" stroke="#9fb3c8" stroke-opacity=".55" stroke-width="1.5" fill="none" d="M48 62 l-3 10 M62 62 l-3 10 M76 62 l-3 10 M90 62 l-3 10 M104 62 l-3 10 M118 62 l-3 10 M132 62 l-3 10 M146 62 l-3 10 M160 62 l-3 10 M174 62 l-3 10 M188 62 l-3 10 M202 62 l-3 10 M216 62 l-3 10 M55 86 l-3 10 M69 86 l-3 10 M83 86 l-3 10 M97 86 l-3 10 M111 86 l-3 10 M125 86 l-3 10 M139 86 l-3 10 M153 86 l-3 10 M167 86 l-3 10 M181 86 l-3 10 M195 86 l-3 10 M209 86 l-3 10 M223 86 l-3 10 M48 110 l-3 10 M62 110 l-3 10 M76 110 l-3 10 M90 110 l-3 10 M104 110 l-3 10 M118 110 l-3 10 M132 110 l-3 10 M146 110 l-3 10 M160 110 l-3 10 M174 110 l-3 10 M188 110 l-3 10 M202 110 l-3 10 M216 110 l-3 10 M55 134 l-3 10 M69 134 l-3 10 M83 134 l-3 10 M97 134 l-3 10 M111 134 l-3 10 M125 134 l-3 10 M139 134 l-3 10 M153 134 l-3 10 M167 134 l-3 10 M181 134 l-3 10 M195 134 l-3 10 M209 134 l-3 10 M223 134 l-3 10 M48 158 l-3 10 M62 158 l-3 10 M76 158 l-3 10 M90 158 l-3 10 M104 158 l-3 10 M118 158 l-3 10 M132 158 l-3 10 M146 158 l-3 10 M160 158 l-3 10 M174 158 l-3 10 M188 158 l-3 10 M202 158 l-3 10 M216 158 l-3 10 M55 182 l-3 10 M69 182 l-3 10 M83 182 l-3 10 M97 182 l-3 10 M111 182 l-3 10 M125 182 l-3 10 M139 182 l-3 10 M153 182 l-3 10 M167 182 l-3 10 M181 182 l-3 10 M195 182 l-3 10 M209 182 l-3 10 M223 182 l-3 10 M48 206 l-3 10 M62 206 l-3 10 M76 206 l-3 10 M90 206 l-3 10 M104 206 l-3 10 M118 206 l-3 10 M132 206 l-3 10 M146 206 l-3 10 M160 206 l-3 10 M174 206 l-3 10 M188 206 l-3 10 M202 206 l-3 10 M216 206 l-3 10"/>
+                </g>
+                <g class="scene">
+                  <rect x="44" y="83" width="164" height="135" fill="url(#toy-dusk)"/>
+                  <g class="float" fill="#f7b48c"><ellipse cx="66" cy="140" rx="27" ry="6"/><ellipse cx="52" cy="131" rx="16" ry="4" fill="#f5a9a0"/><ellipse cx="182" cy="126" rx="17" ry="4.5"/><ellipse cx="194" cy="145" rx="22" ry="5" fill="#f9c9a0"/><ellipse cx="92" cy="106" rx="15" ry="2.5" fill="#fbd9b8"/><ellipse cx="164" cy="1" rx="20" ry="2.5" fill="#bfe6e2"/></g>
+                  <rect x="44" y="164" width="164" height="54" fill="#6f90b3"/><path d="M50 171 H66 M172 180 H188 M190 188 H204" stroke="#a9c1d6" stroke-width="1.2"/>
+                  <g class="bob"><path d="M181 169 H204 L202 174 H184 Z" fill="#9c3b34"/><path d="M185 168 H198" stroke="#f6ead2" stroke-width="2"/><path d="M199 168 V162 H202 V168 Z" fill="#f6ead2"/></g>
+                  <path d="M62 218 Q70 180 88 166 Q102 152 108 142 Q122 132 142 134 Q156 135 161 148 Q172 168 180 190 Q186 204 188 218 Z" fill="#69b04f"/>
+                  <path d="M142 134 Q156 135 161 148 Q172 168 180 190 Q186 204 188 218 H152 Q138 190 140 160 Q144 146 142 134 Z" fill="#478a45"/>
+                  <path d="M74 186 Q92 178 106 180 M84 172 Q96 166 108 166" stroke="#4c8f41" stroke-width="2" fill="none"/>
+                  <circle cx="130" cy="128" r="8" fill="#3f7f3e"/><circle cx="125" cy="121" r="6" fill="#4f9547"/>
+                  <path d="M138 121 V136 Q148 140 158 136 V121 Z" fill="#efe6d4"/><ellipse cx="148" cy="121" rx="10" ry="3" fill="#fffaf0"/>
+                  <path d="M103 142 V125 L112 117 L121 125 V142 Z" fill="#f0d3b4"/><path d="M121 142 V130 H128 V142 Z" fill="#e3bd9c"/><path d="M100 127 L112 115.5 L124 127" stroke="#a8503f" stroke-width="3" fill="none"/><path d="M120 130 H130" stroke="#a8503f" stroke-width="2.5"/>
+                  <rect x="106" y="128" width="4.5" height="4.5" fill="#4d7f92"/><rect x="113.5" y="128" width="4.5" height="4.5" fill="#4d7f92"/><rect x="109.5" y="135" width="5" height="7" fill="#8a4a35"/>
+                  <path d="M126 144 Q110 154 109 172 Q110 198 130 218 H160 Q128 196 125 174 Q124 158 136 146 Z" fill="#b9b3a8"/>
+                  <path d="M136 146 Q124 158 125 174 Q128 196 160 218" stroke="#f6f1e4" stroke-width="2" fill="none"/>
+                  <path d="M107 178 V143" stroke="#6d5743" stroke-width="1.5"/>
+                  <rect x="111.5" y="165" width="11" height="10" rx="2.5" fill="#e8629a"/><rect x="113.5" y="166.5" width="7" height="3.5" rx="1" fill="#ffd9e6"/><path d="M113.5 176 V177.5 M120.5 176 V177.5" stroke="#2a2226" stroke-width="2"/>
+                  <g fill="#2f6b35"><circle cx="50" cy="206" r="17"/><circle cx="76" cy="212" r="14"/><circle cx="168" cy="198" r="11"/><circle cx="182" cy="214" r="13"/><circle cx="205" cy="214" r="14"/></g>
+                  <g fill="#4a9143"><circle cx="46" cy="196" r="10"/><circle cx="66" cy="202" r="9"/><circle cx="90" cy="213" r="11"/><circle cx="104" cy="219" r="9"/><circle cx="159" cy="187" r="8"/><circle cx="176" cy="204" r="8"/><circle cx="198" cy="206" r="8"/></g>
+                  <g fill="#7dbb55"><circle cx="43" cy="191" r="5"/><circle cx="64" cy="197" r="4"/><circle cx="87" cy="207" r="5"/><circle cx="157" cy="183" r="3.5"/><circle cx="196" cy="201" r="3.5"/></g>
+                </g>
+              </g>
+              <rect x="44" y="83" width="164" height="135" rx="12" fill="none" stroke="#F3EBDD" stroke-width="3"/>
+              <g class="dial" id="toy-dial"><circle cx="243" cy="118" r="17" fill="#FF8A1F" stroke="#F3EBDD" stroke-width="3"/><path d="M243 118 V105" stroke="#0b0d0e" stroke-width="4"/></g>
+              <path d="M228 160 H258 M228 172 H258 M228 184 H258 M228 196 H258" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="3"/>
+            </svg>
+            <canvas id="toy-snow" width="66" height="54"></canvas>
+            <span class="say" id="toy-channel">turn the dial</span>
+          </button>
+          <h4>Anime</h4>
+          <p id="toy-top3">My top three: <strong>One Piece</strong>, <strong>Monster</strong>, and <strong>Ponyo</strong>.</p>
+        </div>
       </div>
+      <span id="toy-live" class="sr-only" aria-live="polite"></span>
     </section>
     </article>
   </main>
 
   <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
   <script src="assets/site.js"></script>
+  <!-- On the side: camera, bike, and TV -->
+  <script>
+  (() => {
+  const $ = id => document.getElementById('toy-' + id), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const PHOTOS = JSON.parse(document.getElementById('photo-list').textContent);
+  const small = p => p.src.replace('photos/', 'photos/small/');   // 560px copies, so a print loads fast
+
+  // ---------- camera: every photo comes up once before any repeats ----------
+  let deck = [], next = null, shown = null;
+  const pick = () => {
+    if (!deck.length) { deck = [...PHOTOS]; for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } if (deck[deck.length - 1] === shown) deck.reverse(); }
+    return deck.pop();
+  };
+  const warm = () => { if (!next) { next = pick(); new Image().src = small(next); } };   // loads the next print early
+  const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  $('camera').addEventListener('pointerenter', warm); $('camera').addEventListener('focus', warm);
+  $('camera').addEventListener('click', async () => {
+    warm(); const p = shown = next, img = $('shot'); next = null;
+    replay($('flash'), 'go'); $('camSay').hidden = true; $('print').classList.remove('out');
+    img.src = small(p); try { await img.decode(); } catch (e) { if (p !== shown) return; img.src = p.src; try { await img.decode(); } catch (e) {} }   // no small copy: use the full photo
+    if (p !== shown) return;                      // pressed again while this one was loading
+    $('cap').textContent = p.cap; $('live').textContent = 'Photo: ' + p.cap; replay($('print'), 'out'); warm();
+  });
+
+  // ---------- bike: the scenery moves, and the wheels turn by the distance covered ----------
+  const R = 42, FOOT = R / .35 * .3048;   // a real wheel this size is about 0.35 m from hub to road
+  let x = 0, v = 0, far = 0, held = null, frame = 0, then = 0;
+  const spokes = Array.from({ length: 18 }, (_, i) => { const a = i * Math.PI / 9; return `M0 0 L${((R - 6) * Math.cos(a)).toFixed(1)} ${((R - 6) * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  const wheel = `<path d="${spokes}" stroke="#e4e6e6" stroke-opacity=".75" stroke-width=".9"/><circle r="${R - 3.2}" stroke="#15181b" stroke-width="6.4"/><circle r="${R - 6.8}" stroke="#8b9194" stroke-width="1"/><circle r="3" fill="#15181b"/><circle cy="-27" r="2.6" fill="#FF8A1F"/>`;
+  $('wheelA').innerHTML = $('wheelB').innerHTML = wheel;
+  const tree = (a, h) => `<path d="M${a} 221 V${221 - h * .5}" stroke="#6b4226" stroke-width="6"/><circle cx="${a}" cy="${221 - h * .75}" r="${h * .34}" fill="#2c5f49"/>`;
+  const lamp = a => `<path d="M${a} 221 V128 H${a + 14}" stroke="#26383b" stroke-width="4"/><circle cx="${a + 14}" cy="133" r="5" fill="#ffe3a1"/>`;
+  $('near').innerHTML = [0, 360, 720].map(o => tree(o + 40, 78) + lamp(o + 150) + tree(o + 262, 98) + tree(o + 300, 62)).join('');
+  const loop = (n, size) => -(((n % size) + size) % size);
+  // The pedals go around but stay flat, like real ones
+  const arm = (id, a) => { const px = 140.3 + 20 * Math.cos(a), py = 187 + 20 * Math.sin(a); $(id).innerHTML = `<path d="M140.3 187 L${px} ${py}" stroke-width="4"/><path d="M${px - 5} ${py} H${px + 5}" stroke-width="4.5"/>`; };
+  const ridden = () => { const ft = far / FOOT; return ft < 5280 ? `${Math.round(ft).toLocaleString('en-US')} ft ridden` : `${(ft / 5280).toFixed(2)} mi ridden`; };
+  const drawBike = () => {
+    const deg = x / R * 180 / Math.PI;
+    $('hills').setAttribute('transform', `translate(${loop(x * .25, 300)} 0)`); $('near').setAttribute('transform', `translate(${loop(x, 360)} 0)`); $('dashes').setAttribute('transform', `translate(${loop(x, 75)} 0)`);
+    $('wheelA').setAttribute('transform', `translate(86 179) rotate(${deg})`); $('wheelB').setAttribute('transform', `translate(214 179) rotate(${deg})`); arm('armFront', x / R * .5); arm('armBack', x / R * .5 + Math.PI);
+    if (far) $('ride').textContent = ridden();
+  };
+  const move = d => { x += d; far += Math.abs(d); drawBike(); };
+  const roll = t => {
+    const dt = Math.min(.05, (t - then) / 1000); then = t; frame = 0;
+    if (held) return;
+    move(v * dt); v *= Math.exp(-1.1 * dt); if (Math.abs(v) > 6) frame = requestAnimationFrame(roll); else v = 0;
+  };
+  const push = d => { if (still.matches) { move(d * 40); return; } v = Math.max(-620, Math.min(620, v + d * 170)); if (!frame) { then = performance.now(); frame = requestAnimationFrame(roll); } };
+  const bike = $('bike'); let dragged = false;
+  bike.addEventListener('pointerdown', e => { if (e.button) return; held = { x: e.clientX, t: e.timeStamp }; dragged = false; });
+  bike.addEventListener('pointermove', e => {
+    if (!held) return;
+    const k = 300 / bike.clientWidth, d = (e.clientX - held.x) * k;
+    if (!dragged && Math.abs(d) < 5) return;
+    if (!dragged) { dragged = true; bike.setPointerCapture(e.pointerId); bike.classList.add('held'); }
+    const dt = Math.max(8, e.timeStamp - held.t) / 1000; v = Math.max(-620, Math.min(620, .6 * v + .4 * d / dt)); held = { x: e.clientX, t: e.timeStamp }; move(d);
+  });
+  const letGo = e => {
+    if (!held) return;
+    if (dragged && e.timeStamp - held.t > 90) v = 0;         // held still before letting go
+    held = null; bike.classList.remove('held');
+    if (still.matches) v = 0; else if (v && !frame) { then = performance.now(); frame = requestAnimationFrame(roll); }
+  };
+  addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo);
+  bike.addEventListener('click', () => { if (dragged) dragged = false; else push(1); });
+  bike.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); push(d); } });
+  drawBike();
+
+  // ---------- TV ----------
+  const NAMES = ['One Piece', 'Monster', 'Ponyo'], scenes = [...document.querySelectorAll('.toys .scene')], names = [...$('top3').querySelectorAll('strong')];
+  let ch = 0, turns = 0, snowing = 0;
+  const snow = $('snow').getContext('2d'), grain = snow.createImageData(66, 54);
+  const tune = () => { scenes.forEach((s, i) => s.classList.toggle('on', i === ch)); names.forEach((s, i) => s.classList.toggle('on', i === ch)); $('channel').textContent = `CH ${ch + 1} · ${NAMES[ch]}`; };
+  const fuzz = end => {
+    if (performance.now() > end) { $('snow').style.opacity = 0; snowing = 0; return; }
+    for (let i = 0; i < grain.data.length; i += 4) { grain.data[i] = grain.data[i + 1] = grain.data[i + 2] = Math.random() * 220; grain.data[i + 3] = 255; }
+    snow.putImageData(grain, 0, 0); snowing = setTimeout(fuzz, 45, end);
+  };
+  $('tv').addEventListener('click', () => {
+    ch = (ch + 1) % 3; turns++;
+    $('dial').style.transform = `rotate(${turns * 120}deg)`; tune(); $('live').textContent = $('channel').textContent;
+    if (still.matches) return;
+    clearTimeout(snowing); $('snow').style.opacity = 1; fuzz(performance.now() + 380);
+  });
+  })();
+  </script>
   <!-- Visit counts: GoatCounter (no cookies). Stats are private; sign in at bosunl.goatcounter.com -->
   <script data-goatcounter="https://bosunl.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
