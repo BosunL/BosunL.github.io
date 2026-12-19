@@ -15,13 +15,11 @@
     tick(); setInterval(tick, 30000);
   }
 
-  // Animated name intro (home page only, once per visit)
+  // Animated name intro (on whichever page a visit starts, once per visit)
   const splash = document.querySelector('.splash');
   if (splash) {
-    let seen = false;
-    try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (seen || reduce) {
+    if (reduce || !document.documentElement.classList.contains('intro')) {
       splash.remove();
     } else {
       let i = 0;
