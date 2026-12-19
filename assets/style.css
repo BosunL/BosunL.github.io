@@ -119,7 +119,7 @@ a.status:hover { color: var(--text); }
 .section-head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 16px; }
 footer.site { padding: 48px 0 40px; text-align: center; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
 
-/* ---------- Intro splash (home page) ---------- */
+/* ---------- Intro splash (first page of a visit) ---------- */
 .splash {
   position: fixed; inset: 0; z-index: 100; background: var(--bg);
   display: grid; place-items: center;
@@ -129,6 +129,7 @@ footer.site { padding: 48px 0 40px; text-align: center; font-family: var(--mono)
   background-size: 160px 160px;
   transition: transform .8s cubic-bezier(.7, 0, .2, 1), opacity .8s;
 }
+html:not(.intro) .splash { display: none; }   /* each page's head script adds .intro only on the first page of a visit */
 .splash.done { transform: translateY(-100%); }
 .splash .word { display: block; font-weight: 900; font-size: clamp(2.6rem, 9vw, 6.5rem); line-height: .95; letter-spacing: -0.03em; color: transparent; }
 .splash .ch { display: inline-block; opacity: 0; transform: translateY(40%); animation: rise .8s cubic-bezier(.2, .8, .2, 1) forwards paused; }
