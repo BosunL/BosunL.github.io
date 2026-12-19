@@ -24,7 +24,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');if(history.length===1&&document.referrer.indexOf(location.origin+'/')===0)sessionStorage.setItem('introSeen','1');if(sessionStorage.getItem('introSeen')!=='1')d.classList.add('intro');}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/style.css">
-  <style>.eq { font-family: var(--mono); font-size: 1.05rem; color: var(--accent-text); margin: 4px 0; }</style>
+  <style>.eq { font-family: var(--mono); font-size: 1.05rem; color: var(--accent-text); margin: 4px 0; }
+    /* Bead tracker. The microscope view stays dark in both themes */
+    .beadbox { container-type: inline-size; max-width: 1000px; margin: 18px 0; }
+    .beads { padding: 18px; display: grid; gap: 20px; }
+    .beads > * { min-width: 0; }
+    @container (min-width: 860px) { .beads { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+    @container (max-width: 420px) { .beads { padding: 14px; } .beads .btn { padding: 10px 13px; font-size: .78rem; } }
+    .beads canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; border: 1px solid var(--line); background: #020605; }
+    .beads .info { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: 8px 0 14px; }
+    .beads .btn { background-color: transparent; color: var(--text); cursor: pointer; }
+    /* Keep the four buttons on one line wherever they fit */
+    @container (min-width: 505px) { .beads .btns { flex-wrap: nowrap; gap: 6px; } .beads .btn { padding: 10px 9px; font-size: .74rem; white-space: nowrap; } }
+    @container (min-width: 940px) { .beads .btn { padding: 11px 14px; font-size: .78rem; } }
+    .beads .btn.primary { background-color: var(--accent); color: var(--accent-ink); }
+    .beads .btn[aria-pressed="true"] { border-color: var(--teal-text); color: var(--teal-text); }
+    .beads .btn:disabled { opacity: .45; cursor: default; transform: none; }
+    .beads sup { line-height: 0; }
+    .beads .num { font-size: 2.3rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .beads .num sup { font-size: .5em; }
+    .beads .err { min-height: 4.8em; font-size: .95rem; margin: 0; }
+    .beads .err b { color: var(--accent-text); }
+    .beads svg { width: 100%; overflow: visible; margin: 6px 0 12px; }
+    .beads svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
+    .beads svg .t { fill: var(--teal-text); }
+    .beads svg .band { fill: var(--teal); opacity: .15; }
+    .beads svg .true { stroke: var(--teal-text); stroke-dasharray: 4 4; }
+    .beads svg .axis { stroke: var(--line-strong); }
+    .beads svg .est { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }
+    .beads .math { font-family: var(--mono); font-size: .74rem; line-height: 1.75; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; }
+    .beads .math b { color: var(--text); font-weight: 500; }
+    .beads .knob { margin-top: 16px; }
+    .beads .knob label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font-weight: 700; font-size: .95rem; }
+    .beads .knob output { font-family: var(--mono); color: var(--accent-text); }
+    .beads .knob small { display: block; color: var(--muted); font-size: .82rem; line-height: 1.45; min-height: 2.9em; }
+    .beads input { width: 100%; height: 32px; accent-color: var(--accent); cursor: grab; }
+  </style>
 </head>
 <body>
   <div class="splash" aria-hidden="true">
@@ -71,8 +106,8 @@
           <h1>Atomic Nature of Matter</h1>
           <p class="lede">Re-running a Nobel Prize experiment in Java: finding beads in microscope video, tracking how they jiggle, and turning that motion into an estimate of Avogadro's number.</p>
           <div class="btns">
-            <a class="btn primary" href="#find">how it works ↓</a>
-            <a class="btn" href="#physics">the physics ↓</a>
+            <a class="btn primary" href="#try">try it yourself ↓</a>
+            <a class="btn" href="#find">how it works ↓</a>
             <span class="btn off">private code</span>
           </div>
         </div>
@@ -81,9 +116,9 @@
 
       <div class="facts">
         <div><div class="label">Role</div><div class="v">Built the full analysis pipeline</div></div>
-        <div><div class="label">Timeline</div><div class="v">Spring 2025 · COS 126</div></div>
+        <div><div class="label">Timeline</div><div class="v">Spring 2025</div></div>
         <div><div class="label">Team</div><div class="v">Solo</div></div>
-        <div><div class="label">Status</div><div class="v">● Complete</div></div>
+        <div><div class="label">Status</div><div class="v">Complete</div></div>
         <div><div class="label">Stack</div><div class="pills"><span class="pill">Java</span><span class="pill">Depth-first search</span><span class="pill">Image processing</span><span class="pill">Statistics</span></div></div>
       </div>
 
@@ -158,6 +193,43 @@
           <p class="eq">N<sub>A</sub> = R / k</p>
           <p>Divide the universal gas constant R (8.31446 J/mol·K) by k to get Avogadro's number.</p>
         </div>
+        <h3 id="try" style="margin-top: 34px; scroll-margin-top: 90px">Try it yourself</h3>
+        <p>Watch the beads jiggle, and see the estimate of Avogadro's number settle as more moves are measured. Then change the brightness cutoff or the water temperature.</p>
+        <div class="callout">
+          <div class="label">The beads are simulated</div>
+          <p>They move the way real beads this size would, so the estimate should land near the true value. Everything after that follows the steps above: find the beads, track them, and do the math.</p>
+        </div>
+        <div class="beadbox">
+          <div class="panel beads" data-beads>
+            <div>
+              <canvas id="bead-view" width="640" height="480" role="img" aria-label="Simulated microscope view of glowing beads, with rings around the beads the program found and trails showing where they moved"></canvas>
+              <div class="info"><span id="bead-count"></span><span id="bead-frames"></span></div>
+              <div class="btns">
+                <button id="bead-play" class="btn primary" type="button">play</button>
+                <button id="bead-finish" class="btn" type="button">skip to the end</button>
+                <button id="bead-again" class="btn" type="button">new run</button>
+                <button id="bead-mask" class="btn" type="button" aria-pressed="false">what the program sees</button>
+              </div>
+            </div>
+            <div>
+              <div class="label accent">Avogadro's number, estimated</div>
+              <div class="num" id="bead-na"></div>
+              <p class="err" id="bead-off"></p>
+              <svg id="bead-chart" height="150" role="img" aria-label="The estimate after each frame, compared with the true value"></svg>
+              <div class="math" id="bead-math"></div>
+              <div class="knob">
+                <label for="bead-tau">Brightness cutoff <output id="bead-tauOut"></output></label>
+                <input id="bead-tau" type="range" min="50" max="250" step="5" value="180">
+                <small id="bead-tauNote"></small>
+              </div>
+              <div class="knob">
+                <label for="bead-temp">Water temperature <output id="bead-tempOut"></output></label>
+                <input id="bead-temp" type="range" min="278" max="333" step="1" value="297">
+                <small>Warmer water moves the beads more, but the answer should stay about the same.</small>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="chapter" id="outcome">
@@ -179,6 +251,135 @@
 
   <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
   <script src="../assets/site.js"></script>
+  <!-- Bead tracker: simulated beads, then the same steps as the project -->
+  <script>
+  (() => {
+  const $ = id => document.getElementById('bead-' + id);
+  // Values from the project: image size, pixel size, bead radius, time between frames, and the two limits
+  const W = 640, H = 480, N = W * H, METERS = 0.175e-6, RHO = 0.5e-6, DT = 0.5, MIN = 25, DELTA = 25, FRAMES = 200, R = 8.31446, TRUE_NA = 6.02214e23;
+  const TRUE_K = R / TRUE_NA, BEADS = 14, EDGE = 40, FRAME_MS = 150;
+  // Water gets thinner as it warms. This standard formula gives 9.14e-4 at 297 K, matching the project's value
+  const viscosity = T => 2.414e-5 * 10 ** (247.8 / (T - 140));
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+
+  // ---------- simulated microscope ----------
+  const noise = Uint8Array.from({ length: N + 9973 }, () => 8 + Math.random() * 16);
+  const buf = new Uint8Array(N), seen = new Uint8Array(N), stack = new Int32Array(N);
+  let T = 297, tau = 180, beads, blobs, frame, sum, n, history;
+  const moveBeads = () => {
+    const D = TRUE_K * T / (6 * Math.PI * viscosity(T) * RHO), step = Math.sqrt(2 * D * DT) / METERS;   // pixels per frame, each direction
+    beads.forEach(b => {
+      b.x += gauss() * step; b.y += gauss() * step;
+      if (b.x < -EDGE) b.x += W + 2 * EDGE; else if (b.x > W + EDGE) b.x -= W + 2 * EDGE;               // leaves one side, enters the other
+      if (b.y < -EDGE) b.y += H + 2 * EDGE; else if (b.y > H + EDGE) b.y -= H + 2 * EDGE;
+      b.f += gauss() * .06; if (Math.abs(b.f) > 1) b.f = Math.sign(b.f) * 2 - b.f;                       // drifts in and out of focus
+    });
+  };
+  const takePhoto = () => {
+    const o = Math.floor(Math.random() * 9973); buf.set(noise.subarray(o, o + N));
+    beads.forEach(b => {
+      const peak = 235 - 125 * b.f * b.f, s = 2 * (4.8 + 1.6 * Math.abs(b.f)) ** 2, halo = 12 + 38 * Math.abs(b.f);
+      for (let y = Math.max(0, Math.ceil(b.y - 36)); y <= Math.min(H - 1, b.y + 36); y++) for (let x = Math.max(0, Math.ceil(b.x - 36)); x <= Math.min(W - 1, b.x + 36); x++) {
+        const d = (x - b.x) ** 2 + (y - b.y) ** 2; if (d > 1296) continue;
+        const i = y * W + x, v = buf[i] + peak * Math.exp(-d / s) + halo * Math.exp(-d / 288); buf[i] = v > 255 ? 255 : v;
+      }
+    });
+  };
+
+  // ---------- the project's steps ----------
+  // 1. Find: group touching bright pixels with depth-first search, and keep blobs of 25 pixels or more
+  const findBeads = () => {
+    seen.fill(0); const out = [];
+    for (let start = 0; start < N; start++) {
+      if (seen[start] || buf[start] < tau) continue;
+      let top = 0, count = 0, sx = 0, sy = 0; stack[top++] = start; seen[start] = 1;
+      while (top) {
+        const i = stack[--top], x = i % W, y = (i - x) / W; count++; sx += x; sy += y;
+        if (x > 0 && !seen[i - 1] && buf[i - 1] >= tau) { seen[i - 1] = 1; stack[top++] = i - 1; }
+        if (x < W - 1 && !seen[i + 1] && buf[i + 1] >= tau) { seen[i + 1] = 1; stack[top++] = i + 1; }
+        if (y > 0 && !seen[i - W] && buf[i - W] >= tau) { seen[i - W] = 1; stack[top++] = i - W; }
+        if (y < H - 1 && !seen[i + W] && buf[i + W] >= tau) { seen[i + W] = 1; stack[top++] = i + W; }
+      }
+      if (count >= MIN) out.push({ x: sx / count, y: sy / count, size: count, trail: [] });
+    }
+    return out;
+  };
+  // 2. Track: match each bead to the closest one in the last frame, and skip moves over 25 pixels
+  const track = (now, before) => now.forEach(b => {
+    let best = null, d = Infinity;
+    before.forEach(a => { const e = Math.hypot(a.x - b.x, a.y - b.y); if (e < d) { d = e; best = a; } });
+    if (d <= DELTA) { sum += d * d; n++; b.trail = [...best.trail.slice(-45), [best.x, best.y]]; }
+  });
+  // 3. Estimate: spread of the moves -> diffusion -> Boltzmann's constant -> Avogadro's number
+  const estimate = () => {
+    if (!n) return null;
+    const D = sum * METERS ** 2 / (2 * n) / (2 * DT), k = 6 * Math.PI * viscosity(T) * RHO * D / T;
+    return { D, k, na: R / k };
+  };
+  const step = () => { moveBeads(); takePhoto(); const now = findBeads(); track(now, blobs); blobs = now; frame++; const e = estimate(); history.push(e ? e.na : null); };
+  const restart = fresh => {
+    if (fresh || !beads) beads = Array.from({ length: BEADS }, () => ({ x: Math.random() * W, y: Math.random() * H, f: Math.random() * 1.4 - .7 }));
+    sum = n = 0; history = [null]; frame = 1; takePhoto(); blobs = findBeads();
+  };
+
+  // ---------- drawing ----------
+  const ctx = $('view').getContext('2d'), img = ctx.createImageData(W, H), px = img.data; let mask = false;
+  const sci = (v, p) => { const e = Math.floor(Math.log10(v)); return `${(v / 10 ** e).toFixed(p)} × 10<sup>${String(e).replace('-', '−')}</sup>`; };
+  const draw = () => {
+    for (let i = 0, j = 0; i < N; i++, j += 4) {
+      const v = buf[i];
+      if (mask) { const on = v >= tau; px[j] = on ? 243 : 6; px[j + 1] = on ? 235 : 12; px[j + 2] = on ? 221 : 12; }
+      else { const w = v > 170 ? (v - 170) * 1.6 : 0; px[j] = v * .22 + w; px[j + 1] = v * .8 + w * .4; px[j + 2] = v * .72 + w * .4; }
+      px[j + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const u = Math.max(1, W / ($('view').clientWidth || W)); ctx.lineJoin = 'round';
+    blobs.forEach(b => {
+      if (b.trail.length) { ctx.strokeStyle = 'rgba(255, 196, 77, .85)'; ctx.lineWidth = 1.5 * u; ctx.beginPath(); [...b.trail, [b.x, b.y]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); }
+      ctx.strokeStyle = '#FF8A1F'; ctx.lineWidth = 2 * u; ctx.beginPath(); ctx.arc(b.x, b.y, Math.sqrt(b.size / Math.PI) + 8, 0, 7); ctx.stroke();
+    });
+  };
+  const chart = () => {
+    const w = $('chart').clientWidth || 300, L = 26, X = f => L + (w - L) * (f - 1) / (FRAMES - 1), lo = 3, hi = 10, Y = v => 122 - (Math.min(hi, Math.max(lo, v / 1e23)) - lo) / (hi - lo) * 114;
+    const pts = history.map((v, i) => v ? `${X(i + 1).toFixed(1)} ${Y(v).toFixed(1)}` : '').filter(Boolean);
+    $('chart').innerHTML = `<rect x="${L}" y="${Y(TRUE_NA * 1.1)}" width="${w - L}" height="${Y(TRUE_NA * .9) - Y(TRUE_NA * 1.1)}" class="band"/><path d="M${L} ${Y(TRUE_NA)} H${w}" class="true"/>`
+      + [4, 6, 8, 10].map(v => `<text x="0" y="${Y(v * 1e23) + 4}">${v}</text>`).join('') + `<path d="M${L} 122 H${w}" class="axis"/><text x="${L}" y="140">frame 1</text><text x="${w}" y="140" text-anchor="end">${FRAMES}</text><text x="${w}" y="${Y(TRUE_NA * 1.1) - 5}" text-anchor="end" class="t">true value ± 10%</text>`
+      + (pts.length ? `<path d="M${pts.join(' L')}" class="est"/>` : '');
+  };
+  const words = () => {
+    const e = estimate(), done = frame >= FRAMES, err = e ? Math.abs(e.na / TRUE_NA - 1) * 100 : 0;
+    $('na').innerHTML = e ? (e.na >= 1e23 && e.na < 1e24 ? `${(e.na / 1e23).toFixed(2)} × 10<sup>23</sup>` : sci(e.na, 2)) : '—';
+    $('off').innerHTML = !e ? (done ? 'No moves were measured, so there is no estimate. Try a different cutoff.' : 'Waiting for the first moves…')
+      : `<b>${err.toFixed(1)}% off</b> the true 6.022 × 10<sup>23</sup>, from ${n.toLocaleString('en-US')} moves.` + (done ? (err <= 10 ? ' Within 10%, the project\'s goal.' : ' Outside the project\'s 10% goal.') : '');
+    $('math').innerHTML = e ? `spread σ² = <b>${sci(sum * METERS ** 2 / (2 * n), 2)} m²</b><br>diffusion D = <b>${sci(e.D, 2)} m²/s</b><br>Boltzmann k = <b>${sci(e.k, 2)} J/K</b><br>Avogadro = R ÷ k` : 'spread σ²<br>diffusion D<br>Boltzmann k<br>Avogadro = R ÷ k';
+    $('count').textContent = `${blobs.length} bead${blobs.length === 1 ? '' : 's'} found`; $('frames').textContent = `frame ${frame} of ${FRAMES}`;
+    $('tauOut').textContent = tau; $('tempOut').textContent = `${T} K · ${Math.round(T - 273.15)} °C`;
+    $('tauNote').textContent = tau === 180 ? 'Pixels at least this bright count as bead. My project used 180.' : tau < 100 ? 'Low: halos count too, so nearby beads can merge into one blob.' : tau > 215 ? 'High: only the sharpest beads are bright enough, so many vanish.' : 'Pixels at least this bright count as bead. My project used 180.';
+    $('play').textContent = done ? 'run again' : playing ? 'pause' : 'play'; $('finish').disabled = done;
+  };
+  const show = () => { draw(); chart(); words(); };
+
+  // ---------- running ----------
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, rushing = false, last = 0, ticking = 0;
+  const loop = t => {
+    if (frame < FRAMES && rushing) { const end = performance.now() + 24; while (frame < FRAMES && performance.now() < end) step(); show(); }
+    else if (frame < FRAMES && playing && t - last >= FRAME_MS) { last = t; step(); show(); }
+    if (frame >= FRAMES && rushing) { rushing = false; words(); }
+    ticking = requestAnimationFrame(loop);
+  };
+  const begin = fresh => { rushing = false; restart(fresh); show(); };
+  $('play').addEventListener('click', () => { if (frame >= FRAMES) { playing = true; begin(true); } else { playing = !playing; words(); } });
+  $('finish').addEventListener('click', () => { rushing = true; });
+  $('again').addEventListener('click', () => begin(true));
+  $('mask').addEventListener('click', () => { mask = !mask; $('mask').setAttribute('aria-pressed', mask); draw(); });
+  $('tau').addEventListener('input', e => { tau = +e.target.value; begin(false); });     // a new setting starts a new measurement
+  $('temp').addEventListener('input', e => { T = +e.target.value; begin(false); });
+  new ResizeObserver(() => { chart(); draw(); }).observe($('view'));
+  begin(true);
+  // Only runs while it's on screen
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(ticking); ticking = e.isIntersecting ? requestAnimationFrame(loop) : 0; }).observe($('view'));
+  })();
+  </script>
   <!-- Visit counts: GoatCounter (no cookies). Stats are private; sign in at bosunl.goatcounter.com -->
   <script data-goatcounter="https://bosunl.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
