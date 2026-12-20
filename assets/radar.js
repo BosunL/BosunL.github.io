@@ -1,11 +1,9 @@
-// The radar game on the SAURS page. It runs in two places: the "Try it yourself" section and the 3D model (saurs-3d.js).
+// The radar game on the SAURS page. It opens from the 3D model (saurs-3d.js).
 export const FONT = {                                       // 5 rows per letter, each row's 5 pixels stored as bits
   0: [31, 17, 17, 17, 31], 1: [4, 4, 4, 4, 4], 2: [31, 1, 31, 16, 31], 3: [31, 1, 31, 1, 31], 4: [17, 17, 31, 1, 1], 5: [31, 16, 31, 1, 31], 6: [31, 16, 31, 17, 31], 7: [31, 1, 1, 1, 1], 8: [31, 17, 31, 17, 31], 9: [31, 17, 31, 1, 31], c: [0, 31, 16, 16, 31], m: [0, 31, 21, 21, 21], D: [30, 17, 17, 17, 30], E: [31, 16, 30, 16, 31], G: [31, 16, 19, 17, 31], ':': [0, 4, 0, 4, 0], '+': [4, 4, 31, 4, 4], ' ': [0, 0, 0, 0, 0] };
 
 // Playable radar: one reading every 2 degrees, same angles, distance formula, and dot rules as SAURS.ino
-let parts = '';
 export function radar(box) {
-  if (box.firstElementChild) parts = box.innerHTML; else box.innerHTML = parts;   // the page holds the markup once; the copy in the 3D model borrows it
   const screen = box.querySelector('.screen'), canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d');
   const lcd = box.querySelector('.lcd'), math = box.querySelector('.math'), btn = a => box.querySelector(`[data-act="${a}"]`);
   const W = 224, H = 118, BASE = 110, MAX = 100, SIZE = 7, STEP_MS = 45;   // the screen in cm; the sensor sits at (0, 0), bottom center

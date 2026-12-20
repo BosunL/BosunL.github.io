@@ -161,7 +161,19 @@
             <div class="game" id="s3-game" role="region" aria-label="Radar game" hidden>
               <div class="inner">
                 <div class="head"><h4>Try the radar</h4><button class="btn" id="s3-back" type="button" aria-label="Back to the model">← back</button></div>
-                <div class="radar" data-radar></div>
+                <div class="radar" data-radar>
+                  <div class="screen"><canvas role="img" aria-label="Simulated radar screen with range rings at 25, 50, 75, and 100 cm"></canvas></div>
+                  <div class="under">
+                    <div class="lcd" role="img" aria-label="Simulated LCD with the current angle and distance"></div>
+                    <p class="math"></p>
+                  </div>
+                  <div class="ctl">
+                    <button class="btn" type="button" data-act="play">pause</button>
+                    <button class="btn" type="button" data-act="add">add object</button>
+                    <button class="btn" type="button" data-act="remove">remove object</button>
+                    <button class="btn" type="button" data-act="reset">reset</button>
+                  </div>
+                </div>
                 <p class="help">Drag the circles around, then watch the next sweep find them. Try hiding one behind another: the sensor only sees the closest object. With a keyboard, tab to a circle and use the arrow keys.</p>
               </div>
             </div>
@@ -177,6 +189,10 @@
             <div class="card" id="s3-card" aria-live="polite"></div>
             <ol class="list" id="s3-list"></ol>
           </aside>
+        </div>
+        <div class="callout">
+          <div class="label">Based on our actual code</div>
+          <p>The radar on this model and in its game follows <a href="https://github.com/BosunL/SAURS/blob/main/SAURS/SAURS.ino" target="_blank" rel="noopener" style="color: var(--accent-text)">SAURS.ino ↗</a>, the program that runs on our Arduino. It uses the same 2° steps, distance formula, range rings, and rules for red and yellow dots.</p>
         </div>
       </section>
 
@@ -197,26 +213,6 @@
             <p>For testing, we set objects at different distances around the radar. As it sweeps past each one, the plotted and printed distances rise and fall to match.</p>
           </div>
         </div>
-        <h3 id="try" style="margin-top: 34px">Try it yourself</h3>
-        <p>Drag the circles around, then watch the next sweep find them. Try hiding one behind another: the sensor only sees the closest object.</p>
-        <div class="callout">
-          <div class="label">Based on our actual code</div>
-          <p>This radar follows <a href="https://github.com/BosunL/SAURS/blob/main/SAURS/SAURS.ino" target="_blank" rel="noopener" style="color: var(--accent-text)">SAURS.ino ↗</a>, the program that runs on our Arduino. It uses the same 2° steps, distance formula, range rings, and rules for red and yellow dots. Our program builds on a mini radar kit's code, and we added the LCD readout. Only the objects, their echoes, and the sweep speed are simulated here.</p>
-        </div>
-        <div class="radar" data-radar>
-          <div class="screen"><canvas role="img" aria-label="Simulated radar screen with range rings at 25, 50, 75, and 100 cm"></canvas></div>
-          <div class="under">
-            <div class="lcd" role="img" aria-label="Simulated LCD with the current angle and distance"></div>
-            <p class="math"></p>
-          </div>
-          <div class="ctl">
-            <button class="btn" type="button" data-act="play">pause</button>
-            <button class="btn" type="button" data-act="add">add object</button>
-            <button class="btn" type="button" data-act="remove">remove object</button>
-            <button class="btn" type="button" data-act="reset">reset</button>
-          </div>
-        </div>
-        <p class="credit">Red dots mark an object within 100 cm. Yellow dots mean nothing is in range. The screen clears after every sweep. With a keyboard, tab to a circle and use the arrow keys.</p>
       </section>
 
       <section class="chapter" id="challenges">
@@ -247,8 +243,6 @@
   <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
   <script src="../assets/site.js"></script>
   <script type="module">
-    import { radar } from '../assets/radar.js';
-    document.querySelectorAll('#demo [data-radar]').forEach(radar);
     // The 3D model is a bigger download, so fetch it only when it is about to come into view
     new IntersectionObserver((es, io) => {
       if (!es.some(e => e.isIntersecting)) return; io.disconnect();
