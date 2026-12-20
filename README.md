@@ -40,6 +40,8 @@ My personal portfolio. I'm an Electrical and Computer Engineering student at Pri
 index.html, projects.html, resume.html, personal.html, contact.html
 projects/        one page per case study
 assets/          style.css, site.js, icons, and images
+                 saurs.css, radar.js, and saurs-3d.js run the radar game and 3D model on the SAURS page
+                 three/ is the three.js library (version 0.170.0, MIT license), used by the 3D model
 media/           papers, posters, and Verilog PDFs
 photos/          the photography gallery (p01.jpg to p50.jpg), with small copies in photos/small for the camera
 resume.pdf       the resume shown on the site

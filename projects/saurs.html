@@ -21,9 +21,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
   <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');if(history.length===1&&document.referrer.indexOf(location.origin+'/')===0)sessionStorage.setItem('introSeen','1');if(sessionStorage.getItem('introSeen')!=='1')d.classList.add('intro');}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/saurs.css">
+  <script type="importmap">{"imports":{"three":"../assets/three/three.module.min.js"}}</script>
   <style>
     .demo { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: center; max-width: 860px; margin: 18px 0; }
     .parts { display: grid; gap: 10px; }
@@ -33,23 +35,6 @@
     .formula { font-family: var(--mono); font-size: 1.3rem; color: var(--accent-text); margin: 6px 0; }
     @media (max-width: 760px) { .demo { grid-template-columns: 1fr; } .yt.vertical { max-width: 340px; } }
     /* Playable radar. The screen stays dark in both themes, like the real one */
-    .radar { max-width: 820px; padding: 16px; margin: 18px 0; }
-    .radar .screen { position: relative; aspect-ratio: 224 / 118; border-radius: 12px; overflow: hidden; background: #050805; border: 1px solid var(--line); container-type: inline-size; }
-    .radar canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .radar .obj { position: absolute; width: max(44px, 6.25cqw); height: max(44px, 6.25cqw); transform: translate(-50%, -50%); padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: grab; touch-action: none; border-radius: 50%; }
-    .radar .obj::before { content: ""; width: 6.25cqw; height: 6.25cqw; border-radius: 50%; background: rgba(243, 235, 221, .16); border: 2px solid #F3EBDD; transition: background .2s; }
-    .radar .obj:hover::before, .radar .obj.held::before { background: rgba(255, 138, 31, .45); }
-    .radar .obj.held { cursor: grabbing; z-index: 2; }
-    .radar .obj:focus-visible { outline: none; }
-    .radar .obj:focus-visible::before { outline: 2px solid #FF8A1F; outline-offset: 3px; }   /* drawn around the circle itself */
-    .radar .under { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-top: 14px; }
-    .radar .lcd { background: #1c3fc4; color: #eaf1ff; border: 5px solid #11151f; border-radius: 8px; padding: 8px 12px; font: 500 .95rem/1.5 var(--mono); white-space: pre; width: calc(16ch + 34px); }
-    .radar .math { font-family: var(--mono); font-size: .8rem; line-height: 1.6; color: var(--muted); margin: 0; min-height: 3.2em; }
-    .radar .math b { color: var(--accent-text); font-weight: 500; }
-    .radar .ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .radar .ctl .btn { background-color: transparent; color: var(--text); cursor: pointer; }
-    .radar .ctl button:disabled { opacity: .45; cursor: default; transform: none; }
-    @media (max-width: 600px) { .radar { padding: 12px; } .radar .under { grid-template-columns: 1fr; } .radar .ctl .btn { padding: 10px 14px; font-size: .78rem; } }
   </style>
 </head>
 <body>
@@ -97,7 +82,7 @@
           <h1>SAURS: Ultrasonic Radar</h1>
           <p class="lede">A servo-actuated ultrasonic radar system that sweeps 180°, finds the closest object at each angle, and maps it live on two screens.</p>
           <div class="btns">
-            <a class="btn primary" href="#try">try the radar ↓</a>
+            <a class="btn primary" href="#model">try the radar ↓</a>
             <a class="btn" href="#demo">watch the demo ↓</a>
             <a class="btn" href="https://github.com/BosunL/SAURS" target="_blank" rel="noopener">show code ↗</a>
           </div>
@@ -164,6 +149,35 @@
           <div class="panel"><strong>Servo: the actuator</strong><span>A PWM signal commands it to a specific angle from 0° to 180°.</span></div>
           <div class="panel"><strong>TFT + LCD: the outputs</strong><span>The TFT draws the radar map over SPI; the LCD shows the angle and distance as text over I2C.</span></div>
         </div>
+        <h3 style="margin-top: 34px">Take it apart</h3>
+        <p>A 3D model of SAURS, its 13 parts, and the wires that connect them. Pick a part to see what it does, or a wire to see what it carries. Sizes and wire colors are close, not exact.</p>
+        <div class="s3" id="model">
+          <div class="stage" role="group" aria-label="3D model of SAURS">
+            <div class="fail" id="s3-fail">Loading the 3D model…</div>
+            <canvas id="s3-view" role="img" aria-label="SAURS in 3D. Drag to turn it. Use the parts list to look at each part."></canvas>
+            <div class="tags" id="s3-tags" aria-hidden="true"></div>
+            <div class="end" id="s3-endA" aria-hidden="true" hidden></div><div class="end" id="s3-endB" aria-hidden="true" hidden></div>
+            <p class="hint">Drag to turn it. Click a part to look closer.<br>Double-click the radar screen to play.</p>
+            <div class="game" id="s3-game" role="region" aria-label="Radar game" hidden>
+              <div class="inner">
+                <div class="head"><h4>Try the radar</h4><button class="btn" id="s3-back" type="button" aria-label="Back to the model">← back</button></div>
+                <div class="radar" data-radar></div>
+                <p class="help">Drag the circles around, then watch the next sweep find them. Try hiding one behind another: the sensor only sees the closest object. With a keyboard, tab to a circle and use the arrow keys.</p>
+              </div>
+            </div>
+            <div class="bar">
+              <button class="btn main" id="s3-go" type="button">take it apart</button>
+              <button class="btn" id="s3-start" type="button">play the radar</button>
+              <button class="btn" id="s3-wires" type="button" aria-pressed="false">hide wires</button>
+              <button class="btn" id="s3-play" type="button">pause sweep</button>
+              <button class="btn" id="s3-home" type="button">reset view</button>
+            </div>
+          </div>
+          <aside aria-label="Parts of SAURS">
+            <div class="card" id="s3-card" aria-live="polite"></div>
+            <ol class="list" id="s3-list"></ol>
+          </aside>
+        </div>
       </section>
 
       <section class="chapter" id="demo">
@@ -189,7 +203,7 @@
           <div class="label">Based on our actual code</div>
           <p>This radar follows <a href="https://github.com/BosunL/SAURS/blob/main/SAURS/SAURS.ino" target="_blank" rel="noopener" style="color: var(--accent-text)">SAURS.ino ↗</a>, the program that runs on our Arduino. It uses the same 2° steps, distance formula, range rings, and rules for red and yellow dots. Our program builds on a mini radar kit's code, and we added the LCD readout. Only the objects, their echoes, and the sweep speed are simulated here.</p>
         </div>
-        <div class="panel radar" data-radar>
+        <div class="radar" data-radar>
           <div class="screen"><canvas role="img" aria-label="Simulated radar screen with range rings at 25, 50, 75, and 100 cm"></canvas></div>
           <div class="under">
             <div class="lcd" role="img" aria-label="Simulated LCD with the current angle and distance"></div>
@@ -232,99 +246,14 @@
 
   <footer class="site">© <span data-year></span> Olatunbosun Lapite</footer>
   <script src="../assets/site.js"></script>
-  <script>
-  // Playable radar: one reading every 2 degrees, same angles, distance formula, and dot rules as SAURS.ino
-  (function () {
-    const box = document.querySelector('[data-radar]'), screen = box.querySelector('.screen'), canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d');
-    const lcd = box.querySelector('.lcd'), math = box.querySelector('.math'), btn = a => box.querySelector(`[data-act="${a}"]`);
-    const W = 224, H = 118, BASE = 110, MAX = 100, SIZE = 7, STEP_MS = 45;   // the screen in cm; the sensor sits at (0, 0), bottom center
-    const START = [[-52, 46], [14, 66], [48, 24]], LIMIT = 6;
-    let objs = [], dots = [], angle = 180, dir = -2, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, frame = 0, last = 0;
-
-    // Distance to the closest object straight ahead, or null if nothing is within 100 cm
-    const ping = deg => {
-      const a = deg * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a); let best = null;
-      objs.forEach(o => {
-        const along = o.x * ux + o.y * uy, off2 = o.x * o.x + o.y * o.y - along * along;
-        if (along <= 0 || off2 > SIZE * SIZE) return;
-        const d = along - Math.sqrt(SIZE * SIZE - off2);
-        if (d < MAX && (best === null || d < best)) best = d;
-      });
-      return best;
-    };
-    const read = () => {
-      const gap = ping(angle), us = gap === null ? 0 : Math.floor(2 * gap / 0.034);   // the echo time pulseIn() would report
-      const d = gap === null ? null : Math.trunc(us * 0.034 / 2);                      // calculateDistance() drops the decimals too
-      dots.push({ a: angle, d });
-      lcd.textContent = `Angle: ${angle} deg\n` + (d === null ? 'Dist:  100+ cm' : `Dist:  ${d} cm`);
-      if (d !== null) {
-        math.innerHTML = `Last echo: <b>${us.toLocaleString('en-US')} µs</b> there and back<br>${us.toLocaleString('en-US')} × 0.034 ÷ 2 = <b>${d} cm</b>`;
-      }
-    };
-    // Sweeps 180 down to 6, then 1 up to 175, clearing the screen each time
-    const step = () => {
-      angle += dir;
-      if (dir < 0 && angle <= 4) { angle = 1; dir = 2; dots = []; }
-      else if (dir > 0 && angle >= 176) { angle = 180; dir = -2; dots = []; }
-      read();
-    };
-    const draw = () => {
-      const k = canvas.width / W, X = x => (W / 2 + x) * k, Y = y => (BASE - y) * k;
-      const polar = (deg, d) => [X(d * Math.cos(deg * Math.PI / 180)), Y(d * Math.sin(deg * Math.PI / 180))];
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = 'rgba(80, 200, 110, .4)'; ctx.lineWidth = .45 * k;
-      [25, 50, 75, 100].forEach(r => { ctx.beginPath(); ctx.arc(X(0), Y(0), r * k, Math.PI, 0); ctx.stroke(); });
-      ctx.beginPath(); ctx.moveTo(X(-105), Y(0)); ctx.lineTo(X(105), Y(0)); ctx.stroke();
-      ctx.fillStyle = 'rgba(160, 230, 175, .85)'; ctx.font = `${Math.max(4.4 * k, 9 * devicePixelRatio)}px "JetBrains Mono", monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      [25, 50, 75, 100].forEach(r => ctx.fillText(r + 'cm', X(0), Y(r - 2)));
-      for (let i = 10; i >= 0; i--) {                                     // sweep line with a fading tail
-        const a = angle - dir * i * .5; if (a < 0 || a > 180) continue;
-        ctx.strokeStyle = `rgba(70, 255, 110, ${i ? .28 * (1 - i / 11) : 1})`; ctx.lineWidth = .9 * k;
-        ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(...polar(a, MAX)); ctx.stroke();
-      }
-      dots.forEach(p => { ctx.fillStyle = p.d === null ? '#FFD84D' : '#FF4B3E'; ctx.beginPath(); ctx.arc(...polar(p.a, p.d === null ? MAX : p.d), (p.d === null ? .7 : 1.5) * k, 0, 7); ctx.fill(); });
-    };
-    const loop = t => {
-      frame = 0; if (!playing || !seen) return;
-      if (t - last > 300) last = t - STEP_MS;                             // don't rush to catch up after a break
-      let moved = false;
-      while (t - last >= STEP_MS) { last += STEP_MS; step(); moved = true; }
-      if (moved) draw();
-      frame = requestAnimationFrame(loop);
-    };
-    const run = () => { btn('play').textContent = playing ? 'pause' : 'play'; if (playing && seen && !frame) frame = requestAnimationFrame(loop); };
-
-    // Each object is a real button, so it works with a mouse, a finger, or the arrow keys
-    const place = (o, x, y) => {
-      y = Math.max(0, y);
-      const r = Math.hypot(x, y) || 1, keep = Math.min(Math.max(r, 16), 104) / r;   // stay off the sensor and on the screen
-      o.x = x * keep; o.y = r === 1 && !x ? 16 : y * keep;
-      o.el.style.left = (W / 2 + o.x) / W * 100 + '%'; o.el.style.top = (BASE - o.y) / H * 100 + '%';
-      o.el.setAttribute('aria-label', `Object ${objs.indexOf(o) + 1}: ${Math.round(Math.hypot(o.x, o.y))} cm away at ${Math.round(Math.atan2(o.y, o.x) * 180 / Math.PI)} degrees. Move with the arrow keys.`);
-    };
-    const limits = () => { btn('add').disabled = objs.length >= LIMIT; btn('remove').disabled = !objs.length; };
-    const add = (x, y) => {
-      const o = { el: document.createElement('button') }; let grab = null;
-      o.el.type = 'button'; o.el.className = 'obj'; objs.push(o); screen.appendChild(o.el); place(o, x, y); limits();
-      const at = e => { const b = screen.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W - W / 2, BASE - (e.clientY - b.top) / b.height * H]; };
-      o.el.addEventListener('pointerdown', e => { if (e.button) return; const [px, py] = at(e); grab = [o.x - px, o.y - py]; o.el.setPointerCapture(e.pointerId); o.el.classList.add('held'); });
-      o.el.addEventListener('pointermove', e => { if (grab) { const [px, py] = at(e); place(o, px + grab[0], py + grab[1]); } });
-      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => o.el.addEventListener(n, () => { grab = null; o.el.classList.remove('held'); }));
-      o.el.addEventListener('keydown', e => {
-        const m = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, 3], ArrowDown: [0, -3] }[e.key];
-        if (m) { e.preventDefault(); place(o, o.x + m[0], o.y + m[1]); }
-      });
-    };
-    const reset = () => { objs.forEach(o => o.el.remove()); objs = []; START.forEach(p => add(...p)); angle = 180; dir = -2; dots = []; math.textContent = 'Waiting for the first echo…'; read(); draw(); };
-    const spots = [[-20, 30], [70, 55], [-78, 18], [0, 88], [-40, 80], [32, 46]];
-    btn('add').addEventListener('click', () => { const free = spots.find(([x, y]) => objs.every(o => Math.hypot(o.x - x, o.y - y) > 2 * SIZE)) || spots[0]; add(...free); });
-    btn('remove').addEventListener('click', () => { const o = objs.pop(); if (o) o.el.remove(); limits(); });
-    btn('reset').addEventListener('click', reset);
-    btn('play').addEventListener('click', () => { playing = !playing; run(); });
-    new ResizeObserver(() => { canvas.width = Math.round(screen.clientWidth * devicePixelRatio); canvas.height = Math.round(screen.clientHeight * devicePixelRatio); draw(); }).observe(screen);
-    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; run(); }).observe(screen);   // rests while off screen
-    reset();
-  })();
+  <script type="module">
+    import { radar } from '../assets/radar.js';
+    document.querySelectorAll('#demo [data-radar]').forEach(radar);
+    // The 3D model is a bigger download, so fetch it only when it is about to come into view
+    new IntersectionObserver((es, io) => {
+      if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+      import('../assets/saurs-3d.js').catch(e => { const f = document.getElementById('s3-fail'); if (f && !document.querySelector('.s3.off')) f.textContent = 'The 3D model didn’t load. Try refreshing the page.'; console.error(e); });
+    }, { rootMargin: '600px' }).observe(document.querySelector('.s3'));
   </script>
   <!-- Visit counts: GoatCounter (no cookies). Stats are private; sign in at bosunl.goatcounter.com -->
   <script data-goatcounter="https://bosunl.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
