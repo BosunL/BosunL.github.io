@@ -10,45 +10,44 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- What each part is ----------
    move: how far it travels (cm) when taken apart. when: its turn, 0 = first off. from: the side the camera looks from. */
-const KIT = 'from the radar kit', OURS = 'we added this';
 const PARTS = [
-  { id: 'sensor', name: 'Ultrasonic sensor', src: KIT, move: [0, 10.7, -3.4], when: .42, from: [.55, .35, -1],
+  { id: 'sensor', name: 'Ultrasonic sensor', move: [0, 10.7, -3.4], when: .42, from: [.55, .35, -1],
     text: 'The eyes. One metal can sends out a burst of sound too high to hear, and the other listens for the echo. The longer the echo takes, the farther away the object is.',
     facts: [['Model', 'HC-SR04']] },
-  { id: 'mount', name: 'Sensor mount', src: KIT, move: [0, 7.4, 0], when: .46, from: [.7, .4, 1],
+  { id: 'mount', name: 'Sensor mount', move: [0, 7.4, 0], when: .46, from: [.7, .4, 1],
     text: 'A black acrylic bracket that holds the sensor upright. It sits on the white horn of the servo, so the sensor turns wherever the servo points.',
     facts: [['Turns', '180°'], ['Material', 'acrylic']] },
-  { id: 'servo', name: 'Servo', src: KIT, move: [0, 4.2, 0], when: .5, from: [1, .35, .8],
+  { id: 'servo', name: 'Servo', move: [0, 4.2, 0], when: .5, from: [1, .35, .8],
     text: 'The muscle. It turns the sensor 2° at a time, waits for a reading, then moves on. It sweeps one way, clears the screen, and sweeps back.',
     facts: [['Step', '2° per reading']] },
-  { id: 'tower', name: 'Tower', src: KIT, move: [0, .9, -1.5], when: .55, from: [1, .45, .9],
+  { id: 'tower', name: 'Tower', move: [0, .9, -1.5], when: .55, from: [1, .45, .9],
     text: 'An acrylic platform on four brass standoffs. It lifts the sensor up behind the screens and leaves room underneath for the servo to hang.',
     facts: [['Holds', 'servo and sensor']] },
-  { id: 'tft', name: 'Radar screen', src: KIT, move: [0, 6.6, 8.6], when: .1, from: [.15, .45, 1],
+  { id: 'tft', name: 'Radar screen', move: [0, 6.6, 8.6], when: .1, from: [.15, .45, 1],
     text: 'Draws the radar map: range rings, a green sweep line, and a red dot for every object within 100 cm. Nothing in range leaves a yellow dot at the edge. The circles show where our pretend objects are; the real screen draws only the dots.',
     facts: [['Model', 'ST7735, 1.8", 128×160'], ['Talks over', 'SPI']] },
-  { id: 'frame', name: 'Display frame', src: KIT, move: [0, 4.6, 4.4], when: .2, from: [.75, .4, 1],
+  { id: 'frame', name: 'Display frame', move: [0, 4.6, 4.4], when: .2, from: [.75, .4, 1],
     text: 'Two side panels and a tilted front panel that lock together with tabs. The tilt points the radar screen up at you. Most of the wires are tucked behind it.',
     facts: [['Material', 'black acrylic']] },
-  { id: 'lcd', name: 'LCD readout', src: OURS, move: [0, -.4, 10.6], when: 0, from: [.2, .3, 1],
+  { id: 'lcd', name: 'LCD readout', move: [0, -.4, 10.6], when: 0, from: [.2, .3, 1],
     text: 'Shows the exact angle and distance as numbers, so you don’t have to guess them from the dots. We added it late, and the frame had no spot for it.',
     facts: [['Size', '16 characters × 2 lines'], ['Talks over', 'I2C, address 0x27']] },
-  { id: 'pack', name: 'I2C backpack', src: OURS, move: [0, -.4, 7.6], when: .05, from: [-.5, .5, -1],
+  { id: 'pack', name: 'I2C backpack', move: [0, -.4, 7.6], when: .05, from: [-.5, .5, -1],
     text: 'A small board on the back of the LCD that cuts its wiring down to four wires. The blue knob sets the contrast. Ours came turned all the way down, so the LCD lit up but looked blank until we found it.',
     facts: [['Talks over', 'I2C']] },
-  { id: 'card', name: 'Cardboard bracket', src: OURS, move: [0, -.4, 4.4], when: .08, from: [.8, .5, 1],
+  { id: 'card', name: 'Cardboard bracket', move: [0, -.4, 4.4], when: .08, from: [.8, .5, 1],
     text: 'The frame had no spot for a second screen. We cut cardboard to shape and hot-glued it to the frame, which put the LCD at the right height and left room for the wires.',
     facts: [['Material', 'cardboard and hot glue']] },
-  { id: 'shield', name: 'Sensor shield', src: KIT, move: [0, 4.1, 0], when: .34, from: [.35, 1, .8],
+  { id: 'shield', name: 'Sensor shield', move: [0, 4.1, 0], when: .34, from: [.35, 1, .8],
     text: 'Plugs into the top of the Arduino and gives every pin its own power and ground beside it, so each module connects straight to the board without a breadboard.',
     facts: [['Model', 'Sensor Shield V5'], ['Each pin', 'ground, power, signal']] },
-  { id: 'uno', name: 'Arduino Uno', src: KIT, move: [0, 1.3, 0], when: .4, from: [-.6, .75, .8],
+  { id: 'uno', name: 'Arduino Uno', move: [0, 1.3, 0], when: .4, from: [-.6, .75, .8],
     text: 'The brain. It turns the servo, times each echo, works out the distance, and updates both screens. It runs our program, SAURS.ino.',
     facts: [['Distance', 'echo µs × 0.034 ÷ 2'], ['Power', 'USB cable']] },
-  { id: 'base', name: 'Base plate', src: KIT, move: [0, -.8, 0], when: .55, from: [.7, .8, 1],
+  { id: 'base', name: 'Base plate', move: [0, -.8, 0], when: .55, from: [.7, .8, 1],
     text: 'One long sheet of black acrylic that everything stands on: the Arduino and screens in front, and the sensor tower behind.',
     facts: [['Material', 'black acrylic']] },
-  { id: 'wires', name: 'Wires', src: null, move: [0, 0, 0], when: 0, from: [1, .6, .9],
+  { id: 'wires', name: 'Wires', move: [0, 0, 0], when: 0, from: [1, .6, .9],
     text: 'More than 20 wires meet within a few inches, and nearly all of them end at the sensor shield. Zip ties kept them from pulling loose. Pick one below to follow it. The colors are close, not exact.',
     facts: [] },
 ];
@@ -429,7 +428,7 @@ const group = (id, title) => `<h5>${title}</h5><p class="why">${LINKS[id].why}</
 function showCard() {
   const p = picked;
   $('card').innerHTML = p
-    ? `<div class="text">${p.src ? `<div class="from${p.src === OURS ? ' ours' : ''}">${p.src}</div>` : ''}<h4>${p.name}</h4><p>${p.text}</p>${p.facts.length ? `<dl>${p.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}${p.id === 'tft' ? '<button class="btn try" type="button" data-play>play the radar</button>' : ''}${p.id === 'wires' ? Object.keys(LINKS).map(id => group(id, P[id].name)).join('') : LINKS[p.id] ? group(p.id, 'Wires') : ''}</div><div class="nav"><button class="btn" type="button" data-go="-1" aria-label="Previous part">←</button><button class="btn" type="button" data-go="1" aria-label="Next part">→</button><button class="btn" type="button" data-go="0">show everything</button></div>`
+    ? `<div class="text"><h4>${p.name}</h4><p>${p.text}</p>${p.facts.length ? `<dl>${p.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}${p.id === 'tft' ? '<button class="btn try" type="button" data-play>play the radar</button>' : ''}${p.id === 'wires' ? Object.keys(LINKS).map(id => group(id, P[id].name)).join('') : LINKS[p.id] ? group(p.id, 'Wires') : ''}</div><div class="nav"><button class="btn" type="button" data-go="-1" aria-label="Previous part">←</button><button class="btn" type="button" data-go="1" aria-label="Next part">→</button><button class="btn" type="button" data-go="0">show everything</button></div>`
     : `<div class="text"><h4>What’s inside</h4><p>SAURS is a desk-sized radar. A servo turns an ultrasonic sensor through 180°, and an Arduino draws what it finds on two screens.</p><p>Take it apart, or pick any part to see what it does and what each of its wires is for. The radar keeps running the whole time, with pretend objects around it.</p></div><div class="nav"><button class="btn" type="button" data-go="1">start with part 1 →</button></div>`;
 }
 function trace(w) {                                  // light up one wire, or none
