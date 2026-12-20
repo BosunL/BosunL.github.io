@@ -490,13 +490,28 @@
 // since the browser measures the jump while the content is still shifted down.
 (function () {
   if (!location.hash) return;
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type !== 'navigate') return;   // after a refresh or the back button, stay where the visitor was
   let target; try { target = document.querySelector(decodeURIComponent(location.hash)); } catch (e) { return; }
   const host = target && target.closest('body > main, body > .case');
   if (!host) return;
-  const align = () => target.scrollIntoView({ block: 'start', behavior: 'auto' });
+  let moved = false;
+  ['wheel', 'touchmove', 'keydown'].forEach(n => addEventListener(n, () => { moved = true; }, { once: true, passive: true }));
+  const align = () => { if (!moved) target.scrollIntoView({ block: 'start', behavior: 'auto' }); };
   host.addEventListener('animationend', align, { once: true });
   setTimeout(align, 700);
 })();
+
+// Links to a spot on the same page glide there, and scrolling yourself stops the glide
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.getAttribute('href') === '#') return;
+  const ctl = new AbortController(), opts = { signal: ctl.signal, passive: true };
+  const stop = () => { ctl.abort(); scrollTo({ top: scrollY, behavior: 'instant' }); };
+  ['wheel', 'touchmove'].forEach(n => addEventListener(n, stop, opts));
+  addEventListener('scrollend', () => ctl.abort(), opts);
+  setTimeout(() => ctl.abort(), 2500);   // for browsers without scrollend
+});
 
 // Status: click or tap toggles the "looking for" line under the pill
 document.querySelectorAll('.opp-bubble').forEach(b => {
