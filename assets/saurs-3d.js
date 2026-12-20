@@ -59,7 +59,7 @@ const canvas = $('view');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
 catch (e) { $('fail').textContent = 'This browser can’t show 3D. The diagram above shows how the parts connect.'; root.classList.add('off'); throw e; }
-$('fail').remove(); radar(root.querySelector('[data-radar]'));
+$('fail').remove(); const pad = radar(root.querySelector('[data-radar]'));
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
@@ -356,20 +356,21 @@ const line = (x0, y0, x1, y1) => { const n = Math.ceil(Math.max(Math.abs(x1 - x0
 const words = (text, x, y, color) => { tx.fillStyle = NIGHT; tx.fillRect(x * PX, (y - 5) * PX, text.length * 6 * PX, 6 * PX); tx.fillStyle = color; [...text].forEach((ch, i) => FONT[ch].forEach((row, r) => { for (let b = 0; b < 5; b++) if (row >> (4 - b) & 1) dot(x + i * 6 + b, y - 5 + r); })); };
 const needle = (deg, color) => { tx.fillStyle = color; line(80, 118, 80 + 105 * Math.cos(rad(deg)), 118 - 105 * Math.sin(rad(deg))); };
 const fixFont = () => [['100cm', 15], ['75cm', 32], ['50cm', 60], ['25cm', 89]].forEach(([t, y]) => words(t, 70, y, '#00c83c'));
-const clear = () => { tx.fillStyle = NIGHT; tx.fillRect(0, 0, 800, 640); tx.fillStyle = '#0c5a3a'; [115, 86, 58, 29].forEach(r => { for (let a = 0; a <= 180; a += 40 / r) dot(80 + r * Math.cos(rad(a)), 119 - r * Math.sin(rad(a))); }); line(0, 119, 160, 119); fixFont(); marks = []; things(); };
-const THINGS = [[-52, 46], [14, 66], [48, 24]], SIZE = 7;      // pretend objects (cm), the same as in the game, with a wall 140 cm away
-let marks = [];                                      // red dots from this sweep
+const clear = () => { tx.fillStyle = NIGHT; tx.fillRect(0, 0, 800, 640); tx.fillStyle = '#0c5a3a'; [115, 86, 58, 29].forEach(r => { for (let a = 0; a <= 180; a += 40 / r) dot(80 + r * Math.cos(rad(a)), 119 - r * Math.sin(rad(a))); }); line(0, 119, 160, 119); fixFont(); trail = []; things(); };
+let THINGS = [[-52, 46], [14, 66], [48, 24]]; const SIZE = 7;      // pretend objects (cm), the same as in the game, with a wall 140 cm away
+let trail = [];                                      // this sweep's readings: { a: angle, d: distance, or null past 100 cm }
+const mark = ({ a, d }) => { const r = d === null ? 116 : 1.15 * d; tx.fillStyle = d === null ? '#ffe23c' : '#ff3b30'; dot(80 + r * Math.cos(rad(a)) - 1, 118 - r * Math.sin(rad(a)) - 1, 2); };
 const things = () => {                               // drawn again after every step, because the sweep line wipes what it crosses
   const R = SIZE * 1.15;
   THINGS.forEach(([x, y]) => { for (let v = -9; v <= 9; v++) for (let h = -9; h <= 9; h++) { const q = Math.hypot(h, v); if (q > R + .2) continue; tx.fillStyle = q > R - 1 ? '#f3ebdd' : '#1c2740'; dot(Math.round(80 + x * 1.15) + h, Math.round(118 - y * 1.15) + v); } });
-  tx.fillStyle = '#ff3b30'; marks.forEach(([x, y]) => dot(x, y, 2));
+  trail.forEach(p => p.d !== null && mark(p));
 };
 const ping = deg => { const ux = Math.cos(rad(deg)), uy = Math.sin(rad(deg)); let best = 140; THINGS.forEach(([x, y]) => { const along = x * ux + y * uy, off = x * x + y * y - along * along; if (along > 0 && off < SIZE * SIZE) best = Math.min(best, along - Math.sqrt(SIZE * SIZE - off)); }); return Math.trunc(Math.floor(2 * best / .034) * .034 / 2); };
 let dir = -2;
 function reading() {
-  const d = ping(angle), c = Math.cos(rad(angle)), s = Math.sin(rad(angle)), far = d >= 100;
+  const d = ping(angle), now = { a: angle, d: d >= 100 ? null : d };
   needle(angle - 2 * dir, NIGHT); needle(angle - dir, '#008c28'); needle(angle, '#14ff50');
-  const r = far ? 116 : 1.15 * d, spot = [80 + r * c - 1, 118 - r * s - 1]; if (far) { tx.fillStyle = '#ffe23c'; dot(...spot, 2); } else marks.push(spot);
+  trail.push(now); mark(now);
   if (angle > 70 && angle < 110) fixFont();
   things();
   words(`DEG: ${angle}  `, 0, 126, '#6474ff'); words(`${d}cm `, 125, 126, '#6474ff'); tftT.needsUpdate = true;
@@ -383,14 +384,26 @@ function step() {                                    // 180 down to 6, then 1 up
   reading(); aim();
 }
 
+function take(s) {                                   // carry on from where the game left off
+  THINGS = s.objs; angle = s.angle; dir = s.dir; clear(); trail = s.dots.slice(0, -1); trail.forEach(mark); reading(); aim();
+}
+
 /* ---------- Camera ---------- */
 const orbit = new OrbitControls(camera, canvas); orbit.enableDamping = true; orbit.enablePan = false; orbit.minDistance = 9; orbit.maxDistance = 95; orbit.maxPolarAngle = rad(100); orbit.rotateSpeed = .8;
 canvas.addEventListener('wheel', e => { if (!e.ctrlKey) e.stopImmediatePropagation(); }, { capture: true, passive: true });   // plain scrolling belongs to the page; pinch zooms
-let goal = null, tight = 1;
+let goal = null, flight = null, tight = 1, lift = 0; // goal: drift there. flight: one timed move that starts and stops gently
 const HOME = V(.78, .5, 1).normalize(), room = () => Math.max(1, 1.25 / camera.aspect);
 const wide = k => ({ target: V(0, 3.9 + 2.9 * k, -6 + 4.2 * k), dist: (38 + 24 * k) * room() });
-const go = g => { goal = g; };
-orbit.addEventListener('start', () => { goal = null; });
+const go = g => { goal = g; flight = null; };
+const flyTo = (to, ms) => { if (still) return go(to); goal = null; flight = { to, ms, p: 0, s: new THREE.Spherical().setFromVector3(camera.position.clone().sub(orbit.target)), target: orbit.target.clone() }; };
+function fly(dt) {
+  const f = flight; f.p = Math.min(1, f.p + dt * 1000 / f.ms); const p = f.p, k = p * p * p * (p * (p * 6 - 15) + 10);
+  const e = new THREE.Spherical().setFromVector3(f.to.dir), turn = Math.atan2(Math.sin(e.theta - f.s.theta), Math.cos(e.theta - f.s.theta));
+  orbit.target.lerpVectors(f.target, f.to.target, k);
+  camera.position.setFromSphericalCoords(f.s.radius * (f.to.dist / f.s.radius) ** k, f.s.phi + (e.phi - f.s.phi) * k, f.s.theta + turn * k).add(orbit.target);
+  if (p === 1) flight = null;
+}
+orbit.addEventListener('start', () => { goal = flight = null; });
 function glide(k) {
   if (!goal) return;
   const off = camera.position.clone().sub(orbit.target), s = new THREE.Spherical().setFromVector3(off);
@@ -426,6 +439,7 @@ function trace(w) {                                  // light up one wire, or no
 }
 function pick(p, stay) {
   if (game) leaveGame(true);
+  if (cover && cover.then) { cover.then = null; release(); }
   picked = p; wire = null; $('endA').hidden = $('endB').hidden = true; showCard(); tags();
   root.querySelectorAll('[data-part]').forEach(b => { const on = !!p && b.dataset.part === p.id; b.classList.toggle('sel', on); if (b.closest('#s3-list')) b.setAttribute('aria-pressed', on); });
   if (p) { if (p.id === 'wires' && !showWires) toggleWires(); if (want < .99) setWant(1, true); look(p); }
@@ -464,33 +478,58 @@ canvas.addEventListener('pointerup', e => {
 });
 canvas.addEventListener('pointermove', e => { if (!e.buttons) hover = e; });
 
-/* ---------- The game: fly to the radar screen, then grow the real game out of it ---------- */
-let game = null;                                     // null, or { step: 'in' | 'on', from: the view to go back to }
-const view = () => { const t = goal ? goal.target : orbit.target, off = camera.position.clone().sub(orbit.target); return { target: t.clone(), dist: goal ? goal.dist : off.length(), dir: (goal && goal.dir || off).clone().normalize(), part: picked, wire }; };
-const facing = () => {                               // straight in front of the screen, close enough to fill the view
+/* ---------- The game: fly to the radar screen, then open the real game out of it ----------
+   The camera stops where both pictures are the same size and in the same place, so they read as one screen. */
+let game = null, cover = null;                       // game: { from: the view to go back to }. cover: the game's page, u = 0 (the model's screen) to 1 (open)
+const page = $('game'), glass = page.querySelector('.screen'), face = glass.querySelector('canvas'), frameEl = document.createElement('div'); frameEl.className = 'rim'; frameEl.hidden = true; page.append(frameEl);
+const view = () => { const to = flight ? flight.to : goal, off = camera.position.clone().sub(orbit.target); return { target: (to ? to.target : orbit.target).clone(), dist: to ? to.dist : off.length(), dir: (to && to.dir || off).clone().normalize(), part: picked, wire }; };
+const spotOn = (x, y) => V(-1.57 + x * 3.5 / 160, 1.4 - y * 2.8 / 128, .3);   // a pixel of the model's screen, in the screen's own space
+const seat = () => {                                 // where the sensor point sits in the open game, and how many pixels make a cm
+  glass.style.transform = 'none'; const a = glass.getBoundingClientRect(), c = face.getBoundingClientRect();
+  return { a, cm: c.width / 224, x: c.left + c.width / 2, y: c.top + c.height * 110 / 118 };
+};
+const facing = () => {                               // straight in front of the screen, lined up with the game
+  const shut = page.hidden; page.hidden = false; const { cm, x, y } = seat(), c = canvas.getBoundingClientRect(); page.hidden = shut;
   const now = apart; apart = want; arrange(); const g = P.tft.group; g.updateWorldMatrix(true, false);
-  const tan = Math.tan(rad(camera.fov / 2)), o = { target: V(.18, 0, .3).applyMatrix4(g.matrixWorld), dir: V(0, 0, 1).transformDirection(g.matrixWorld), dist: Math.max(1.4 * tight / tan / .86, 1.75 / (tan * camera.aspect) / .92) }; apart = now; arrange(); return o;
+  const px = cm / 1.15, unit = px * 160 / 3.5, half = 64 * px + 8, mid = Math.min(c.height - half, Math.max(half, y - c.top - 54.5 * px));   // keep all of it in view
+  const at = spotOn(80, 64); at.x -= (x - c.left - c.width / 2) / unit; at.y += (mid - c.height / 2 + lift) / unit;
+  const o = { target: at.applyMatrix4(g.matrixWorld), dir: V(0, 0, 1).transformDirection(g.matrixWorld), dist: c.height / (2 * Math.tan(rad(camera.fov / 2)) * unit) }; apart = now; arrange(); return o;
 };
 const block = on => { for (const e of [canvas, $('tags'), root.querySelector('.bar')]) e.inert = on; canvas.parentElement.classList.toggle('playing', on); };
+const release = () => { block(false); orbit.enabled = true; };
 function playGame() {
-  if (game) return;
+  if (game || cover) return;
   const from = view(); if (picked) pick(null, true);
-  game = { step: 'in', from }; block(true); orbit.enabled = false; orbit.minDistance = 2; go(facing());
+  game = { from }; block(true); orbit.enabled = false; orbit.minDistance = 2; flyTo(facing(), 1200);
 }
 function openGame() {
-  game.step = 'on'; const g = $('game'), inner = g.querySelector('.inner'), s = g.querySelector('.screen'); g.hidden = false; g.scrollTop = 0; $('back').focus({ preventScroll: true });
-  if (still) return;
-  const c = canvas.getBoundingClientRect(), m = P.tft.group.matrixWorld, px = (x, y) => { const v = V(x, y, .3).applyMatrix4(m).project(camera); return [c.left + (v.x + 1) / 2 * c.width, c.top + (1 - v.y) / 2 * c.height]; };
-  const [l, t] = px(-1.57, 1.4), [r, b] = px(1.93, -1.4), to = s.getBoundingClientRect(), o = { duration: 520, easing: 'cubic-bezier(.3, .7, .2, 1)' };
-  s.animate([{ transformOrigin: '0 0', transform: `translate(${l - to.left}px, ${t - to.top}px) scale(${(r - l) / to.width}, ${(b - t) / to.height})` }, { transformOrigin: '0 0', transform: 'none' }], o);
-  g.querySelectorAll('.head, .under, .ctl, .help').forEach(e => e.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], o));
-  g.querySelector('.radar').animate([{ background: 'transparent', borderColor: 'transparent' }, {}], o); g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+  page.hidden = false; page.scrollTop = 0; pad.follow({ angle, dir, dots: trail }); pad.hold(false);
+  cover = { u: still ? .999 : 0, way: 1 }; $('back').focus({ preventScroll: true });
+}
+function paintCover() {                              // slide between the model's screen and the game's own place on the page
+  const { a, cm, x, y } = seat(), c = canvas.getBoundingClientRect(), m = P.tft.group.matrixWorld, e = ease(cover.u); camera.updateMatrixWorld();
+  const px = v => { v.applyMatrix4(m).project(camera); return [c.left + (v.x + 1) / 2 * c.width, c.top + (1 - v.y) / 2 * c.height]; };
+  const [sx, sy] = px(spotOn(80, 118.5)), k = (Math.abs(px(spotOn(137.5, 118.5))[0] - sx) / 50 / cm) ** (1 - e), ox = x - a.left, oy = y - a.top, p = cm / 1.15, rim = glass.clientLeft;
+  const cut = [oy - 118.5 * p, a.width - ox - 80 * p, a.height - oy - 9.5 * p, ox - 80 * p].map(v => rim + (v - rim) * (1 - e)), tx = (sx - x) * (1 - e) + ox * (1 - k), ty = (sy - y) * (1 - e) + oy * (1 - k);   // how much to hide: top, right, bottom, left
+  glass.style.transformOrigin = '0 0'; glass.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`;
+  glass.style.clipPath = `inset(${cut.map(v => v + 'px').join(' ')})`; glass.style.opacity = frameEl.style.opacity = Math.min(1, cover.u / .12); pad.trim(Math.max(0, cut[3] - rim) / cm);
+  const b = page.getBoundingClientRect(); frameEl.hidden = false;   // the white frame opens along with the picture
+  Object.assign(frameEl.style, { left: a.left - b.left + tx + cut[3] * k - rim + 'px', top: a.top - b.top + ty + cut[0] * k - rim + 'px', width: (a.width - cut[1] - cut[3]) * k + 2 * rim + 'px', height: (a.height - cut[0] - cut[2]) * k + 2 * rim + 'px' });
+  page.style.setProperty('--in', e); page.style.setProperty('--late', ease((cover.u - .45) / .55)); page.style.overflow = 'hidden';
+}
+const unpaint = () => { frameEl.hidden = true; pad.trim(0); glass.removeAttribute('style'); page.removeAttribute('style'); };
+function moveCover(dt) {
+  cover.u = Math.min(1, Math.max(0, cover.u + cover.way * dt / (cover.way > 0 ? .7 : .55)));
+  if (cover.then && cover.u < .35) { const then = cover.then; cover.then = null; then(); }
+  if (cover.way > 0 && cover.u === 1) { cover.way = 0; unpaint(); } else if (cover.way < 0 && cover.u === 0) { cover = null; page.hidden = true; unpaint(); } else paintCover();
 }
 function leaveGame(stay) {                           // stay: something else already chose where to look
-  if (!game) return; const { from } = game; game = null; block(false); orbit.enabled = true;
-  const g = $('game'), shut = () => { if (!game) g.hidden = true; }; if (g.hidden || still) shut(); else g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240 }).finished.then(shut, shut);
-  if (stay) return;
-  if (from.part) { pick(from.part); if (from.wire) trace(from.wire); } go({ target: from.target, dist: from.dist, dir: from.dir }); $('start').focus({ preventScroll: true });
+  if (!game) return; const { from } = game; game = null;
+  const home = () => { release(); if (from.part) { pick(from.part); if (from.wire) trace(from.wire); } flyTo(from, 1200); $('start').focus({ preventScroll: true }); };
+  if (cover) { take(pad.get()); pad.hold(true); }
+  if (cover && !stay && !still) { cover.way = -1; cover.then = home; return; }
+  if (cover) { const shut = () => { if (!cover) { page.hidden = true; unpaint(); } }; cover = null; if (still) shut(); else page.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240 }).finished.then(shut, shut); }
+  if (stay) release(); else home();
 }
 $('start').addEventListener('click', playGame); $('back').addEventListener('click', () => leaveGame());
 
@@ -501,17 +540,18 @@ const fade = (o, mats, to, k) => {
 };
 const size = () => { const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
   const bar = root.querySelector('.bar').offsetHeight, small = innerWidth <= 960 || bar > 70, top = small ? 60 : 0, bottom = small ? bar + 10 : 0;   // on small screens, center the model between the title and the buttons
-  tight = h / (h - top - bottom); camera.setViewOffset(w, h, 0, (bottom - top) / 2, w, h); camera.updateProjectionMatrix(); };
+  tight = h / (h - top - bottom); lift = (bottom - top) / 2; camera.setViewOffset(w, h, 0, (bottom - top) / 2, w, h); camera.updateProjectionMatrix(); };
 let W0 = 0;
-new ResizeObserver(() => { const w = canvas.parentElement.clientWidth; size(); if (w !== W0) { W0 = w; if (game) go(facing()); else if (picked) look(picked); else go(wide(want)); } }).observe(canvas.parentElement);
+new ResizeObserver(() => { const w = canvas.parentElement.clientWidth; size(); if (w !== W0) { W0 = w; if (game) { if (flight) flight.to = facing(); else go(facing()); } else if (picked) look(picked); else go(wide(want)); } }).observe(canvas.parentElement);
 let last = 0, tick = 0; const at = new THREE.Vector3(), STEP = 70;
 function frame(t) {
-  if (game && game.step === 'on') { last = t; if (!goal) return; }   // the game covers the model, so let it rest
+  if (cover && !cover.way) { last = t; if (!goal && !flight) return; }   // the game covers the model, so let it rest
   const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; const k = still ? 1 : 1 - Math.exp(-dt * 5);
   if (apart !== want) { const m = still ? 1 : dt / 1.9; apart = Math.abs(want - apart) <= m ? want : apart + Math.sign(want - apart) * m; arrange(); }
-  if (running) { tick += dt * 1000; while (tick >= STEP) { tick -= STEP; step(); } }
-  glide(k); orbit.update(); if (!game && orbit.minDistance < 9 && !goal) orbit.minDistance = 9;
-  if (game && game.step === 'in' && apart === want && (!goal || orbit.target.distanceTo(goal.target) < .04 && Math.abs(camera.position.distanceTo(orbit.target) - goal.dist) < .12)) openGame();
+  if (running && !cover) { tick += dt * 1000; while (tick >= STEP) { tick -= STEP; step(); } }
+  if (flight) fly(dt); else glide(k); orbit.update(); if (!game && !cover && !goal && !flight && orbit.minDistance < 9) orbit.minDistance = 9;
+  if (game && !cover && apart === want && (flight ? flight.p > .88 : !goal)) openGame();   // start opening while the camera is still settling
+  if (cover && cover.way) moveCover(dt);
   if (hover) { canvas.classList.toggle('over', !!under(hover)); hover = null; }
   PARTS.forEach(p => { if (p.id !== 'wires') fade(p, p.mats, !picked || picked === p || wire && (p.id === 'shield' || p.id === wire.part) ? 1 : .07, k); });
   [...WIRES, ...TIES].forEach(w => fade(w, w.mats, wire ? (w === wire ? 1 : .07) : !picked || picked === P.wires || picked === P.shield || picked.id === w.part ? 1 : .05, k));

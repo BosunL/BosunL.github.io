@@ -10,7 +10,7 @@ export function radar(box) {
   const lcd = box.querySelector('.lcd'), math = box.querySelector('.math'), btn = a => box.querySelector(`[data-act="${a}"]`);
   const W = 224, H = 118, BASE = 110, MAX = 100, SIZE = 7, STEP_MS = 45;   // the screen in cm; the sensor sits at (0, 0), bottom center
   const START = [[-52, 46], [14, 66], [48, 24]], LIMIT = 6;
-  let objs = [], dots = [], angle = 180, dir = -2, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, frame = 0, last = 0;
+  let objs = [], dots = [], angle = 180, dir = -2, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, held = false, frame = 0, last = 0;
 
   // Distance to the closest object straight ahead, or null if nothing is within 100 cm
   const ping = deg => {
@@ -29,7 +29,7 @@ export function radar(box) {
     dots.push({ a: angle, d });
     lcd.innerHTML = [`Angle: ${angle} deg`, d === null ? 'Dist:  100+ cm' : `Dist:  ${d} cm`].map(t => [...t.padEnd(16)].map(c => `<i>${c}</i>`).join('')).join('');   // 16 boxes per line, like the real LCD
     if (d !== null) {
-      math.innerHTML = `Last echo: <b>${us.toLocaleString('en-US')} µs</b> there and back<br>${us.toLocaleString('en-US')} × 0.034 ÷ 2 = <b>${d} cm</b>`;
+      math.innerHTML = `Last echo: <b>${us.toLocaleString('en-US')} µs</b> there and back<br><b>${us.toLocaleString('en-US')}</b> × 0.034 ÷ 2 = <b>${d} cm</b>`;
     }
   };
   // Sweeps 180 down to 6, then 1 up to 175, clearing the screen each time
@@ -40,7 +40,7 @@ export function radar(box) {
     read();
   };
   // Drawn pixel by pixel in the same colors and letters as the radar screen on the model
-  let G = 1.15, K = 1;                                                  // pixels per cm (1.15 in SAURS.ino), and how big each pixel is
+  let G = 1.15, K = 1, edge = 0;                                                  // pixels per cm (1.15 in SAURS.ino), how big each pixel is, and how many cm are hidden at each side while the game opens
   const draw = () => {
     const cx = Math.round(W / 2 * G), by = Math.round(BASE * G), dot = (x, y, s = 1) => ctx.fillRect(Math.round(x) * K, Math.round(y) * K, s * K, s * K);
     const at = (deg, d) => [cx + d * G * Math.cos(deg * Math.PI / 180), by - d * G * Math.sin(deg * Math.PI / 180)];
@@ -50,7 +50,7 @@ export function radar(box) {
     ctx.fillStyle = '#0f7048'; [25, 50, 75, 100].forEach(r => { for (let a = 0; a <= 180; a += 45 / (r * G)) dot(...at(a, r)); }); line(cx - 105 * G, by, cx + 105 * G, by);
     ctx.fillStyle = '#008c28'; if (angle - dir >= 0 && angle - dir <= 180) line(cx, by, ...at(angle - dir, MAX));   // the last position, dimmer
     ctx.fillStyle = '#14ff50'; line(cx, by, ...at(angle, MAX));
-    [25, 50, 75, 100].forEach(r => { const t = r + 'cm'; words(t, cx - t.length * 3, Math.round(by - r * G) + 3, '#00c83c'); });
+    [25, 50, 75, 100].forEach(r => { const t = r + 'cm'; words(t, cx - 10, by - Math.round({ 25: 35, 50: 64, 75: 92, 100: 109 }[r] * G / 1.15), '#00c83c'); });   // where SAURS.ino puts them
     objs.forEach(o => {                                                 // blocky circles
       const x = Math.round(cx + o.x * G), y = Math.round(by - o.y * G), R = SIZE * G, on = o.el.matches('.held, :hover'), ring = o.el.matches(':focus-visible') ? R + 3 : 0, far = Math.ceil(ring || R);
       for (let v = -far; v <= far; v++) for (let h = -far; h <= far; h++) { const q = Math.hypot(h, v);
@@ -59,17 +59,17 @@ export function radar(box) {
     });
     dots.forEach(p => { ctx.fillStyle = p.d === null ? '#ffe23c' : '#ff3b30'; const [x, y] = at(p.a, p.d === null ? MAX : p.d); dot(x - 1, y - 1, 2); });
     const now = dots[dots.length - 1], cm = (now && now.d !== null ? now.d : '100+') + 'cm', low = G < 1 ? 3 : Math.round(H * G) - 7;   // in the top corners on phones, where there's no room below
-    words('DEG: ' + angle, 3, low, '#6474ff'); words(cm, Math.round(W * G) - cm.length * 6 - 2, low, '#6474ff');
+    const side = Math.round(edge * G); words('DEG: ' + angle, 3 + side, low, '#6474ff'); words(cm, Math.round(W * G) - cm.length * 6 - 2 - side, low, '#6474ff');
   };
   const loop = t => {
-    frame = 0; if (!playing || !seen) return;
+    frame = 0; if (!playing || !seen || held) return;
     if (t - last > 300) last = t - STEP_MS;                             // don't rush to catch up after a break
     let moved = false;
     while (t - last >= STEP_MS) { last += STEP_MS; step(); moved = true; }
     if (moved) draw();
     frame = requestAnimationFrame(loop);
   };
-  const run = () => { btn('play').textContent = playing ? 'pause' : 'play'; if (playing && seen && !frame) frame = requestAnimationFrame(loop); };
+  const run = () => { btn('play').textContent = playing ? 'pause' : 'play'; if (playing && seen && !held && !frame) frame = requestAnimationFrame(loop); };
 
   // Each object is a real button, so it works with a mouse, a finger, or the arrow keys
   const place = (o, x, y) => {
@@ -102,4 +102,11 @@ export function radar(box) {
   new ResizeObserver(() => { const w = screen.clientWidth; G = w < 520 ? .75 : 1.15; K = Math.max(1, Math.round(w * devicePixelRatio / (W * G))); canvas.width = Math.round(W * G) * K; canvas.height = Math.round(H * G) * K; draw(); }).observe(screen);   // bigger pixels on phones, so the letters stay readable
   new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; run(); }).observe(screen);   // rests while off screen
   reset();
+  // The 3D model hands its sweep to the game when it opens, and takes the sweep and objects back afterward
+  return {
+    get: () => ({ objs: objs.map(o => [o.x, o.y]), angle, dir, dots }),
+    follow: s => { angle = s.angle; dir = s.dir; dots = s.dots.slice(0, -1); read(); draw(); },
+    trim: cm => { edge = cm; draw(); },
+    hold: on => { held = on; run(); },
+  };
 }
