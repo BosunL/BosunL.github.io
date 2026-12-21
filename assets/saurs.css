@@ -1,7 +1,7 @@
 /* SAURS page only: the radar game, then the 3D model */
 
 /* ---------- Radar game, drawn like the real screen ---------- */
-.radar { --px: "Silkscreen", var(--mono); --ring: #0f7048; --lit: #14ff50; --night: #02081c; max-width: 820px; padding: 16px; margin: 18px 0; border: 2px solid var(--ring); background: var(--night); }
+.radar { --px: "Silkscreen", var(--mono); --ring: #0f7048; --night: #02081c; max-width: 820px; padding: 16px; border: 2px solid var(--ring); background: var(--night); }
 .radar .screen { position: relative; aspect-ratio: 224 / 118; border: 8px solid #eeece6; border-radius: 4px; overflow: hidden; background: var(--night); container-type: inline-size; }
 .radar canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .radar .obj { position: absolute; width: max(44px, 6.25cqw); height: max(44px, 6.25cqw); transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: grab; touch-action: none; border-radius: 50%; }   /* only the touch target: the circle and its focus ring are drawn on the canvas */
@@ -20,7 +20,7 @@
 @media (max-width: 600px) { .radar { padding: 12px; } .radar .under { grid-template-columns: 1fr; } }
 
 /* ---------- 3D model ---------- */
-.s3 { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; height: 680px; margin: 18px 0; line-height: 1.55; scroll-margin-top: 84px; }   /* lands with the whole model in view */
+.s3 { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; height: 680px; line-height: 1.55; scroll-margin-top: 84px; }   /* lands with the whole model in view */
 .s3 button { font-family: var(--sans); color: inherit; cursor: pointer; }
 .s3 .stage { --text: #F3EBDD; --muted: #A39C90; --line: rgba(243, 235, 221, .14); --line-strong: rgba(243, 235, 221, .28); --accent: #FF8A1F;   /* stays dark in light mode */
   position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); background: radial-gradient(ellipse at 50% 42%, #2b2723 0, #171513 46%, #0b0a0a 100%); }
@@ -77,7 +77,6 @@
 .s3 .game { position: absolute; inset: 0; z-index: 5; overflow: auto; overscroll-behavior: contain; display: grid; justify-items: center; align-content: safe center; padding: 18px; }
 .s3 .game::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #01040e; opacity: var(--in, 1); }   /* --in and --late: how far the game has opened */
 .s3 .game .rim { position: absolute; box-sizing: border-box; border: 8px solid #eeece6; border-radius: 4px; pointer-events: none; }
-.s3 .game .rim[hidden] { display: none; }
 .s3 .game .inner { width: 100%; max-width: 820px; }
 .s3 .game .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .s3 .game h4 { font: 400 24px/1.2 "Silkscreen", var(--mono); color: #14ff50; }

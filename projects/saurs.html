@@ -22,19 +22,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
-  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');if(history.length===1&&document.referrer.indexOf(location.origin+'/')===0)sessionStorage.setItem('introSeen','1');if(sessionStorage.getItem('introSeen')!=='1')d.classList.add('intro');}catch(e){}})();</script>
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(history.length===1&&document.referrer.indexOf(location.origin+'/')===0)sessionStorage.setItem('introSeen','1');if(sessionStorage.getItem('introSeen')!=='1')d.classList.add('intro');}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/saurs.css">
   <script type="importmap">{"imports":{"three":"../assets/three/three.module.min.js"}}</script>
   <style>
-    .demo { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: center; max-width: 860px; margin: 18px 0; }
+    .demo { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: center; max-width: 860px; }
     .parts { display: grid; gap: 10px; }
     .parts .panel { padding: 14px 16px; }
     .parts .panel strong { display: block; margin-bottom: 2px; }
     .parts .panel span { color: var(--muted); font-size: 0.9rem; }
     .formula { font-family: var(--mono); font-size: 1.3rem; color: var(--accent-text); margin: 6px 0; }
     @media (max-width: 760px) { .demo { grid-template-columns: 1fr; } .yt.vertical { max-width: 340px; } }
-    /* Playable radar. The screen stays dark in both themes, like the real one */
   </style>
 </head>
 <body>

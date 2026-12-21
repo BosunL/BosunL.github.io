@@ -440,7 +440,7 @@ function pick(p, stay) {
   if (game) leaveGame(true);
   if (cover && cover.then) { cover.then = null; release(); }
   picked = p; wire = null; $('endA').hidden = $('endB').hidden = true; showCard(); tags();
-  root.querySelectorAll('[data-part]').forEach(b => { const on = !!p && b.dataset.part === p.id; b.classList.toggle('sel', on); if (b.closest('#s3-list')) b.setAttribute('aria-pressed', on); });
+  root.querySelectorAll('[data-part]').forEach(b => { const on = !!p && b.dataset.part === p.id; if (b.closest('#s3-list')) b.setAttribute('aria-pressed', on); });
   if (p) { if (p.id === 'wires' && !showWires) toggleWires(); if (want < .99) setWant(1, true); look(p); }
   else if (!stay) go({ ...wide(want), dir: HOME.clone() });
 }
