@@ -380,7 +380,7 @@ const mesh = (() => { const c = document.createElement('canvas'); c.width = c.he
 const C = { red: 0xd93025, brown: 0x7a4a2a, orange: 0xff8a1f, yellow: 0xf5c518, green: 0x2fa35a, blue: 0x2f6fe0, purple: 0x8d5bd0, gray: 0x9a9a9a, white: 0xeeeeee };
 const GND = 'Completes the circuit back to the Arduino.';
 const LINKS = {
-  sensor: { why: 'Two wires power it and two time the echo.', at: i => V(.381 - i * .254, TOP - 2.06 + PINS[1] * .27, BACK - .2 + PINS[2] * .27), out: V(...PINS), side: V(-1, 0, 0), turn: V(0, 1, 0), land: V(1, 0, 0), spin: true, wires: [
+  sensor: { why: 'Two wires power it and two time the echo.', at: i => V(.381 - i * .254, TOP - 2.06 + PINS[1] * .27, BACK - .2 + PINS[2] * .27), out: V(...PINS), side: V(-1, 0, 0), turn: V(0, 1, 0), land: V(1, 0, 0), spin: true, tieAt: .68, wires: [
     ['white', 'VCC', 'power', 'Powers the sensor.', dPin(7), ROW.V],
     ['purple', 'Trig', 'D6', 'The Arduino sends a 10 µs pulse here to start each burst of sound.', dPin(6), ROW.S],
     ['gray', 'Echo', 'D5', 'Stays high until the sound comes back. The Arduino times it to work out the distance.', dPin(5), ROW.S, 'in'],
@@ -447,8 +447,8 @@ let picked = null, wire = null, apart = 0, want = 0, angle = 180, showWires = tr
 const q = new THREE.Quaternion(), UP = V(0, 1, 0), N = 54;
 const near = (p, x, y, z) => V(x, y, z).applyMatrix4(P[p].group.matrixWorld);
 const PATH = {                                       // [put together, taken apart], in cm
-  sensor: s => { const a = s.mid.clone().addScaledVector(s.dir, .9), t = [[2.6, 7.3, -4.0], [3.1, 8.6, -3.0], [2.4, 5.2, -1.6]].map(p => near('shield', ...p)); a.y += .1;
-    const d = s.mid.clone().addScaledVector(s.dir, 1.1), e = near('shield', 2.0, 9.4, -5.0), f = near('shield', 2.0, 7.0, -3.4), g = near('shield', 1.6, 5.0, -2.0); d.y += .75; const c = V(2.4, d.y + .5, AXIS + 4.6); return [[a, ...t], [d, c, e, f, g]]; },
+  sensor: s => { const a = s.mid.clone().addScaledVector(s.dir, .9), t = [[2.6, 7.3, -4.0], [3.1, 8.6, -3.0], [2.4, 5.2, -1.6]].map(p => near('shield', ...p)); a.y += .1; a.z += 1.7 * Math.max(0, -s.dir.x) ** 6;   // swing wide of the mount when the sensor faces that way
+    const d = s.mid.clone().addScaledVector(s.dir, 1.1), e = near('shield', 2.0, 9.4, -5.0), f = near('shield', 2.0, 7.0, -3.4); d.y += .75; const c = V(2.4, d.y + .5, AXIS + 4.6); e.y = Math.min(e.y, d.y + .6); return [[a, ...t], [d, c, e, f]]; },
   servo: () => { const c = V(0, 0, 0), t = [V(0, 1.75, AXIS - 1.75), V(.1, .75, AXIS - .2), V(.6, 1.1, AXIS + 2.4), V(1.6, 3.4, -5.6), V(2.1, 5.2, -4.6)], up = [V(0, 6.5, AXIS - 1.7), V(.2, 6.05, AXIS - .4), V(.6, 6.5, AXIS + 2.6), near('shield', 1.6, 3.4, -3.0), near('shield', 2.0, 3.6, -1.7)]; return [t, up]; },
   tft: () => [[V(-3.3, 7.4, -4.6), V(-3.9, 9.4, -5.6), V(-2.3, 12.1, -5.6), V(.6, 12.3, -5.3), V(2.2, 9.6, -5.0), V(1.0, 6.4, -4.6)],
     [near('tft', -2.0, -.1, -3.0), P.frame.face.localToWorld(V(-1.0, -.1, 0)), near('shield', -1.4, 6.2, 1.2), near('shield', -1.2, 5.6, .2), near('shield', -.8, 4.8, -.4), near('shield', -.4, 4.0, -.7)]],
@@ -466,9 +466,8 @@ function strands(part, k) {                          // the rough path of every 
     const along = (way[i + 1] || end).clone().sub(way[i - 1] || mid).normalize(), u = (i + 1) / (way.length + 1);
     const across = l.turn ? (u < .5 ? side.clone().lerp(l.turn, 2 * u) : l.turn.clone().lerp(l.land, 2 * u - 1)) : side.clone().lerp(l.land, u); across.addScaledVector(along, -across.dot(along)).normalize(); return { p, across, lift: along.clone().cross(across) };
   });
-  l.lean = stops[Math.floor(stops.length / 2)].across;
   all.forEach((w, j) => {
-    const s = two ? (Math.floor(j / 2) - 1.5) * .168 + (j % 2 ? .04 : -.04) : (j - (c - 1) / 2) * .165, h = two ? (j % 2 ? .082 : -.082) : 0;
+    const s = two ? (Math.floor(j / 2) - 1.5) * .168 + (j % 2 ? .04 : -.04) : (j - (c - 1) / 2) * .165, h = two ? (j % 2 ? .082 : -.082) : 0; w.slot = [s, h];
     const pts = [w.a, w.a.clone().addScaledVector(dir, .45), ...stops.map((e, i) => e.p.clone().addScaledVector(e.across, s * (1 + .12 * Math.sin(j * 2.1 + i))).addScaledVector(e.lift, h + .035 * Math.sin(j * 4.3 + i * 1.7))), w.b.clone().add(V(0, .5, 0)), w.b];
     w.p = new THREE.CatmullRomCurve3(pts, false, 'centripetal').getSpacedPoints(N - 1);
   });
@@ -479,12 +478,22 @@ function gap(p1, q1, p2, q2) {                       // closest points of two sh
   let s = m > 1e-9 ? cl((b * f - c * e) / m) : 0, t = (b * s + f) / e; if (t < 0) { t = 0; s = cl(-c / a); } else if (t > 1) { t = 1; s = cl((b - c) / a); }
   d0.addScaledVector(d1, s).addScaledVector(d2, -t); return [s, t, d0.length()];
 }
+const tieTurn = new THREE.Matrix4();
+function gather(part, amt) {                         // pull a bundle together where its zip tie goes, each wire into its own slot
+  const all = WIRES.filter(w => w.part === part), m = Math.round(N * (LINKS[part].tieAt || .52)), c = V(0, 0, 0), t = V(0, 0, 0), x = V(0, 0, 0);
+  all.forEach(w => { c.addScaledVector(w.p[m], 1 / all.length); t.add(w.p[m + 5]).sub(w.p[m - 5]); x.addScaledVector(w.p[m], w.slot[0]); }); t.normalize(); x.addScaledVector(c, -all.reduce((n, w) => n + w.slot[0], 0));
+  x.addScaledVector(t, -x.dot(t)).normalize(); const y = t.clone().cross(x);
+  for (const w of all) { d0.copy(c).addScaledVector(x, w.slot[0]).addScaledVector(y, w.slot[1]).sub(w.p[m]); const move = d0.clone(); for (let i = -6; i <= 6; i++) w.p[m + i].addScaledVector(move, amt * (.5 + .5 * Math.cos(i / 7 * Math.PI))); }
+  return { c, turn: tieTurn.makeBasis(x, y, t) };
+}
 function settle(movers) {
   const pairs = [], rest = movers.length < WIRES.length ? WIRES.filter(w => !movers.includes(w)) : [];
   const collect = (u, v, fixed) => { for (let i = 0; i < N - 1; i++) { const p = u.p[i], len = p.distanceTo(u.p[i + 1]); for (let j = 0; j < N - 1; j++) { const r = len + .75, z = v.p[j]; if (Math.abs(p.x - z.x) < r && Math.abs(p.y - z.y) < r && Math.abs(p.z - z.z) < r) pairs.push([u, i, v, j, fixed]); } } };
   movers.forEach((u, a) => { for (let b = a + 1; b < movers.length; b++) collect(u, movers[b], false); rest.forEach(v => collect(u, v, true)); });
   const hold = i => i < 1 || i > N - 2 ? 0 : 1, push = (p, i, amt) => { if (hold(i)) p[i].addScaledVector(d0, amt); };
+  const tied = [...new Set(movers.map(w => w.part))].filter(p => LINKS[p].tie);
   for (let it = 0; it < 22; it++) {
+    tied.forEach(p => gather(p, .5));
     for (const [u, i, v, j, fixed] of pairs) {
       const [s, t, d] = gap(u.p[i], u.p[i + 1], v.p[j], v.p[j + 1]); if (d >= GAP) continue;
       if (d < 1e-4) d0.set(0, 1, 0); else d0.multiplyScalar(1 / d); const m = (GAP - d) * (fixed ? 1 : .5);
@@ -497,16 +506,13 @@ function layWires(only) {
   P.shield.group.updateWorldMatrix(true, false); P.frame.face.updateWorldMatrix(true, false);
   const k = ease((apart - .1) / .75), parts = only ? ['sensor'] : Object.keys(LINKS), movers = WIRES.filter(w => parts.includes(w.part));
   parts.forEach(p => strands(p, k)); settle(movers);
-  for (const w of movers) { w.curve = new THREE.CatmullRomCurve3(w.p, false, 'centripetal'); w.curve.arcLengthDivisions = 60; w.mesh.geometry.dispose(); w.mesh.geometry = new THREE.TubeGeometry(w.curve, 110, R, 9); }
-  for (const part of parts) {                        // a zip tie around the middle of the bundle
-    const l = LINKS[part]; if (!l.tie) continue; const all = WIRES.filter(w => w.part === part), m = Math.round(N * .52), c = V(0, 0, 0), t = V(0, 0, 0);
-    all.forEach(w => { c.addScaledVector(w.p[m], 1 / all.length); t.add(w.p[m + 1]).sub(w.p[m - 1]); }); t.normalize();
-    const x = l.lean.clone().addScaledVector(t, -l.lean.dot(t)).normalize(), y = t.clone().cross(x); let a = 0, b = 0;
-    all.forEach(w => { let best = 9; for (let i = m - 7; i <= m + 7; i++) { d2.subVectors(w.p[i], c); const off = Math.abs(d2.dot(t)); if (off < best) { best = off; d1.copy(d2); } } a = Math.max(a, Math.abs(d1.dot(x))); b = Math.max(b, Math.abs(d1.dot(y))); }); a += R + .05; b += R + .05;
+  for (const part of parts) {                        // then hold each zip tie there
+    const l = LINKS[part]; if (!l.tie) continue; const { c, turn } = gather(part, 1); l.tie.position.copy(c); l.tie.quaternion.setFromRotationMatrix(turn);
+    if (l.sized) continue; l.sized = true; const all = WIRES.filter(w => w.part === part), [a, b] = [0, 1].map(n => Math.max(...all.map(w => Math.abs(w.slot[n]))) + R + .05);   // one size, like a real one
     const loop = Array.from({ length: 20 }, (_, i) => { const r = i / 20 * Math.PI * 2, f = v => Math.sign(v) * Math.abs(v) ** .55; return V(f(Math.cos(r)) * a, f(Math.sin(r)) * b, 0); });
-    l.ring.geometry.dispose(); l.ring.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(loop, true), 40, .035, 6, true); l.ring.scale.z = 2.6; l.knot.position.set(0, b + .1, 0); l.tail.position.set(.02, b + .08, 0); l.tail.rotation.z = -.5;
-    l.tie.position.copy(c); l.tie.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, t));
+    l.ring.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(loop, true), 40, .035, 6, true); l.ring.scale.z = 2.6; l.knot.position.set(0, b + .1, 0); l.tail.position.set(.02, b + .08, 0); l.tail.rotation.z = -.5;
   }
+  for (const w of movers) { w.curve = new THREE.CatmullRomCurve3(w.p, false, 'centripetal'); w.curve.arcLengthDivisions = 60; w.mesh.geometry.dispose(); w.mesh.geometry = new THREE.TubeGeometry(w.curve, 110, R, 9); }
 }
 const tags = () => $('tags').classList.toggle('on', apart > .6 && !picked);   // hidden up close, where they would cover the part
 function arrange() {
