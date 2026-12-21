@@ -22,14 +22,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('slideDir')==='back')d.classList.add('from-left');sessionStorage.removeItem('slideDir');if(history.length===1&&document.referrer.indexOf(location.origin+'/')===0)sessionStorage.setItem('introSeen','1');if(sessionStorage.getItem('introSeen')!=='1')d.classList.add('intro');}catch(e){}})();</script>
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(history.length===1&&document.referrer.indexOf(location.origin+'/')===0)sessionStorage.setItem('introSeen','1');if(sessionStorage.getItem('introSeen')!=='1')d.classList.add('intro');}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/style.css">
   <style>
-    .fsm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0; }
+    .fsm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .fsm .st { font-family: var(--mono); font-size: .75rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); }
     .fsm .st.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
     .fsm .ar { color: var(--muted); font-family: var(--mono); }
-    .decoder { padding: 20px; margin: 18px 0; }
+    .decoder { padding: 20px; }
     .decoder .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .decoder input { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; width: 9ch; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: transparent; color: var(--accent-text); text-transform: uppercase; }
     .decoder input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -43,7 +43,7 @@
     .decoder .field.op { border-color: var(--accent); } .decoder .field.op b { color: var(--accent-text); }
     .decoder .asm { font-family: var(--mono); font-size: 1.2rem; font-weight: 700; margin: 16px 0 4px; color: var(--accent-text); }
     .decoder .what { color: var(--muted); }
-    .sim { padding: 20px; margin: 18px 0; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 20px; }
+    .sim { padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 20px; }
     .sim .prog { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: .76rem; max-height: 470px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; }
     .sim .prog li { display: grid; grid-template-columns: 2.2em 5.4em 10.5em minmax(0, 1fr); align-items: center; gap: 8px; padding: 5px 10px; border-bottom: 1px dashed var(--line); transition: background .15s; }
     .sim .prog li:last-child { border-bottom: 0; }
@@ -70,7 +70,7 @@
     .sim .ctl button:disabled { opacity: .4; cursor: default; }
     .sim .msg { font-size: .85rem; color: var(--muted); margin-top: 12px; min-height: 3em; }
     .sim .msg b { color: var(--accent-text); }
-    .vlinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .vlinks { display: flex; flex-wrap: wrap; gap: 8px; }
     @media (max-width: 760px) {
       .sim { grid-template-columns: 1fr; }
       .sim .prog { max-height: 340px; }

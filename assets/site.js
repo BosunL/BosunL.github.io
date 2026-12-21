@@ -69,7 +69,7 @@
   const srcOf = el => {
     if (el.dataset.zoom) return { src: el.dataset.zoom, alt: el.dataset.alt };
     const img = el.tagName === 'IMG' ? el : el.querySelector('img');
-    return img ? { src: img.dataset.full || img.src, alt: img.alt } : null;
+    return img ? { src: img.src, alt: img.alt } : null;
   };
   let set = [], at = 0;
   const show = i => {
