@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <title>Finding Camouflaged People | Olatunbosun Lapite</title>
   <meta name="description" content="Improving person detection under visual camouflage with image processing, multi-view fusion, and shape constraints.">
   <link rel="canonical" href="https://bosunl.github.io/projects/camouflage-detection">
@@ -77,7 +77,7 @@
             <a class="btn" href="https://github.com/gquar/camouflaged-person-detection" target="_blank" rel="noopener">show code ↗</a>
           </div>
         </div>
-        <div class="art"><img src="../assets/img/camouflage.svg" alt="Cartoon of two people painted to match a striped wall, each outlined by a detection box"></div>
+        <div class="art"><img src="../assets/img/thumbnails/camouflage.svg" alt="Cartoon of two people painted to match a striped wall, each outlined by a detection box"></div>
       </header>
 
       <div class="facts">
@@ -106,7 +106,7 @@
         <h2>What happens when people are painted into the wall?</h2>
         <p>This was our final project for ECE 488: Fundamental Image Processing. Our research question was simple: how can image processing improve person detection when subjects blend into complex backgrounds?</p>
         <p>To test it, we used photos of Liu Bolin's body-painted performers, who are painted to match the shelves, walls, and murals behind them. They are a hard, honest test: everything a detector normally relies on is deliberately hidden.</p>
-        <figure class="wide-fig" style="max-width: 720px"><img style="background: none" width="1200" height="900" loading="lazy" decoding="async" src="../assets/img/camo/photo-18.jpg" alt="Photo 18: two people on low blocks, painted head to toe in stripes that match the striped wall behind them" data-zoom><figcaption class="figcap">Photo 18: two performers painted to match the <b>striped wall</b> behind them. Photo © Liu Bolin.</figcaption></figure>
+        <figure class="wide-fig" style="max-width: 720px"><img style="background: none" width="1200" height="900" loading="lazy" decoding="async" src="../assets/img/camouflage/photo-18.jpg" alt="Photo 18: two people on low blocks, painted head to toe in stripes that match the striped wall behind them" data-zoom><figcaption class="figcap">Photo 18: two performers painted to match the <b>striped wall</b> behind them. Photo © Liu Bolin.</figcaption></figure>
         <ul class="goals">
           <li>Measure how well classical and modern detectors handle camouflage</li>
           <li>Find out which visual cues help or hurt detection</li>
@@ -157,8 +157,8 @@
         </div>
         <p>These patterns pointed to four fixes: strengthen faint features, reduce background clutter, enlarge small figures, and reject portrait look-alikes.</p>
         <div class="pair">
-          <figure><img width="1285" height="962" loading="lazy" decoding="async" src="../assets/img/camo/shape-before.jpg?v=2" alt="Photo 16 before shape filtering: the detector boxes a portrait on the wall" data-zoom><figcaption>Before: YOLOX-M boxes the <b>portrait on the wall</b> as a person.</figcaption></figure>
-          <figure><img width="1285" height="962" loading="lazy" decoding="async" src="../assets/img/camo/shape-after.jpg?v=2" alt="Photo 16 after the wide portrait box is removed" data-zoom><figcaption>After the shape check: the wide portrait box is gone. The small performer is still missed.</figcaption></figure>
+          <figure><img width="1285" height="962" loading="lazy" decoding="async" src="../assets/img/camouflage/shape-before.jpg?v=2" alt="Photo 16 before shape filtering: the detector boxes a portrait on the wall" data-zoom><figcaption>Before: YOLOX-M boxes the <b>portrait on the wall</b> as a person.</figcaption></figure>
+          <figure><img width="1285" height="962" loading="lazy" decoding="async" src="../assets/img/camouflage/shape-after.jpg?v=2" alt="Photo 16 after the wide portrait box is removed" data-zoom><figcaption>After the shape check: the wide portrait box is gone. The small performer is still missed.</figcaption></figure>
         </div>
       </section>
 
@@ -167,10 +167,10 @@
         <h2>Show the detector several versions of the same photo</h2>
         <p>We kept YOLOX-M fixed and ran it on filtered versions of each photo: CLAHE for local contrast, Gaussian blur to calm busy textures, and gamma brightening for faint midtones. Filters can erase useful detail on their own, so instead of picking one, we fused the boxes from every view, adapting weighted boxes fusion. Then a body-shape check removed boxes too wide to be a standing person.</p>
         <div class="pair">
-          <figure><img width="1400" height="1050" loading="lazy" decoding="async" src="../assets/img/camo/detection-photo3-original.jpg" alt="Photo 3, original, with reference and proposal boxes" data-zoom><figcaption>Photo 3, original: the child's box scores <b>0.166</b>.</figcaption></figure>
-          <figure><img width="1400" height="1050" loading="lazy" decoding="async" src="../assets/img/camo/detection-photo3-clahe.jpg" alt="Photo 3 after CLAHE contrast enhancement" data-zoom><figcaption>After CLAHE: the same box scores <b>0.613</b>.</figcaption></figure>
-          <figure><img width="1211" height="1400" loading="lazy" decoding="async" src="../assets/img/camo/detection-original.jpg" alt="Photo 20, original produce display" data-zoom><figcaption>Photo 20, original: the performer scores <b>0.104</b>.</figcaption></figure>
-          <figure><img width="1211" height="1400" loading="lazy" decoding="async" src="../assets/img/camo/detection-gaussian.jpg" alt="Photo 20 after Gaussian smoothing" data-zoom><figcaption>After Gaussian smoothing: <b>0.476</b>.</figcaption></figure>
+          <figure><img width="1400" height="1050" loading="lazy" decoding="async" src="../assets/img/camouflage/detection-photo3-original.jpg" alt="Photo 3, original, with reference and proposal boxes" data-zoom><figcaption>Photo 3, original: the child's box scores <b>0.166</b>.</figcaption></figure>
+          <figure><img width="1400" height="1050" loading="lazy" decoding="async" src="../assets/img/camouflage/detection-photo3-clahe.jpg" alt="Photo 3 after CLAHE contrast enhancement" data-zoom><figcaption>After CLAHE: the same box scores <b>0.613</b>.</figcaption></figure>
+          <figure><img width="1211" height="1400" loading="lazy" decoding="async" src="../assets/img/camouflage/detection-original.jpg" alt="Photo 20, original produce display" data-zoom><figcaption>Photo 20, original: the performer scores <b>0.104</b>.</figcaption></figure>
+          <figure><img width="1211" height="1400" loading="lazy" decoding="async" src="../assets/img/camouflage/detection-gaussian.jpg" alt="Photo 20 after Gaussian smoothing" data-zoom><figcaption>After Gaussian smoothing: <b>0.476</b>.</figcaption></figure>
         </div>
         <p class="figcap">Green marks the reference box; orange marks the model's proposal.</p>
         <p>Neither filter is a reliable detector on its own: each one also lost some original detections. That's why the final pipeline fuses boxes from the original, Gaussian, and gamma views. Overlapping boxes (IoU ≥ 0.55) are merged by confidence, and fused boxes scoring 0.30 or more are kept. The shape check then rejects any box wider than 0.934 times its height, a limit chosen from the development photos.</p>
@@ -187,7 +187,7 @@
             </tbody>
           </table>
         </div>
-        <figure class="wide-fig"><img width="1400" height="632" loading="lazy" decoding="async" src="../assets/img/camo/detection-results.jpg" alt="Chart of hits and false boxes for each pipeline configuration" data-zoom><figcaption class="figcap">Hits and false boxes as each step is added.</figcaption></figure>
+        <figure class="wide-fig"><img width="1400" height="632" loading="lazy" decoding="async" src="../assets/img/camouflage/detection-results.jpg" alt="Chart of hits and false boxes for each pipeline configuration" data-zoom><figcaption class="figcap">Hits and false boxes as each step is added.</figcaption></figure>
         <p>Gaussian fusion added two hits, gamma added one, and the shape check removed two false boxes, all while keeping every one of the 11 original hits. Not every idea worked: sharpening, zooming, strips, and mirrored views either sharpened the clutter too or added false boxes.</p>
       </section>
 
@@ -207,8 +207,8 @@
             </tbody>
           </table>
         </div>
-        <figure class="wide-fig"><img width="1400" height="585" loading="lazy" decoding="async" src="../assets/img/camo/photo-8-segmentation.jpg" alt="Photo 8: manual trace, pose transfer, and Photoshop masks overlaid on the photo" data-zoom><figcaption class="figcap">Photo 8 (<i>Panda</i>): pose transfer from Photo 7 reached <b>0.930 IoU</b>, versus 0.393 for raw GrabCut.</figcaption></figure>
-        <figure class="wide-fig"><img width="1400" height="445" loading="lazy" decoding="async" src="../assets/img/camo/photo-24-segmentation.jpg" alt="Photo 24: raised-arms pose, with pose transfer and Photoshop masks" data-zoom><figcaption class="figcap">Photo 24: an upright template reached only <b>0.707</b> and missed the raised arms. Photoshop, clipped to the box, reached 0.983.</figcaption></figure>
+        <figure class="wide-fig"><img width="1400" height="585" loading="lazy" decoding="async" src="../assets/img/camouflage/photo-8-segmentation.jpg" alt="Photo 8: manual trace, pose transfer, and Photoshop masks overlaid on the photo" data-zoom><figcaption class="figcap">Photo 8 (<i>Panda</i>): pose transfer from Photo 7 reached <b>0.930 IoU</b>, versus 0.393 for raw GrabCut.</figcaption></figure>
+        <figure class="wide-fig"><img width="1400" height="445" loading="lazy" decoding="async" src="../assets/img/camouflage/photo-24-segmentation.jpg" alt="Photo 24: raised-arms pose, with pose transfer and Photoshop masks" data-zoom><figcaption class="figcap">Photo 24: an upright template reached only <b>0.707</b> and missed the raised arms. Photoshop, clipped to the box, reached 0.983.</figcaption></figure>
         <p class="figcap">Left to right: the hand-traced reference, then each method's mask. The yellow rectangle is the box every method was given.</p>
         <p>Pose transfer beat Photoshop on two of four photos, but one template can't fit every body position: an arms-down outline can't match a performer with raised arms. Segmentation also depends on a good box. Widening every box to 125% dropped mean GrabCut IoU from 0.511 to 0.414 across 216 method-and-box tests.</p>
       </section>
@@ -224,7 +224,7 @@
         </ul>
         <p>Team: Sidak Singh led bounding-box detection and detector analysis. Gabe Quarranttey led segmentation, the Photoshop comparisons, and all four hand-traced masks. I selected the photos, ranked their difficulty, and worked on the detection pipeline.</p>
         <figure class="media" id="poster">
-          <img width="2400" height="1600" loading="lazy" decoding="async" src="../assets/img/camouflage-poster.jpg" alt="Research poster: Improving Person Detection Under Visual Camouflage" data-zoom>
+          <img width="2400" height="1600" loading="lazy" decoding="async" src="../assets/img/camouflage/poster.jpg" alt="Research poster: Improving Person Detection Under Visual Camouflage" data-zoom>
           <figcaption>Final poster, ECE 488 · click to enlarge · <a href="../media/camouflage-poster.pdf" download style="color: var(--accent-text)">download PDF ↓</a> · <a href="https://github.com/gquar/camouflaged-person-detection" target="_blank" rel="noopener" style="color: var(--accent-text)">code ↗</a></figcaption>
         </figure>
       </section>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <title>SAURS: Ultrasonic Radar | Olatunbosun Lapite</title>
   <meta name="description" content="SAURS: a servo-actuated ultrasonic radar system built on an Arduino Uno.">
   <link rel="canonical" href="https://bosunl.github.io/projects/saurs">
@@ -24,8 +24,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
   <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(history.length===1&&document.referrer.indexOf(location.origin+'/')===0)sessionStorage.setItem('introSeen','1');if(sessionStorage.getItem('introSeen')!=='1')d.classList.add('intro');}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/saurs.css">
-  <script type="importmap">{"imports":{"three":"../assets/three/three.module.min.js"}}</script>
+  <link rel="stylesheet" href="../assets/saurs/saurs.css">
+  <script type="importmap">{"imports":{"three":"../assets/saurs/three/three.module.min.js"}}</script>
   <style>
     .demo { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: center; max-width: 860px; }
     .parts { display: grid; gap: 10px; }
@@ -86,7 +86,7 @@
             <a class="btn" href="https://github.com/BosunL/SAURS" target="_blank" rel="noopener">show code ↗</a>
           </div>
         </div>
-        <div class="art"><img src="../assets/img/saurs.svg" alt="Cartoon of a radar screen with a sweep line and detected dots"></div>
+        <div class="art"><img src="../assets/img/thumbnails/saurs.svg" alt="Cartoon of a radar screen with a sweep line and detected dots"></div>
       </header>
 
       <div class="facts">
@@ -200,7 +200,7 @@
         <h2>Watch it sweep</h2>
         <div class="demo">
           <div class="yt vertical" data-youtube="https://youtube.com/shorts/aYHwLAtW1BY" data-title="SAURS radar demo">
-            <div class="ph" style="background-image:url('../assets/img/saurs-demo-poster.jpg')">
+            <div class="ph" style="background-image:url('../assets/img/saurs/demo-poster.jpg')">
               <div>
                 <div class="play"><svg viewBox="0 0 24 24" fill="#0B0B0B"><path d="M6 4l14 8-14 8z"/></svg></div>
                 <div class="label">play demo</div>
@@ -245,7 +245,7 @@
     // The 3D model is a bigger download, so fetch it only when it is about to come into view
     new IntersectionObserver((es, io) => {
       if (!es.some(e => e.isIntersecting)) return; io.disconnect();
-      import('../assets/saurs-3d.js').catch(e => { const f = document.getElementById('s3-fail'); if (f && !document.querySelector('.s3.off')) f.textContent = 'The 3D model didn’t load. Try refreshing the page.'; console.error(e); });
+      import('../assets/saurs/saurs-3d.js').catch(e => { const f = document.getElementById('s3-fail'); if (f && !document.querySelector('.s3.off')) f.textContent = 'The 3D model didn’t load. Try refreshing the page.'; console.error(e); });
     }, { rootMargin: '600px' }).observe(document.querySelector('.s3'));
   </script>
   <!-- Visit counts: GoatCounter (no cookies). Stats are private; sign in at bosunl.goatcounter.com -->

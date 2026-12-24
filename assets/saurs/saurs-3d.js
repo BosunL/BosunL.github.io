@@ -1,4 +1,4 @@
-// The 3D model of SAURS. Built with three.js (assets/three), and loaded only when a visitor scrolls near it.
+// The 3D model of SAURS. Built with three.js (the three folder here), and loaded only when a visitor scrolls near it.
 import * as THREE from 'three';
 import { OrbitControls } from './three/OrbitControls.js';
 import { RoundedBoxGeometry } from './three/RoundedBoxGeometry.js';
