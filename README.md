@@ -24,7 +24,7 @@ My personal portfolio. I'm an Electrical and Computer Engineering student at Pri
 | 04 | [SAURS: Ultrasonic Radar](https://bosunl.github.io/projects/saurs) | An Arduino radar that sweeps 180° and maps nearby objects live, with a 3D model you can take apart and a playable radar |
 | 05 | [PUnC: 16-Bit Microprocessor](https://bosunl.github.io/projects/punc) | A Verilog computer running LC-3, with a live instruction decoder and a step-through program runner |
 | 06 | [Chat126](https://bosunl.github.io/projects/chat126) | A character-level Markov language model, with a text generator you can try |
-| 07 | [Atomic Nature of Matter](https://bosunl.github.io/projects/atomic-nature-of-matter) | Estimating Avogadro's number by tracking beads in microscope video, with a live bead tracker |
+| 07 | [Atomic Nature of Matter](https://bosunl.github.io/projects/atomic-nature-of-matter) | Estimating Avogadro's number by tracking beads in a microscope video, with a live bead tracker |
 
 ## How it's built
 
@@ -75,6 +75,6 @@ To add photos to the gallery, put the image in `photos/`, then add an entry to t
 
 ## Credits
 
-Project work was done with collaborators credited on each case-study page. The camouflage photos are by artist Liu Bolin, used for research and credited on that page.
+Project work was done with collaborators credited on each case-study page.
 
 © Olatunbosun Lapite. All rights reserved.
