@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <title>SEA-VQA: Testing AI on Kenyan Culture | Olatunbosun Lapite</title>
   <meta name="description" content="SEA-VQA: auditing vision-language models on Kenyan cultural images in Swahili, English, and Ateso.">
   <link rel="canonical" href="https://bosunl.github.io/projects/sea-vqa">
@@ -92,7 +92,7 @@
             <a class="btn" href="https://github.com/BosunL/SEA-VQA" target="_blank" rel="noopener">show code ↗</a>
           </div>
         </div>
-        <div class="art"><img src="../assets/img/sea-vqa.svg" alt="Cartoon of a photo card showing Kenya filled with its flag, next to a multiple-choice question"></div>
+        <div class="art"><img src="../assets/img/thumbnails/sea-vqa.svg" alt="Cartoon of a photo card showing Kenya filled with its flag, next to a multiple-choice question"></div>
       </header>
 
       <div class="facts">
@@ -133,12 +133,12 @@
         <h2>Over 1,000 photos, captioned with what they mean</h2>
         <p>We captured more than 1,000 culturally relevant images across Kenya, aiming to cover the categories used by CVQA. We captioned a portion of them in multiple languages, describing each image's location, visual content, and cultural significance. Those captions became the ground truth for writing questions.</p>
         <div class="photo-strip">
-          <img width="1000" height="666" loading="lazy" decoding="async" src="../assets/img/sea/1.jpg" alt="A man painting a wooden fishing boat" data-zoom>
-          <img width="1000" height="666" loading="lazy" decoding="async" src="../assets/img/sea/2.jpg" alt="A vendor spreading small fish to dry in the sun" data-zoom>
-          <img width="1000" height="666" loading="lazy" decoding="async" src="../assets/img/sea/3.jpg" alt="A row of parked boda boda motorcycles" data-zoom>
-          <img width="1000" height="666" loading="lazy" decoding="async" src="../assets/img/sea/4.jpg" alt="A red M-Pesa and Coca-Cola kiosk by the road" data-zoom>
-          <img width="1000" height="666" loading="lazy" decoding="async" src="../assets/img/sea/5.jpg" alt="Birds perched on a metal bridge over a lake" data-zoom>
-          <img width="1000" height="561" loading="lazy" decoding="async" src="../assets/img/sea/6.jpg" alt="Baskets of grains and beans at a market stall" data-zoom>
+          <img width="1000" height="666" loading="lazy" decoding="async" src="../assets/img/sea-vqa/1.jpg" alt="A man painting a wooden fishing boat" data-zoom>
+          <img width="1000" height="666" loading="lazy" decoding="async" src="../assets/img/sea-vqa/2.jpg" alt="A vendor spreading small fish to dry in the sun" data-zoom>
+          <img width="1000" height="666" loading="lazy" decoding="async" src="../assets/img/sea-vqa/3.jpg" alt="A row of parked boda boda motorcycles" data-zoom>
+          <img width="1000" height="666" loading="lazy" decoding="async" src="../assets/img/sea-vqa/4.jpg" alt="A red M-Pesa and Coca-Cola kiosk by the road" data-zoom>
+          <img width="1000" height="666" loading="lazy" decoding="async" src="../assets/img/sea-vqa/5.jpg" alt="Birds perched on a metal bridge over a lake" data-zoom>
+          <img width="1000" height="561" loading="lazy" decoding="async" src="../assets/img/sea-vqa/6.jpg" alt="Baskets of grains and beans at a market stall" data-zoom>
         </div>
         <p class="figcap">A few of the images we captured for the dataset. Click to enlarge.</p>
       </section>
@@ -148,7 +148,7 @@
         <h2>Wrong answers that are almost right</h2>
         <p>From 14 selected images we wrote 50 questions, each with four answer choices, and translated them into Swahili, English, and Ateso. The captions told us the correct answer. For the wrong answers, we picked objects that look similar or come from similar cultures, so a model can't pass by spotting the one obviously different option.</p>
         <p>Here are two questions from one of our example images. Try them:</p>
-        <figure class="media narrow"><img width="720" height="478" loading="lazy" decoding="async" src="../assets/img/sea-vqa-example.jpg" alt="Two people wearing fringed sisal skirts dyed pink and blue" data-zoom><figcaption>Example image from the dataset</figcaption></figure>
+        <figure class="media narrow"><img width="720" height="478" loading="lazy" decoding="async" src="../assets/img/sea-vqa/example.jpg" alt="Two people wearing fringed sisal skirts dyed pink and blue" data-zoom><figcaption>Example image from the dataset</figcaption></figure>
 
         <div class="panel quiz" data-quiz>
           <div class="label">Question 1</div>
@@ -259,7 +259,7 @@ Answer:</pre>
         </ul>
         <p>We worked within real limits: every model ran on our laptops' GPUs, and each one took upward of 30 minutes to answer the full question set. Team: Ashley Meier (Princeton), Olatunbosun Lapite (Princeton), and Amakalu Vitalis (Maseno University). The project was part of GLS 347, a joint Princeton and Maseno University research program supported by PIIRS.</p>
         <figure class="media" id="poster" style="max-width:640px">
-          <img width="1700" height="2403" loading="lazy" decoding="async" src="../assets/img/sea-vqa-poster.jpg" alt="Research poster: SEA-VQA, Visual Question Answering for Kenyan Cultures Across Swahili, English, and Ateso" data-zoom>
+          <img width="1700" height="2403" loading="lazy" decoding="async" src="../assets/img/sea-vqa/poster.jpg" alt="Research poster: SEA-VQA, Visual Question Answering for Kenyan Cultures Across Swahili, English, and Ateso" data-zoom>
           <figcaption>Final poster, Jul 2026 · click to enlarge · <a href="../media/sea-vqa-poster.pdf" download style="color: var(--accent-text)">download PDF ↓</a> · <a href="https://github.com/BosunL/SEA-VQA" target="_blank" rel="noopener" style="color: var(--accent-text)">code ↗</a></figcaption>
         </figure>
       </section>

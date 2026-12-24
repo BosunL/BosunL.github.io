@@ -1,1 +1,5 @@
 .DS_Store
+
+# Local only: demo pages and app settings that aren't part of the live site
+_demos/
+.claude/
