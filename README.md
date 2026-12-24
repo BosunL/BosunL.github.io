@@ -39,7 +39,8 @@ My personal portfolio. I'm an Electrical and Computer Engineering student at Pri
 
 ```
 .
-├── index.html, projects.html, resume.html, personal.html, contact.html, 404.html
+├── index.html            the home page
+├── pages/                projects, resume, personal, contact, and the 404 page
 ├── resume.pdf            the resume shown on the site
 ├── projects/             one page per case study
 ├── assets/
@@ -56,7 +57,7 @@ My personal portfolio. I'm an Electrical and Computer Engineering student at Pri
 └── _config.yml           GitHub Pages settings
 ```
 
-Page and PDF addresses are shared outside this repo, so keep those file names and folders the same.
+Page and PDF addresses are shared outside this repo, so keep those file names and folders the same. The `permalink` line at the top of each file in `pages/` sets its address: `pages/resume.html` opens at `/resume`, not `/pages/resume`.
 
 ## Updating the site
 
@@ -66,11 +67,11 @@ Page and PDF addresses are shared outside this repo, so keep those file names an
 
 | To change | Replace, keeping the same name |
 |---|---|
-| Resume | `resume.pdf`, then update the highlights and the "updated" date in `resume.html`, and the date in `index.html` |
+| Resume | `resume.pdf`, then update the highlights and the "updated" date in `pages/resume.html`, and the date in `index.html` |
 | Headshot | `assets/img/headshot-square.jpg` (600 × 600, home page) and `assets/img/headshot-large.jpg` (about 1400 px wide, opens on click) |
 | A paper or poster | the matching PDF in `media/`; posters also have a picture in `assets/img/` |
 
-To add photos to the gallery, put the image in `photos/`, then add an entry to the `photo-list` block near the bottom of `personal.html` with its file name, shape (`L` for landscape or `P` for portrait), and caption. For a faster camera print, also save a small copy under the same name: `sips -Z 560 photos/p51.jpg --out photos/small/p51.jpg`.
+To add photos to the gallery, put the image in `photos/`, then add an entry to the `photo-list` block near the bottom of `pages/personal.html` with its file name, shape (`L` for landscape or `P` for portrait), and caption. For a faster camera print, also save a small copy under the same name: `sips -Z 560 photos/p51.jpg --out photos/small/p51.jpg`.
 
 ## Credits
 
