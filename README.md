@@ -75,6 +75,6 @@ To add photos to the gallery, put the image in `photos/`, then add an entry to t
 
 ## Credits
 
-Project work was done with collaborators credited on each case-study page.
+Project work done with collaborators is credited on each case-study page.
 
 © Olatunbosun Lapite. All rights reserved.
