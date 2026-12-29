@@ -120,7 +120,7 @@
           <div class="panel"><span class="pill accent">OPEN-METEO</span><h4>Weather</h4><p>Daily temperature, rain, humidity, and wind at each site, plus rain averaged over the whole upstream basin.</p></div>
           <div class="panel"><span class="pill">WATER QUALITY PORTAL</span><h4>Lab results</h4><p>Phosphorus, E. coli, and turbidity results from USGS, EPA, and state agencies at the stations on the same river.</p></div>
         </div>
-        <p>The measured microplastics come from three USGS studies of rivers around the Great Lakes, Milwaukee, and the Northeast, sampled between 2014 and 2018. River flow comes from USGS and State of Colorado gauges.</p>
+        <p>The measured microplastics come from three USGS studies of rivers around the Great Lakes, Milwaukee, and the Northeast, sampled between 2014 and 2018. River flow and height come from USGS and State of Colorado gauges. NOAA adds the height where flooding starts on seven of the eight traced rivers, plus rain and temperature measured at a weather station near each site.</p>
         <div class="callout">
           <div class="label">Measured and demo data</div>
           <p>The dashboard opens on the measured USGS samples. A switch shows demo data for eight sites instead, where the rivers, weather, and lab results are real, but the 239 microplastic and nanoplastic samples are randomly generated placeholders until EcoExposure field data is available. The two sets never mix, and no conclusion about plastics can be drawn from the demo values.</p>
@@ -173,7 +173,7 @@
           <li><strong>One row per measurement:</strong> each result is stored with an assay ID instead of in its own column, so adding a new assay, such as phosphate, is one line in a config file and needs no database change.</li>
           <li><strong>Honest demo values:</strong> it would be easy to make fake plastics rise after rain and show an impressive chart, but that chart would only rediscover what was planted. Instead, a test plants a known 3-day lag in synthetic data and checks that the analysis finds it, then checks that it finds nothing in random data.</li>
         </ul>
-        <p>63 automated tests cover data validation, river geometry, unit handling, the lag analysis, and the pipeline. They make no network calls, and GitHub Actions runs them on Python 3.12 and 3.13 for every push.</p>
+        <p>67 automated tests cover data validation, river geometry, unit handling, the lag analysis, the flood and weather records, and the pipeline. They make no network calls, and GitHub Actions runs them on Python 3.12 and 3.13 for every push.</p>
       </section>
 
       <section class="chapter" id="dashboard">
@@ -183,14 +183,14 @@
         <ul class="goals">
           <li><strong>Home:</strong> an animated river network. Pick a river, drop particles on it, and watch them travel down to the sampling site.</li>
           <li><strong>Map:</strong> all 53 locations USGS sampled, with each sample's particle types and sizes. Eight sites are also traced upstream, with their tributaries and monitoring stations.</li>
-          <li><strong>Site timeline:</strong> a site's samples lined up with river flow, rain, and temperature, plus upstream lab results for phosphorus, E. coli, and turbidity.</li>
+          <li><strong>Site timeline:</strong> a site's samples lined up with river flow, river height, rain, and temperature, plus upstream lab results for phosphorus, E. coli, and turbidity. Days when the river reached NOAA's flood level are shaded, and a switch swaps the modeled weather for a nearby NOAA station.</li>
           <li><strong>Relationships:</strong> how low-flow and runoff samples compare across 46 rivers. With demo data, it checks whether a measurement follows the weather by 0 to 14 days.</li>
           <li><strong>Data:</strong> every sample in one place, plus when each source was last fetched. The public site is read-only, and field data is imported in a separate local version.</li>
         </ul>
         <div class="shots two">
           <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/home.jpg?v=4" alt="Home page: the Cuyahoga River network drawn in blue, with an orange dot at the sampling site and a row of eight rivers below" data-zoom><figcaption>Home: the Cuyahoga River, traced 53 km upstream. Click anywhere on the river, and a particle follows the real channel down to the sampling site.</figcaption></figure>
           <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/map-site.jpg?v=4" alt="Map of the Cuyahoga River beside the details of one USGS sample: 7.30 particles per cubic meter, mostly fibers and lines" data-zoom><figcaption>Map: a USGS sample from the Cuyahoga River, with its particle types and sizes. The shaded area is the 1,827 km² basin that drains to the site, and the dots are monitoring stations.</figcaption></figure>
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/timeline.jpg?v=4" alt="Site timeline: three measured microplastic samples from 2014 above river flow, rain, and air temperature, with striped areas where there are no samples" data-zoom><figcaption>Site timeline: the three Cuyahoga samples lined up with river flow, rain, and temperature. Striped areas show where there are no samples.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/timeline.jpg?v=5" alt="Site timeline: three measured microplastic samples from 2014 above river flow, river height with dashed flood levels, rain, and air temperature, with striped areas where there are no samples" data-zoom><figcaption>Site timeline: the three Cuyahoga samples lined up with river flow, river height, rain, and temperature. The dashed lines are NOAA flood levels. The river reached flood level on two days, but no sample was taken on either one.</figcaption></figure>
           <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/relationships.jpg?v=4" alt="Relationships page: every low-flow and runoff sample on one scale, then each river's two medians joined by a line" data-zoom><figcaption>Relationships: runoff samples were higher in 27 of the 43 rivers with both kinds of visit. Each river has only a few samples, so this is a reason to look closer, not proof.</figcaption></figure>
         </div>
       </section>
@@ -218,10 +218,10 @@
       <section class="chapter" id="status">
         <div class="label">06 · Status</div>
         <h2>A working prototype</h2>
-        <p>The dashboard is live, with measured USGS samples, river tracing, river flow, weather, and lab results. Connecting to the EcoExposure platform is next. Until then, a validated CSV import stands in, and it keeps demo and real data in separate datasets.</p>
+        <p>The dashboard is live, with measured USGS samples, river tracing, river flow, NOAA flood levels, weather, and lab results. Connecting to the EcoExposure platform is next. Until then, a validated CSV import stands in, and it keeps demo and real data in separate datasets.</p>
         <p>What it can't do yet:</p>
         <ul class="goals">
-          <li><strong>Catch every storm:</strong> the weather comes from a coarse model, so it can miss a local storm, especially over a small basin.</li>
+          <li><strong>Catch every storm:</strong> the modeled weather is coarse, so it can miss a local storm. The NOAA stations measure real rain, but they are 7 to 27 km from the sites, so they can miss one too.</li>
           <li><strong>Give exact station distances:</strong> distances along the river are accurate to about one river segment, and tracing stops 50 km upstream.</li>
           <li><strong>Work outside the US:</strong> the river network and lab data only cover the US.</li>
         </ul>
