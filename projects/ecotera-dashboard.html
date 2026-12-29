@@ -129,32 +129,42 @@
 
       <section class="chapter" id="how">
         <div class="label">03 · How it works</div>
-        <h2>A slow pipeline and a fast dashboard</h2>
-        <p>The work happens in two stages. A pipeline fetches everything from the public APIs once and saves it to a SQLite database. The dashboard only reads saved data, so it opens quickly and a service outage can't break a demo.</p>
+        <h2>Slow to gather, fast to load</h2>
+        <p>The work happens in three stages. First, scripts fetch everything from the public sources. Then it's saved in one of two ways. Data for the eight traced sites goes into a SQLite database, where field samples are checked first, and is then exported to data files. The measured USGS samples, river gauge readings, and NOAA records are saved straight to data files, along with weather and lab results from the same dates as the measured samples.</p>
+        <p>The live site only reads those files, so its pages load quickly, and an outage at one of the data sources can't break it. Streamlit hosts the site, and each visitor's browser draws the maps and charts.</p>
         <div class="panel diagram">
-          <svg viewBox="0 0 700 330" role="img" aria-label="Flow diagram. Stage 1, the pipeline: field samples are validated and saved to a SQLite database, along with USGS river tracing, Open-Meteo weather, and Water Quality Portal lab results. Stage 2, the dashboard: Streamlit reads the database and draws the maps and charts in the browser.">
+          <svg viewBox="0 0 700 512" role="img" aria-label="Flow diagram in three stages. Stage 1, gather: scripts fetch data from public sources. Stage 2, save: validated field samples, the USGS river network, Open-Meteo weather, and Water Quality Portal lab results go into a SQLite database, which is exported to data files. The USGS microplastics studies, river gauges, and NOAA flood levels and weather stations are saved straight to data files. Stage 3, show: Streamlit hosts the site, and the browser reads the data files and draws the maps and charts.">
             <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#F3EBDD"/></marker></defs>
             <g font-family="JetBrains Mono, monospace" font-size="12" fill="#A39C90">
-              <text x="10" y="20">STAGE 1: PIPELINE</text><text x="10" y="36">slow, needs internet</text>
-              <text x="530" y="20">STAGE 2: DASHBOARD</text><text x="530" y="36">fast, reads saved data</text>
+              <text x="10" y="20">STAGE 1: GATHER</text><text x="10" y="36">slow, needs internet</text>
+              <text x="362" y="20">STAGE 2: SAVE</text><text x="362" y="36">runs on my computer</text>
+              <text x="560" y="20">STAGE 3: SHOW</text><text x="560" y="36">reads saved files</text>
+              <text x="435" y="300">export</text>
             </g>
-            <path d="M510 8 V322" stroke="#A39C90" stroke-opacity=".6" stroke-dasharray="4 5" fill="none"/>
+            <path d="M336 8 V504 M530 8 V504" stroke="#A39C90" stroke-opacity=".6" stroke-dasharray="4 5" fill="none"/>
             <g font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#F3EBDD" text-anchor="middle">
-              <rect x="10" y="56" width="150" height="52" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="85" y="78">Field samples</text><text x="85" y="97" font-size="12" font-weight="500" fill="#A39C90">CSV file</text>
-              <rect x="200" y="56" width="110" height="52" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="255" y="87">Validate</text>
-              <rect x="10" y="126" width="300" height="52" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="160" y="148">USGS river network</text><text x="160" y="167" font-size="12" font-weight="500" fill="#A39C90">basin, river, stations upstream</text>
-              <rect x="10" y="196" width="300" height="52" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="160" y="218">Open-Meteo weather</text><text x="160" y="237" font-size="12" font-weight="500" fill="#A39C90">temperature, rain, humidity, wind</text>
-              <rect x="10" y="266" width="300" height="52" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="160" y="288">Water Quality Portal</text><text x="160" y="307" font-size="12" font-weight="500" fill="#A39C90">phosphorus, E. coli, turbidity</text>
-              <rect x="372" y="156" width="118" height="62" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="431" y="183">SQLite</text><text x="431" y="203">database</text>
-              <rect x="540" y="156" width="130" height="62" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="605" y="183">Streamlit</text><text x="605" y="203" font-size="12" font-weight="500" fill="#A39C90">maps and charts</text>
-              <rect x="540" y="266" width="130" height="52" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="605" y="297">Browser</text>
+              <rect x="10" y="56" width="150" height="50" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="85" y="78">Field samples</text><text x="85" y="97" font-size="12" font-weight="500" fill="#A39C90">demo data for now</text>
+              <rect x="190" y="56" width="100" height="50" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="240" y="86">Validate</text>
+              <rect x="10" y="118" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="140">USGS river network</text><text x="150" y="159" font-size="12" font-weight="500" fill="#A39C90">basin, river, stations upstream</text>
+              <rect x="10" y="180" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="202">Open-Meteo weather</text><text x="150" y="221" font-size="12" font-weight="500" fill="#A39C90">temperature, rain, humidity, wind</text>
+              <rect x="10" y="242" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="264">Water Quality Portal</text><text x="150" y="283" font-size="12" font-weight="500" fill="#A39C90">phosphorus, E. coli, turbidity</text>
+              <rect x="10" y="330" width="280" height="50" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="150" y="352">USGS microplastics studies</text><text x="150" y="371" font-size="12" font-weight="500" fill="#A39C90">177 measured samples</text>
+              <rect x="10" y="392" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="414">River gauges</text><text x="150" y="433" font-size="12" font-weight="500" fill="#A39C90">flow and height, USGS and Colorado</text>
+              <rect x="10" y="454" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="476">NOAA</text><text x="150" y="495" font-size="12" font-weight="500" fill="#A39C90">flood levels and weather stations</text>
+              <rect x="362" y="143" width="126" height="62" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="425" y="171">SQLite</text><text x="425" y="190" font-size="12" font-weight="500" fill="#A39C90">database</text>
+              <rect x="362" y="386" width="126" height="62" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="425" y="414">Data files</text><text x="425" y="433" font-size="12" font-weight="500" fill="#A39C90">JSON</text>
+              <rect x="560" y="386" width="130" height="62" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="625" y="414">Streamlit</text><text x="625" y="433" font-size="12" font-weight="500" fill="#A39C90">hosts the site</text>
+              <rect x="560" y="143" width="130" height="62" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="625" y="171">Browser</text><text x="625" y="190" font-size="12" font-weight="500" fill="#A39C90">maps and charts</text>
             </g>
             <g stroke="#F3EBDD" stroke-width="1.6" fill="none">
-              <path d="M160 82 H196" marker-end="url(#ar)"/>
-              <path d="M310 82 H340 V292 H310 M310 152 H340 M310 222 H340"/>
-              <path d="M340 187 H368" marker-end="url(#ar)"/>
-              <path d="M490 187 H536" marker-end="url(#ar)"/>
-              <path d="M605 218 V262" marker-end="url(#ar)"/>
+              <path d="M160 81 H186" marker-end="url(#ar)"/>
+              <path d="M290 81 H314 V267 H290 M290 143 H314 M290 205 H314"/>
+              <path d="M314 174 H358" marker-end="url(#ar)"/>
+              <path d="M290 355 H314 V479 H290 M290 417 H314"/>
+              <path d="M314 417 H358" marker-end="url(#ar)"/>
+              <path d="M425 205 V382" marker-end="url(#ar)"/>
+              <path d="M488 417 H556" marker-end="url(#ar)"/>
+              <path d="M625 386 V209" marker-end="url(#ar)"/>
             </g>
           </svg>
         </div>
