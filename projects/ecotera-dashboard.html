@@ -24,6 +24,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';if(history.length===1&&document.referrer.indexOf(location.origin+'/')===0)sessionStorage.setItem('introSeen','1');if(sessionStorage.getItem('introSeen')!=='1')d.classList.add('intro');}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* keep the three top buttons on one line beside the picture */
+    @media (min-width: 961px) { .case-head .btn { padding-inline: 8px; } }
+    @media (min-width: 1040px) { .case-head .btn { padding-inline: 12px; } }
+    @media (min-width: 1200px) { .case-head .btn { padding-inline: 16px; } }
+  </style>
 </head>
 <body>
   <div class="splash" aria-hidden="true">
@@ -70,7 +76,7 @@
           <h1>ecotera Environmental Health Dashboard</h1>
           <p class="lede">See what's upstream of every water sample. The dashboard shows measured microplastics in US rivers, traces sampling sites upstream, and lines up samples with the river flow, weather, and public lab results around them.</p>
           <div class="btns">
-            <a class="btn primary" href="https://ecoexposure-dashboard.streamlit.app" target="_blank" rel="noopener">live dashboard ↗</a>
+            <a class="btn primary" href="https://ecoexposure-dashboard.streamlit.app" target="_blank" rel="noopener">try the dashboard ↗</a>
             <a class="btn" href="#how">how it works ↓</a>
             <span class="btn off">private code</span>
           </div>
