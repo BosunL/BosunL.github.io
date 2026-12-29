@@ -7,12 +7,12 @@
   <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <title>ecotera Environmental Health Dashboard | Olatunbosun Lapite</title>
-  <meta name="description" content="A dashboard that traces each water sample's river upstream and lines up micro- and nanoplastic samples with weather and public lab results.">
+  <meta name="description" content="A live dashboard of measured microplastics in US rivers, lined up with the river flow, weather, and public lab results around each sample.">
   <link rel="canonical" href="https://bosunl.github.io/projects/ecotera-dashboard">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Olatunbosun Lapite">
   <meta property="og:title" content="ecotera Environmental Health Dashboard | Olatunbosun Lapite">
-  <meta property="og:description" content="A dashboard that traces each water sample's river upstream and lines up micro- and nanoplastic samples with weather and public lab results.">
+  <meta property="og:description" content="A live dashboard of measured microplastics in US rivers, lined up with the river flow, weather, and public lab results around each sample.">
   <meta property="og:url" content="https://bosunl.github.io/projects/ecotera-dashboard">
   <meta property="og:image" content="https://bosunl.github.io/assets/og-name.png">
   <meta property="og:image:width" content="1200">
@@ -68,9 +68,9 @@
         <div>
           <div class="label accent">01 · ecotera · 2026</div>
           <h1>ecotera Environmental Health Dashboard</h1>
-          <p class="lede">See what's upstream of every water sample. The dashboard traces each sampling site's river upstream and lines up micro- and nanoplastic samples with the weather and public lab results around them.</p>
+          <p class="lede">See what's upstream of every water sample. The dashboard shows measured microplastics in US rivers, traces sampling sites upstream, and lines up samples with the river flow, weather, and public lab results around them.</p>
           <div class="btns">
-            <a class="btn primary" href="#dashboard">see the dashboard ↓</a>
+            <a class="btn primary" href="https://ecoexposure-dashboard.streamlit.app" target="_blank" rel="noopener">live dashboard ↗</a>
             <a class="btn" href="#how">how it works ↓</a>
             <span class="btn off">private code</span>
           </div>
@@ -83,20 +83,20 @@
         <div><div class="label">Timeline</div><div class="v">Winter 2026</div></div>
         <div><div class="label">Team</div><div class="v">Solo</div></div>
         <div><div class="label">Status</div><div class="v">Working prototype, in progress</div></div>
-        <div><div class="label">Stack</div><div class="pills"><span class="pill">Python</span><span class="pill">Streamlit</span><span class="pill">pandas</span><span class="pill">SQLite</span><span class="pill">USGS NLDI</span><span class="pill">pydeck</span></div></div>
+        <div><div class="label">Stack</div><div class="pills"><span class="pill">Python</span><span class="pill">Streamlit</span><span class="pill">pandas</span><span class="pill">SQLite</span><span class="pill">USGS NLDI</span><span class="pill">JavaScript</span><span class="pill">MapLibre GL</span></div></div>
       </div>
 
       <div class="stats">
-        <div class="panel stat"><div class="big"><em>8</em></div><div class="label">US river sites</div></div>
-        <div class="panel stat"><div class="big"><em>4,657</em> km</div><div class="label">of river traced upstream</div></div>
-        <div class="panel stat"><div class="big"><em>325</em></div><div class="label">connected monitoring stations</div></div>
+        <div class="panel stat"><div class="big"><em>177</em></div><div class="label">measured microplastic samples</div></div>
+        <div class="panel stat"><div class="big"><em>4,640</em> km</div><div class="label">of river traced upstream</div></div>
+        <div class="panel stat"><div class="big"><em>53</em></div><div class="label">river locations sampled by USGS</div></div>
         <div class="panel stat"><div class="big"><em>13,700</em></div><div class="label">public lab results</div></div>
       </div>
 
       <div class="trio">
         <div class="panel"><div class="n">1</div><h3>The problem</h3><p>A microplastic sample shows what's in the water, but not why. The rain, the river, and what's upstream live in separate public datasets.</p></div>
         <div class="panel"><div class="n">2</div><h3>What I built</h3><p>A pipeline that traces each site's river upstream and gathers the weather and water-quality data around every sample into one database.</p></div>
-        <div class="panel"><div class="n">3</div><h3>The result</h3><p>A five-page dashboard: an overview map, an upstream map for each site, a timeline, a lag analysis, and a data-status page.</p></div>
+        <div class="panel"><div class="n">3</div><h3>The result</h3><p>A five-page interactive site: an animated river network, a map of every sampled river, a timeline, a low-flow and runoff comparison, and a data page.</p></div>
       </div>
 
       <section class="chapter" id="why">
@@ -108,22 +108,23 @@
 
       <section class="chapter" id="data">
         <div class="label">02 · The data</div>
-        <h2>Three public sources, matched to every sample</h2>
+        <h2>Public sources, matched to the samples</h2>
         <div class="trip">
           <div class="panel"><span class="pill teal">USGS NLDI</span><h4>River network</h4><p>Traces each site's river upstream: the basin that drains into it, the main channel, its tributaries, and the monitoring stations along them.</p></div>
           <div class="panel"><span class="pill accent">OPEN-METEO</span><h4>Weather</h4><p>Daily temperature, rain, humidity, and wind at each site, plus rain averaged over the whole upstream basin.</p></div>
           <div class="panel"><span class="pill">WATER QUALITY PORTAL</span><h4>Lab results</h4><p>Phosphorus, E. coli, and turbidity results from USGS, EPA, and state agencies at the stations on the same river.</p></div>
         </div>
+        <p>The measured microplastics come from three USGS studies of rivers around the Great Lakes, Milwaukee, and the Northeast, sampled between 2014 and 2018. River flow comes from USGS and State of Colorado gauges.</p>
         <div class="callout">
-          <div class="label">About the demo data</div>
-          <p>The sites, rivers, weather, and lab results are real. The microplastic and nanoplastic values are randomly generated placeholders, because real field data wasn't available yet. The demo set has 239 of these samples, and no conclusion about plastics can be drawn from them. Every page of the dashboard says so.</p>
+          <div class="label">Measured and demo data</div>
+          <p>The dashboard opens on the measured USGS samples. A switch shows demo data for eight sites instead, where the rivers, weather, and lab results are real, but the 239 microplastic and nanoplastic samples are randomly generated placeholders until EcoExposure field data is available. The two sets never mix, and no conclusion about plastics can be drawn from the demo values.</p>
         </div>
       </section>
 
       <section class="chapter" id="how">
         <div class="label">03 · How it works</div>
         <h2>A slow pipeline and a fast dashboard</h2>
-        <p>The work happens in two stages. A pipeline fetches everything from the public APIs once and saves it to a SQLite database. The dashboard only reads that database, so it opens quickly and a service outage can't break a demo.</p>
+        <p>The work happens in two stages. A pipeline fetches everything from the public APIs once and saves it to a SQLite database. The dashboard only reads saved data, so it opens quickly and a service outage can't break a demo.</p>
         <div class="panel diagram">
           <svg viewBox="0 0 700 330" role="img" aria-label="Flow diagram. Stage 1, the pipeline: field samples are validated and saved to a SQLite database, along with USGS river tracing, Open-Meteo weather, and Water Quality Portal lab results. Stage 2, the dashboard: Streamlit reads the database and draws the maps and charts in the browser.">
             <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#F3EBDD"/></marker></defs>
@@ -166,24 +167,25 @@
           <li><strong>One row per measurement:</strong> each result is stored with an assay ID instead of in its own column, so adding a new assay, such as phosphate, is one line in a config file and needs no database change.</li>
           <li><strong>Honest demo values:</strong> it would be easy to make fake plastics rise after rain and show an impressive chart, but that chart would only rediscover what was planted. Instead, a test plants a known 3-day lag in synthetic data and checks that the analysis finds it, then checks that it finds nothing in random data.</li>
         </ul>
-        <p>49 automated tests cover data validation, river geometry, unit handling, the lag analysis, and the pipeline. They make no network calls, and GitHub Actions runs them on Python 3.12 and 3.13 for every push.</p>
+        <p>63 automated tests cover data validation, river geometry, unit handling, the lag analysis, and the pipeline. They make no network calls, and GitHub Actions runs them on Python 3.12 and 3.13 for every push.</p>
       </section>
 
       <section class="chapter" id="dashboard">
         <div class="label">04 · The dashboard</div>
-        <h2>From a map to a timeline to a test</h2>
-        <p>The dashboard has five pages:</p>
+        <h2>From a river to a sample to a comparison</h2>
+        <p>The dashboard is <a href="https://ecoexposure-dashboard.streamlit.app" target="_blank" rel="noopener" style="color: var(--accent-text)">live here ↗</a>. If nobody has visited in a few days, it may take about a minute to wake up. It has five pages:</p>
         <ul class="goals">
-          <li><strong>Home:</strong> what the project is, an overview map of every site, and a glossary of key terms. Click a site to open it.</li>
-          <li><strong>Map:</strong> one site's upstream basin, main river, tributaries, and connected monitoring stations, with arrows to step between sites.</li>
-          <li><strong>Site timeline:</strong> a site's samples lined up with rain and temperature, plus upstream lab results for phosphorus, E. coli, and turbidity.</li>
-          <li><strong>Relationships:</strong> whether a measurement follows rain, temperature, humidity, or wind by 0 to 14 days.</li>
-          <li><strong>Data:</strong> whether each source was fetched correctly, which assays are supported, and a CSV import for field data. Importing is turned off on the hosted version, so visitors can't change the shared data.</li>
+          <li><strong>Home:</strong> an animated river network. Pick a river, drop particles on it, and watch them travel down to the sampling site.</li>
+          <li><strong>Map:</strong> all 53 locations USGS sampled, with each sample's particle types and sizes. Eight sites are also traced upstream, with their tributaries and monitoring stations.</li>
+          <li><strong>Site timeline:</strong> a site's samples lined up with river flow, rain, and temperature, plus upstream lab results for phosphorus, E. coli, and turbidity.</li>
+          <li><strong>Relationships:</strong> how low-flow and runoff samples compare across 46 rivers. With demo data, it checks whether a measurement follows the weather by 0 to 14 days.</li>
+          <li><strong>Data:</strong> every sample in one place, plus when each source was last fetched. The public site is read-only, and field data is imported in a separate local version.</li>
         </ul>
-        <div class="shots">
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/map-site.jpg?v=2" alt="Map page for the Milwaukee River site: a 1,807 square kilometer upstream basin outlined in blue, 180 km of river traced, and 64 monitoring stations with lab data" data-zoom><figcaption>Map: the Milwaukee River traced upstream. The blue outline is the 1,807 km² basin that drains to the site, and the orange dots are the 64 stations on that network with lab data.</figcaption></figure>
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/timeline.jpg?v=2" alt="Site timeline: microplastic samples over 21 months, with daily rain across the upstream basin and air temperature below" data-zoom><figcaption>Site timeline: each sample lined up with the rain across its upstream basin and the temperature, with a draggable date window.</figcaption></figure>
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/relationships.jpg?v=2" alt="Relationships page: Spearman correlation between microplastics and basin rain at lags of 0 to 14 days, all near zero with 95 percent intervals" data-zoom><figcaption>Relationships: does a measurement follow rain, temperature, humidity, or wind by 0 to 14 days? Each site is compared to its own average, with 95% intervals. With random demo values, every lag correctly shows no relationship.</figcaption></figure>
+        <div class="shots two">
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/home.jpg?v=3" alt="Home page: the Cuyahoga River network drawn in blue, with an orange dot at the sampling site and a row of eight rivers below" data-zoom><figcaption>Home: the Cuyahoga River, traced 53 km upstream. Click anywhere on the river, and a particle follows the real channel down to the sampling site.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/map-site.jpg?v=3" alt="Map of the Cuyahoga River beside the details of one USGS sample: 7.30 particles per cubic meter, mostly fibers and lines" data-zoom><figcaption>Map: a USGS sample from the Cuyahoga River, with its particle types and sizes. The shaded area is the 1,827 km² basin that drains to the site, and the dots are monitoring stations.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/timeline.jpg?v=3" alt="Site timeline: three measured microplastic samples from 2014 above river flow, rain, and air temperature, with striped areas where there are no samples" data-zoom><figcaption>Site timeline: the three Cuyahoga samples lined up with river flow, rain, and temperature. Striped areas show where there are no samples.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/relationships.jpg?v=3" alt="Relationships page: every low-flow and runoff sample on one scale, then each river's two medians joined by a line" data-zoom><figcaption>Relationships: runoff samples were higher in 27 of the 43 rivers with both kinds of visit. Each river has only a few samples, so this is a reason to look closer, not proof.</figcaption></figure>
         </div>
       </section>
 
@@ -201,7 +203,7 @@
       <section class="chapter" id="status">
         <div class="label">06 · Status</div>
         <h2>A working prototype</h2>
-        <p>The weather data, river tracing, lab results, maps, and lag analysis all work. Connecting to the EcoExposure platform is next. Until then, a validated CSV import stands in, and it keeps demo and real data in separate datasets.</p>
+        <p>The dashboard is live, with measured USGS samples, river tracing, river flow, weather, and lab results. Connecting to the EcoExposure platform is next. Until then, a validated CSV import stands in, and it keeps demo and real data in separate datasets.</p>
         <p>What it can't do yet:</p>
         <ul class="goals">
           <li><strong>Catch every storm:</strong> the weather comes from a coarse model, so it can miss a local storm, especially over a small basin.</li>
@@ -211,7 +213,7 @@
         <p>Next steps, in order:</p>
         <ul class="goals">
           <li><strong>Real field data:</strong> load actual EcoExposure samples. Everything else depends on this.</li>
-          <li><strong>River flow:</strong> add USGS streamflow at a gauge on each traced river, since high flow can stir particles back up.</li>
+          <li><strong>More measured rivers:</strong> add river flow and weather for the other rivers USGS sampled. Only the Cuyahoga and Milwaukee sites have them now.</li>
           <li><strong>Likely sources upstream:</strong> add land use and wastewater discharge points inside each traced basin.</li>
           <li><strong>Results below detection limits:</strong> handle them with proper statistics instead of leaving them out.</li>
         </ul>
