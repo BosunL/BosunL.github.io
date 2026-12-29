@@ -182,22 +182,31 @@
           <li><strong>Data:</strong> every sample in one place, plus when each source was last fetched. The public site is read-only, and field data is imported in a separate local version.</li>
         </ul>
         <div class="shots two">
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/home.jpg?v=3" alt="Home page: the Cuyahoga River network drawn in blue, with an orange dot at the sampling site and a row of eight rivers below" data-zoom><figcaption>Home: the Cuyahoga River, traced 53 km upstream. Click anywhere on the river, and a particle follows the real channel down to the sampling site.</figcaption></figure>
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/map-site.jpg?v=3" alt="Map of the Cuyahoga River beside the details of one USGS sample: 7.30 particles per cubic meter, mostly fibers and lines" data-zoom><figcaption>Map: a USGS sample from the Cuyahoga River, with its particle types and sizes. The shaded area is the 1,827 km² basin that drains to the site, and the dots are monitoring stations.</figcaption></figure>
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/timeline.jpg?v=3" alt="Site timeline: three measured microplastic samples from 2014 above river flow, rain, and air temperature, with striped areas where there are no samples" data-zoom><figcaption>Site timeline: the three Cuyahoga samples lined up with river flow, rain, and temperature. Striped areas show where there are no samples.</figcaption></figure>
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/relationships.jpg?v=3" alt="Relationships page: every low-flow and runoff sample on one scale, then each river's two medians joined by a line" data-zoom><figcaption>Relationships: runoff samples were higher in 27 of the 43 rivers with both kinds of visit. Each river has only a few samples, so this is a reason to look closer, not proof.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/home.jpg?v=4" alt="Home page: the Cuyahoga River network drawn in blue, with an orange dot at the sampling site and a row of eight rivers below" data-zoom><figcaption>Home: the Cuyahoga River, traced 53 km upstream. Click anywhere on the river, and a particle follows the real channel down to the sampling site.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/map-site.jpg?v=4" alt="Map of the Cuyahoga River beside the details of one USGS sample: 7.30 particles per cubic meter, mostly fibers and lines" data-zoom><figcaption>Map: a USGS sample from the Cuyahoga River, with its particle types and sizes. The shaded area is the 1,827 km² basin that drains to the site, and the dots are monitoring stations.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/timeline.jpg?v=4" alt="Site timeline: three measured microplastic samples from 2014 above river flow, rain, and air temperature, with striped areas where there are no samples" data-zoom><figcaption>Site timeline: the three Cuyahoga samples lined up with river flow, rain, and temperature. Striped areas show where there are no samples.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/relationships.jpg?v=4" alt="Relationships page: every low-flow and runoff sample on one scale, then each river's two medians joined by a line" data-zoom><figcaption>Relationships: runoff samples were higher in 27 of the 43 rivers with both kinds of visit. Each river has only a few samples, so this is a reason to look closer, not proof.</figcaption></figure>
         </div>
       </section>
 
       <section class="chapter" id="challenges">
         <div class="label">05 · Challenges</div>
-        <h2>What public data doesn't tell you</h2>
+        <h2>Messy data and a cramped map</h2>
+        <h3>What public data doesn't tell you</h3>
         <ul class="goals">
           <li><strong>Snapping to the right river:</strong> the river network places a point in the catchment that contains it, not on the nearest river. Even a USGS gauge's official coordinates on the Raritan River landed in a 3 km² side stream. The pipeline now flags any basin under 10 km² for review.</li>
           <li><strong>Units that don't match:</strong> phosphorus can be reported "as P" or "as PO4," which differ by about three times for the same water, so only "as P" is kept. Some E. coli results say just "MPN" with no volume. Instead of guessing, the pipeline removes and counts them.</li>
           <li><strong>Sparse lab data:</strong> most stations found by tracing had no recent results. On the Cuyahoga River, only 3 of 321 did. So the pipeline keeps only stations that reported something and looks back five years.</li>
           <li><strong>Two data formats:</strong> the Water Quality Portal's older format stopped receiving new USGS results, which only showed up as missing data until I switched to the newer one.</li>
         </ul>
+        <h3>Redesigning the interface</h3>
+        <p>The first version used Streamlit's standard layout. It worked, but the map had to share the page with a title, a row of numbers, and a sidebar of menus. It also opened on the whole basin, so the traced river, the main point of the project, was squeezed into one corner under its own station markers.</p>
+        <p>I rebuilt the interface around the map. It now fills the page and zooms in to the main river, and the numbers sit in a panel beside it. The sampling site is now orange, so it stands out from the blue river and stations. The new version is plain HTML, CSS, and JavaScript, and Streamlit still hosts it at the same address.</p>
+        <div class="pair">
+          <figure><img width="1600" height="1000" style="aspect-ratio: 2000 / 1141; height: auto; object-fit: cover; object-position: top" loading="lazy" decoding="async" src="../assets/img/ecotera/redesign-before.jpg" alt="Before: the first map page for the Milwaukee River, with a large title and four numbers above a map where the traced river fills only the bottom right corner" data-zoom><figcaption><b>Before.</b> The Milwaukee River in the first version.</figcaption></figure>
+          <figure><img width="2000" height="1141" loading="lazy" decoding="async" src="../assets/img/ecotera/redesign-after.jpg" alt="After: the redesigned map page for the same site, with the river filling the page and its numbers and legend in a side panel" data-zoom><figcaption><b>After.</b> The same site in the redesign.</figcaption></figure>
+        </div>
+        <div class="credit">Interface layout based on the <a href="https://github.com/nuxt-ui-templates/dashboard-vue" target="_blank" rel="noopener" style="color: var(--accent-text)">Nuxt UI Vue dashboard template</a> (MIT license). Both screenshots show demo data.</div>
       </section>
 
       <section class="chapter" id="status">
