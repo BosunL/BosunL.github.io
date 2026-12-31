@@ -18,7 +18,7 @@ My personal portfolio. I'm an Electrical and Computer Engineering student at Pri
 
 | # | Project | Highlights |
 |---|---|---|
-| 01 | [ecotera Environmental Health Dashboard](https://bosunl.github.io/projects/ecotera-dashboard) | Internship dashboard of measured microplastics in US rivers, with river tracing, flow, weather, and lab data ([live](https://ecoexposure-dashboard.streamlit.app), in progress) |
+| 01 | [ecotera Environmental Health Dashboard](https://bosunl.github.io/projects/ecotera-dashboard) | Internship dashboard of measured microplastics in US and French rivers, with river tracing, flow, weather, and lab data ([live](https://ecoexposure-dashboard.streamlit.app), in progress) |
 | 02 | [Finding Camouflaged People](https://bosunl.github.io/projects/camouflage-detection) | Benchmarked 11 detectors and built a multi-view pipeline that raised recall from 44% to 56% |
 | 03 | [SEA-VQA](https://bosunl.github.io/projects/sea-vqa) | Tested six vision-language models on Kenyan cultural images in Swahili, English, and Ateso, with a playable quiz |
 | 04 | [SAURS: Ultrasonic Radar](https://bosunl.github.io/projects/saurs) | An Arduino radar that sweeps 180° and maps nearby objects live, with a 3D model you can take apart and a playable radar |
