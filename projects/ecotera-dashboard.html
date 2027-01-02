@@ -7,12 +7,12 @@
   <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <title>ecotera Environmental Health Dashboard | Olatunbosun Lapite</title>
-  <meta name="description" content="A live dashboard of measured microplastics in US and French rivers, lined up with the river flow, weather, and public lab results around each sample.">
+  <meta name="description" content="A live dashboard of measured microplastics in US and European rivers, lined up with the river flow, weather, and public lab results around each sample.">
   <link rel="canonical" href="https://bosunl.github.io/projects/ecotera-dashboard">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Olatunbosun Lapite">
   <meta property="og:title" content="ecotera Environmental Health Dashboard | Olatunbosun Lapite">
-  <meta property="og:description" content="A live dashboard of measured microplastics in US and French rivers, lined up with the river flow, weather, and public lab results around each sample.">
+  <meta property="og:description" content="A live dashboard of measured microplastics in US and European rivers, lined up with the river flow, weather, and public lab results around each sample.">
   <meta property="og:url" content="https://bosunl.github.io/projects/ecotera-dashboard">
   <meta property="og:image" content="https://bosunl.github.io/assets/og-name.png">
   <meta property="og:image:width" content="1200">
@@ -74,7 +74,7 @@
         <div>
           <div class="label accent">01 · ecotera · 2026</div>
           <h1>ecotera Environmental Health Dashboard</h1>
-          <p class="lede">See what's upstream of every water sample. The dashboard shows measured microplastics in US and French rivers, traces sampling sites upstream, and lines up samples with the river flow, weather, and public lab results around them.</p>
+          <p class="lede">See what's upstream of every water sample. The dashboard shows measured microplastics in US and European rivers, traces sampling sites upstream, and lines up samples with the river flow, weather, and public lab results around them.</p>
           <div class="btns">
             <a class="btn primary" href="https://ecoexposure-dashboard.streamlit.app" target="_blank" rel="noopener">try the dashboard ↗</a>
             <a class="btn" href="#how">how it works ↓</a>
@@ -93,10 +93,10 @@
       </div>
 
       <div class="stats">
-        <div class="panel stat"><div class="big"><em>205</em></div><div class="label">measured microplastic samples</div></div>
-        <div class="panel stat"><div class="big"><em>4,917</em> km</div><div class="label">of river traced upstream</div></div>
-        <div class="panel stat"><div class="big"><em>60</em></div><div class="label">river locations in the US and France</div></div>
-        <div class="panel stat"><div class="big"><em>14,737</em></div><div class="label">public lab results</div></div>
+        <div class="panel stat"><div class="big"><em>239</em></div><div class="label">measured microplastic samples</div></div>
+        <div class="panel stat"><div class="big"><em>5,347</em> km</div><div class="label">of river traced upstream</div></div>
+        <div class="panel stat"><div class="big"><em>73</em></div><div class="label">river locations in the US and Europe</div></div>
+        <div class="panel stat"><div class="big"><em>15,554</em></div><div class="label">public lab results</div></div>
       </div>
 
       <div class="trio">
@@ -121,7 +121,7 @@
           <div class="panel"><span class="pill">WATER QUALITY PORTAL</span><h4>Lab results</h4><p>Phosphorus, E. coli, and turbidity results from USGS, EPA, and state agencies at the stations on the same river.</p></div>
         </div>
         <p>The measured microplastics come from three USGS studies of rivers around the Great Lakes, Milwaukee, and the Northeast, sampled between 2014 and 2018. River flow and height come from USGS and State of Colorado gauges. NOAA adds the height where flooding starts on seven of the eight US rivers I traced, plus rain and temperature measured at a weather station near each site.</p>
-        <p>The Seine is the first river outside the US. Its 28 samples come from a published study of the Seine and Marne in 2021 and 2022, and its river network, river flow, and lab results come from French public services. That study counted much smaller particles than USGS did, so the dashboard keeps the amounts on separate scales.</p>
+        <p>Three more datasets add 62 samples from Europe: 28 from the Seine and Marne in France, 22 from the Rhine near Basel, Switzerland, and 12 from streams around Lake Lugano, three of them just over the border in Italy. River flow and lab results for the Seine and Rhine come from French and Swiss public services. Their river networks come from France's national map and OpenStreetMap. These datasets count smaller particles than USGS did, so the dashboard puts each one on its own scale.</p>
         <div class="callout">
           <div class="label">Measured and demo data</div>
           <p>The dashboard opens on the measured samples. A switch shows demo data for eight sites instead, where the rivers, weather, and lab results are real, but the 239 microplastic and nanoplastic samples are randomly generated placeholders until EcoExposure field data is available. The two sets never mix, and no conclusion about plastics can be drawn from the demo values.</p>
@@ -131,10 +131,10 @@
       <section class="chapter" id="how">
         <div class="label">03 · How it works</div>
         <h2>Slow to gather, fast to load</h2>
-        <p>The work happens in three stages. First, scripts fetch everything from the public sources. Then it's saved in one of two ways. Data for the eight US sites I traced goes into a SQLite database, where field samples are checked first, and is then exported to data files. The measured samples, river gauge readings, NOAA records, and French data are saved straight to data files, along with weather and lab results from the same dates as the measured samples.</p>
+        <p>The work happens in three stages. First, scripts fetch everything from the public sources. Then it's saved in one of two ways. Data for the eight US sites I traced goes into a SQLite database, where field samples are checked first, and is then exported to data files. The measured samples, river gauge readings, NOAA records, and European data are saved straight to data files, along with weather and lab results from the same dates as the measured samples.</p>
         <p>The live site only reads those files, so its pages load quickly, and an outage at one of the data sources can't break it. Streamlit hosts the site, and each visitor's browser draws the maps and charts.</p>
         <div class="panel diagram">
-          <svg viewBox="0 0 700 574" role="img" aria-label="Flow diagram in three stages. Stage 1, gather: scripts fetch data from public sources. Stage 2, save: validated field samples, the USGS river network, Open-Meteo weather, and Water Quality Portal lab results go into a SQLite database, which is exported to data files. The microplastics studies, river gauges, NOAA flood levels and weather stations, and French river, flow, and lab data are saved straight to data files. Stage 3, show: Streamlit hosts the site, and the browser reads the data files and draws the maps and charts.">
+          <svg viewBox="0 0 700 574" role="img" aria-label="Flow diagram in three stages. Stage 1, gather: scripts fetch data from public sources. Stage 2, save: validated field samples, the USGS river network, Open-Meteo weather, and Water Quality Portal lab results go into a SQLite database, which is exported to data files. The microplastics studies, river gauges, NOAA flood levels and weather stations, and French and Swiss river, flow, and lab data are saved straight to data files. Stage 3, show: Streamlit hosts the site, and the browser reads the data files and draws the maps and charts.">
             <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#F3EBDD"/></marker></defs>
             <g font-family="JetBrains Mono, monospace" font-size="12" fill="#A39C90">
               <text x="10" y="20">STAGE 1: GATHER</text><text x="10" y="36">slow, needs internet</text>
@@ -149,10 +149,10 @@
               <rect x="10" y="118" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="140">USGS river network</text><text x="150" y="159" font-size="12" font-weight="500" fill="#A39C90">basin, river, stations upstream</text>
               <rect x="10" y="180" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="202">Open-Meteo weather</text><text x="150" y="221" font-size="12" font-weight="500" fill="#A39C90">temperature, rain, humidity, wind</text>
               <rect x="10" y="242" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="264">Water Quality Portal</text><text x="150" y="283" font-size="12" font-weight="500" fill="#A39C90">phosphorus, E. coli, turbidity</text>
-              <rect x="10" y="330" width="280" height="50" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="150" y="352">Microplastics studies</text><text x="150" y="371" font-size="12" font-weight="500" fill="#A39C90">205 samples, US and France</text>
+              <rect x="10" y="330" width="280" height="50" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="150" y="352">Microplastics studies</text><text x="150" y="371" font-size="12" font-weight="500" fill="#A39C90">239 samples, US and Europe</text>
               <rect x="10" y="392" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="414">River gauges</text><text x="150" y="433" font-size="12" font-weight="500" fill="#A39C90">flow and height, USGS and Colorado</text>
               <rect x="10" y="454" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="476">NOAA</text><text x="150" y="495" font-size="12" font-weight="500" fill="#A39C90">flood levels and weather stations</text>
-              <rect x="10" y="516" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="538">French public data</text><text x="150" y="557" font-size="12" font-weight="500" fill="#A39C90">Seine network, flow, and lab results</text>
+              <rect x="10" y="516" width="280" height="50" rx="10" fill="none" stroke="#4FD1C5" stroke-width="2"/><text x="150" y="538">French and Swiss public data</text><text x="150" y="557" font-size="12" font-weight="500" fill="#A39C90">Seine and Rhine flow and lab results</text>
               <rect x="362" y="143" width="126" height="62" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="425" y="171">SQLite</text><text x="425" y="190" font-size="12" font-weight="500" fill="#A39C90">database</text>
               <rect x="362" y="417" width="126" height="62" rx="10" fill="none" stroke="#FF8A1F" stroke-width="2"/><text x="425" y="445">Data files</text><text x="425" y="464" font-size="12" font-weight="500" fill="#A39C90">JSON</text>
               <rect x="560" y="417" width="130" height="62" rx="10" fill="none" stroke="#F3EBDD" stroke-opacity=".5" stroke-width="1.5"/><text x="625" y="445">Streamlit</text><text x="625" y="464" font-size="12" font-weight="500" fill="#A39C90">hosts the site</text>
@@ -185,7 +185,7 @@
           <li><strong>One row per measurement:</strong> each result is stored with an assay ID instead of in its own column, so adding a new assay, such as phosphate, is one line in a config file and needs no database change.</li>
           <li><strong>Honest demo values:</strong> it would be easy to make fake plastics rise after rain and show an impressive chart, but that chart would only rediscover what was planted. Instead, a test plants a known 3-day lag in synthetic data and checks that the analysis finds it, then checks that it finds nothing in random data.</li>
         </ul>
-        <p>74 automated tests cover data validation, river geometry, unit handling, the lag analysis, the flood and weather records, the Seine data, and the pipeline. They make no network calls, and GitHub Actions runs them on Python 3.12 and 3.13 for every push.</p>
+        <p>81 automated tests cover data validation, river geometry, unit handling, the lag analysis, the flood and weather records, the European data, and the pipeline. They make no network calls, and GitHub Actions runs them on Python 3.12 and 3.13 for every push.</p>
       </section>
 
       <section class="chapter" id="dashboard">
@@ -194,15 +194,15 @@
         <p>The dashboard is <a href="https://ecoexposure-dashboard.streamlit.app" target="_blank" rel="noopener" style="color: var(--accent-text)">live here ↗</a>. If nobody has visited in a few days, it may take about a minute to wake up. It has five pages:</p>
         <ul class="goals">
           <li><strong>Home:</strong> an animated river network. Pick a river, drop particles on it, and watch them travel down to the sampling site.</li>
-          <li><strong>Map:</strong> 60 measured river locations, 53 in the US and seven on the Seine and Marne in France, with what was found in each sample. Nine sites are also traced upstream, with their tributaries and monitoring stations.</li>
+          <li><strong>Map:</strong> 73 measured river locations, 53 in the US and 20 in France, Switzerland, and Italy, with what was found in each sample. Ten sites are also traced upstream, with their tributaries and monitoring stations.</li>
           <li><strong>Site timeline:</strong> a site's samples lined up with river flow, river height, rain, and temperature, plus upstream lab results for phosphorus, E. coli, and turbidity. Days when the river reached NOAA's flood level are shaded, and a switch swaps the modeled weather for a nearby NOAA station.</li>
           <li><strong>Relationships:</strong> how low-flow and runoff samples compare across 46 US rivers. With demo data, it checks whether a measurement follows the weather by 0 to 14 days.</li>
           <li><strong>Data:</strong> every sample in one place, plus when each source was last fetched. The public site is read-only, and field data is imported in a separate local version.</li>
         </ul>
         <div class="shots two">
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/home.jpg?v=5" alt="Home page: the Cuyahoga River network drawn in blue, with an orange dot at the sampling site and a row of nine rivers below" data-zoom><figcaption>Home: the Cuyahoga River, traced 53 km upstream. Click anywhere on the river, and a particle follows the real channel down to the sampling site.</figcaption></figure>
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/map-site.jpg?v=5" alt="Map of the Cuyahoga River beside the details of one USGS sample: 7.30 particles per cubic meter, mostly fibers and lines" data-zoom><figcaption>Map: a USGS sample from the Cuyahoga River, with its particle types and sizes. The shaded area is the 1,827 km² basin that drains to the site, and the dots are monitoring stations.</figcaption></figure>
-          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/timeline.jpg?v=6" alt="Site timeline: three measured microplastic samples from 2014 above river flow, river height with dashed flood levels, rain, and air temperature, with striped areas where there are no samples" data-zoom><figcaption>Site timeline: the three Cuyahoga samples lined up with river flow, river height, rain, and temperature. The dashed lines are NOAA flood levels. The river reached flood level on two days, but no sample was taken on either one.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/home.jpg?v=6" alt="Home page: the Cuyahoga River network drawn in blue, with an orange dot at the sampling site and a row of five rivers below, with buttons to see more" data-zoom><figcaption>Home: the Cuyahoga River, traced 53 km upstream. Click anywhere on the river, and a particle follows the real channel down to the sampling site.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/map-site.jpg?v=6" alt="Map of the Cuyahoga River beside the details of one USGS sample: 7.30 particles per cubic meter, mostly fibers and lines" data-zoom><figcaption>Map: a USGS sample from the Cuyahoga River, with its particle types and sizes. The shaded area is the 1,827 km² basin that drains to the site, and the dots are monitoring stations.</figcaption></figure>
+          <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/timeline.jpg?v=7" alt="Site timeline: three measured microplastic samples from 2014 above river flow, river height with dashed flood levels, rain, and air temperature, with striped areas where there are no samples" data-zoom><figcaption>Site timeline: the three Cuyahoga samples lined up with river flow, river height, rain, and temperature. The dashed lines are NOAA flood levels. The river reached flood level on two days, but no sample was taken on either one.</figcaption></figure>
           <figure><img width="1600" height="1000" loading="lazy" decoding="async" src="../assets/img/ecotera/relationships.jpg?v=4" alt="Relationships page: every low-flow and runoff sample on one scale, then each river's two medians joined by a line" data-zoom><figcaption>Relationships: runoff samples were higher in 27 of the 43 rivers with both kinds of visit. Each river has only a few samples, so this is a reason to look closer, not proof.</figcaption></figure>
         </div>
       </section>
@@ -230,17 +230,17 @@
       <section class="chapter" id="status">
         <div class="label">06 · Status</div>
         <h2>A working prototype</h2>
-        <p>The dashboard is live, with measured samples from the US and France, river tracing, river flow, NOAA flood levels, weather, and lab results. Connecting to the EcoExposure platform is on hold for now. A validated CSV import stands in, and it keeps demo and real data in separate datasets.</p>
+        <p>The dashboard is live, with measured samples from the US and Europe, river tracing, river flow, NOAA flood levels, weather, and lab results. Connecting to the EcoExposure platform is on hold for now. A validated CSV import stands in, and it keeps demo and real data in separate datasets.</p>
         <p>What it can't do yet:</p>
         <ul class="goals">
           <li><strong>Catch every storm:</strong> the modeled weather is coarse, so it can miss a local storm. The NOAA stations measure real rain, but they are 7 to 27 km from the sites, so they can miss one too.</li>
           <li><strong>Give exact station distances:</strong> distances along the river are accurate to about one river segment, and tracing stops 50 km upstream.</li>
-          <li><strong>Cover any country:</strong> the Seine is the only river outside the US so far. Each new country needs its own river network, river flow, and lab sources, and the Seine has no flood levels.</li>
+          <li><strong>Cover any country:</strong> only a few rivers in France, Switzerland, and northern Italy are covered outside the US so far. Each new country needs its own river flow and lab sources, and the European sites have no flood levels.</li>
         </ul>
         <p>Next steps, in order:</p>
         <ul class="goals">
           <li><strong>More countries:</strong> add measured samples from places with little data.</li>
-          <li><strong>More measured rivers:</strong> add river flow and weather timelines for the other sampled rivers. Only the Cuyahoga, Milwaukee, and Seine sites have them now.</li>
+          <li><strong>More measured rivers:</strong> add river flow and weather timelines for the other sampled rivers. Only the Cuyahoga, Milwaukee, Seine, and Rhine sites have them now.</li>
           <li><strong>Likely sources upstream:</strong> add land use and wastewater discharge points inside each traced basin.</li>
           <li><strong>Results below detection limits:</strong> handle them with proper statistics instead of leaving them out.</li>
           <li><strong>EcoExposure field data:</strong> load actual samples from the platform once they're available.</li>
